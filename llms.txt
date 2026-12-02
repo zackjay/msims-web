@@ -22,9 +22,8 @@ MSIMS Tech Services, No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, 
 
 - Fishing Vessel Simulator (Simulator; ready to supply): Purse seine and trawl operations with six-degree-of-freedom vessel physics, rough weather and night sailing.
 - VR Trawl Crew (VR module; ready to supply): An expo module that puts visitors on the deck of a trawler, complete with winch controls.
-- VR Sayangi Laut Kita (VR module; ready to supply): Dive in Malaysia's marine parks as a conservation diver: collecting rubbish and propagating coral against the clock.
+- VR Marine Life (VR module; ready to supply): Dive in Malaysia's marine parks as a conservation diver: collecting rubbish and propagating coral against the clock.
 - VR Purse Seine Crew (VR module; demo available): Players become the crew of a fishing vessel: lowering the fish aggregating device, setting the net and hauling in the catch with hand controllers.
-- VR Marine Conservation Diver (VR module; in development): Dive as a marine conservation diver: collect debris from the seabed and propagate coral on nursery frames.
 
 ## Oil palm simulators
 
