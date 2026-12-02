@@ -1,6 +1,6 @@
 # MSIMS (Motion and Simulation System)
 
-> MSIMS (Motion and Simulation System) is a simulator and VR developer based in Batu Caves, Selangor, Malaysia. It designs and builds training simulators end to end: software, control hardware and Motion Base. Its simulators and VR modules cover agriculture, fisheries, oil palm, maritime and port operations and construction machinery.
+> MSIMS (Motion and Simulation System) is a simulator and VR developer based in Batu Caves, Selangor, Malaysia. It designs and builds training simulators end to end: software, custom hardware and Motion Base. Its simulators and VR modules cover agriculture, fisheries, oil palm, maritime and port operations and construction machinery.
 
 MSIMS Tech Services, No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, Selangor, Malaysia. Email sales@msims.tech, phone +6017-22 33 070.
 
@@ -12,17 +12,17 @@ MSIMS Tech Services, No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, 
 ## Agricultural simulators
 
 - Paddy Combine Harvester Simulator (Simulator; ready to supply): Harvest, transplant and plough in the paddy field with a combine harvester, rice transplanter and disc-plough tractor. The instrument panel and control tablet change with the selected machine.
-- Agricultural Drone Simulator (Simulator; ready to supply): From equipment introduction and basic controls to spraying fertiliser and pesticide over paddy fields, Harumanis mango orchards and corn fields.
-- VR Farming (VR module; ready to supply): Farm tasks done by hand in VR, from planting paddy seedlings to milking a cow, for exhibitions and schools.
 - VR MyGAP (VR module; ready to supply): MyGAP certification good practices explored step by step on a virtual farm.
 - VR Durian & Strawberry Farm (VR module; ready to supply): A virtual visit to durian and strawberry farms for exhibitions and learning.
+- Agricultural Drone Simulator (Simulator; ready to supply): From equipment introduction and basic controls to spraying fertiliser and pesticide over paddy fields, Harumanis mango orchards and corn fields.
+- VR Farming (VR module; ready to supply): Farm tasks done by hand in VR, from planting paddy seedlings to milking a cow, for exhibitions and schools.
 - SIM-TANI 3-in-1 (Simulator; demo available): Three machines in one program: combine harvester, rice transplanter and rotovator tractor. Work-area coverage is tracked plot by plot.
 
 ## Fisheries simulators
 
-- Fishing Vessel Simulator (Simulator; ready to supply): Purse seine and trawl operations with six-degree-of-freedom vessel physics, rough weather and night sailing.
 - VR Trawl Crew (VR module; ready to supply): An expo module that puts visitors on the deck of a trawler, complete with winch controls.
 - VR Marine Life (VR module; ready to supply): Dive in Malaysia's marine parks as a conservation diver: collecting rubbish and propagating coral against the clock.
+- Fishing Vessel Simulator (Simulator; ready to supply): Purse seine and trawl operations with six-degree-of-freedom vessel physics, rough weather and night sailing.
 - VR Purse Seine Crew (VR module; demo available): Players become the crew of a fishing vessel: lowering the fish aggregating device, setting the net and hauling in the catch with hand controllers.
 
 ## Oil palm simulators
