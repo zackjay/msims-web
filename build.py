@@ -288,6 +288,26 @@ SLIDES = [
      ("Hand-washing station with an instruction poster on the virtual farm in VR MyGAP", "Stesen basuh tangan dengan poster arahan di ladang maya dalam VR MyGAP")),
 ]
 
+# Bahagian Ekspo: gambar pameran dan demonstrasi sahaja; kad produk tidak memakai gambar ekspo
+_EXPO = ("bot-perikanan-pameran-ai", "jentuai-padi-pameran-ai", "vr-durian-pavilion-ai", "dron-pelatih")
+SLIDES = [x for x in SLIDES if x[0] in _EXPO] + [
+    ("bot-perikanan-kemudi-ai", ("Fishing Vessel Simulator", "Simulator Bot Perikanan"),
+     ("At the wheel of the fishing vessel simulator, facing the sea-view screens.", "Mengemudi simulator bot perikanan menghadap skrin pemandangan laut."),
+     IMG["Fishing Vessel Simulator"][1:]),
+    ("dron-kelas-ai", ("Agricultural Drone Simulator", "Simulator Dron Pertanian"),
+     ("Trainees with remote controllers follow a drone view over paddy fields.", "Pelatih dengan alat kawalan jauh mengikuti pandangan dron di atas sawah."),
+     IMG["Agricultural Drone Simulator"][1:]),
+    ("vr-pertanian-set-kepala", ("VR Farming", "VR Pertanian"),
+     ("A visitor tries a virtual farming task in a VR headset.", "Seorang pengunjung mencuba tugasan ladang maya dengan set kepala VR."),
+     IMG["VR Farming"][1:]),
+]
+for _k in ("Paddy Combine Harvester Simulator", "Agricultural Drone Simulator", "VR Farming", "Fishing Vessel Simulator"):
+    IMG.pop(_k)
+IMG["Paddy Combine Harvester Simulator"] = ("sawah-jentanam-menanam",
+    "Rice transplanter planting seedlings in a flooded paddy field inside the MSIMS simulator",
+    "Jentanam padi menanam anak padi di sawah berair di dalam simulator MSIMS")
+PRODUCTS.sort(key=lambda p: p[3][0] not in IMG)
+
 _slides = "\n".join('''      <figure class="slide%s">
         <div class="ph">%s</div>
         <figcaption><span class="n">%02d / %02d</span><h3>[[%s||%s]]</h3><p>[[%s||%s]]</p></figcaption>
@@ -299,11 +319,11 @@ _dots = "".join('<button type="button" aria-label="%d" aria-current="%s"></butto
 SLIDES_SECTION = '''<section id="lapangan">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">[[In the field||Di lapangan]]</p>
-      <h2>[[Simulators at work.||Simulator sedang digunakan.]]</h2>
-      <p class="sub">[[Exhibition floors, training rooms and scenes from inside the VR modules.||Lantai pameran, bilik latihan dan babak dari dalam modul VR.]]</p>
+      <p class="eyebrow">[[Expo||Ekspo]]</p>
+      <h2>[[MSIMS at exhibitions.||MSIMS di pameran.]]</h2>
+      <p class="sub">[[Photos from exhibition floors and demonstration sessions.||Gambar dari lantai pameran dan sesi demonstrasi.]]</p>
     </div>
-    <div class="slides" id="slides" role="region" aria-roledescription="carousel" aria-label="[[Photos of MSIMS simulators in use||Gambar simulator MSIMS sedang digunakan]]" tabindex="0">
+    <div class="slides" id="slides" role="region" aria-roledescription="carousel" aria-label="[[Photos of MSIMS at exhibitions||Gambar MSIMS di pameran]]" tabindex="0">
 %s
       <div class="sctl"><button type="button" class="arrow prev" aria-label="[[Previous slide||Slaid sebelumnya]]">&#8592;</button><button type="button" class="arrow next" aria-label="[[Next slide||Slaid seterusnya]]">&#8594;</button><div class="dots">%s</div></div>
     </div>
@@ -424,7 +444,7 @@ BODY = f'''<body>
       <div>
         <p class="eyebrow">[[Simulator system developer · Batu Caves, Selangor||Pembangun sistem simulator · Batu Caves, Selangor]]</p>
         <h1>[[Malaysian-built training simulators for <em>farm, sea and construction site.</em>||Simulator latihan buatan Malaysia untuk <em>ladang, laut dan tapak bina.</em>]]</h1>
-        <p class="lede">[[MSIMS designs and builds complete simulator and VR systems: software, control hardware and Motion Base. Trainees learn to operate combine harvesters, fishing vessels, oil palm tractors, patrol boats and excavators in Malaysian environments, with no risk to people or machinery.||MSIMS mereka bentuk dan membina sistem simulator dan VR secara menyeluruh: perisian, perkakasan kawalan dan Motion Base. Pelatih belajar mengendali jentuai padi, bot nelayan, traktor sawit, bot peronda dan jengkaut dalam persekitaran Malaysia, tanpa risiko kepada orang atau jentera.]]</p>
+        <p class="lede">[[MSIMS designs and builds complete simulator and VR systems: software, custom hardware built to suit each use, and Motion Base. Trainees learn to operate combine harvesters, fishing vessels, oil palm tractors, patrol boats and excavators in Malaysian environments, with no risk to people or machinery.||MSIMS mereka bentuk dan membina sistem simulator dan VR secara menyeluruh: perisian, custom hardware mengikut kesesuaian kegunaan, dan Motion Base. Pelatih belajar mengendali jentuai padi, bot nelayan, traktor sawit, bot peronda dan jengkaut dalam persekitaran Malaysia, tanpa risiko kepada orang atau jentera.]]</p>
         <div class="cta">
           <a class="btn" href="#hubungi">[[Request a demo||Minta demo]]</a>
           <a class="btn ghost" href="#produk">[[See all simulators||Lihat semua simulator]]</a>
@@ -498,7 +518,7 @@ BODY = f'''<body>
     </dl>
 
     <dl class="caps">
-      <div><dt>[[Real control hardware||Perkakasan kawalan sebenar]]</dt><dd>[[Force-feedback steering wheels, dual joystick levers in ISO and SAE patterns, ship consoles, throttle levers and drone remote controllers.||Stereng force-feedback, tuil joystick berkembar corak ISO dan SAE, konsol kapal, tuil pecutan dan alat kawalan jauh dron.]]</dd></div>
+      <div><dt>[[Custom hardware to suit the use||Custom hardware mengikut kegunaan]]</dt><dd>[[Force-feedback steering wheels, dual joystick levers in ISO and SAE patterns, ship consoles, throttle levers and drone remote controllers. Each control set is custom hardware, built or adapted for the machine being trained on.||Stereng force-feedback, tuil joystick berkembar corak ISO dan SAE, konsol kapal, tuil pecutan dan alat kawalan jauh dron. Setiap set kawalan ialah custom hardware, dibina atau diubah suai mengikut jentera yang dilatih.]]</dd></div>
       <div><dt>[[Instructor console on a tablet||Konsol jurulatih di tablet]]</dt><dd>[[Instructors launch scenarios, change weather and wind, and monitor trainees from a tablet.||Jurulatih melancarkan senario, menukar cuaca dan angin, serta memantau pelatih dari tablet.]]</dd></div>
       <div><dt>[[Scoring and transcripts||Pemarkahan dan transkrip]]</dt><dd>[[Trainee name and ID records, session reports and printable competency transcripts.||Rekod nama dan ID pelatih, laporan sesi dan transkrip kompetensi yang boleh dicetak.]]</dd></div>
       <div><dt>[[Offline and licensed||Luar talian dan berlesen]]</dt><dd>[[Runs without internet in labs, colleges or exhibition halls. Licences are locked to the device.||Berjalan tanpa internet di makmal, kolej atau tapak pameran. Lesen dikunci pada peranti.]]</dd></div>
@@ -898,18 +918,18 @@ META = {
     },
 }
 ABOUT = {
-    "en": "MSIMS (Motion and Simulation System) is a simulator and VR developer based in Batu Caves, Selangor, Malaysia. It designs and builds training simulators end to end: software, control hardware and Motion Base.",
-    "ms": "MSIMS (Motion and Simulation System) ialah pembangun simulator dan VR yang berpangkalan di Batu Caves, Selangor, Malaysia. Ia mereka bentuk dan membina simulator latihan secara menyeluruh: perisian, perkakasan kawalan dan Motion Base.",
+    "en": "MSIMS (Motion and Simulation System) is a simulator and VR developer based in Batu Caves, Selangor, Malaysia. It designs and builds training simulators end to end: software, custom hardware and Motion Base.",
+    "ms": "MSIMS (Motion and Simulation System) ialah pembangun simulator dan VR yang berpangkalan di Batu Caves, Selangor, Malaysia. Ia mereka bentuk dan membina simulator latihan secara menyeluruh: perisian, custom hardware dan Motion Base.",
 }
 KNOWS = {
     "en": ["training simulators", "virtual reality training", "agricultural machinery simulators", "combine harvester simulator",
            "agricultural drone simulator", "fishing vessel simulator", "oil palm mechanisation training", "maritime simulators",
            "ship-to-shore crane simulator", "excavator simulator", "backhoe loader simulator", "forklift simulator",
-           "motion platforms"],
+           "motion platforms", "custom simulator hardware"],
     "ms": ["simulator latihan", "latihan realiti maya", "simulator jentera pertanian", "simulator jentuai padi",
            "simulator dron pertanian", "simulator bot perikanan", "latihan mekanisasi sawit", "simulator maritim",
            "simulator kren STS", "simulator ekskavator", "simulator jengkaut-pengaut", "simulator forklif",
-           "pelantar gerakan"],
+           "pelantar gerakan", "custom hardware simulator"],
 }
 
 

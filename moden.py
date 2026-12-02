@@ -5,7 +5,7 @@ JL_IMG = {
     "padi": ("sawah-jentanam-menanam",
              "Rice transplanter planting seedlings in a flooded paddy field inside the MSIMS simulator",
              "Jentanam padi menanam anak padi di sawah berair di dalam simulator MSIMS"),
-    "ikan": IMG["Fishing Vessel Simulator"],
+    "ikan": IMG["VR Trawl Crew"],
     "sawit": ("sawit-grabber-sisi",
               "Grabber tractor with its arm raised beside a trailer in an oil palm estate, inside the SIM-SAWIT simulator",
               "Traktor grabber dengan lengan terangkat di sisi treler di ladang sawit, di dalam simulator SIM-SAWIT"),
