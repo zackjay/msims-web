@@ -1,0 +1,160 @@
+# Reka bentuk moden: "jelajah sektor" yang berubah mengikut skrol, animasi muncul, bar kemajuan.
+# Dijalankan di dalam ruang nama build.py (guna SECTORS, PRODUCTS, IMG, img, ST, slug, count).
+
+JL_IMG = {
+    "padi": ("sawah-jentanam-menanam",
+             "Rice transplanter planting seedlings in a flooded paddy field inside the MSIMS simulator",
+             "Jentanam padi menanam anak padi di sawah berair di dalam simulator MSIMS"),
+    "ikan": IMG["Fishing Vessel Simulator"],
+    "sawit": ("sawit-grabber-sisi",
+              "Grabber tractor with its arm raised beside a trailer in an oil palm estate, inside the SIM-SAWIT simulator",
+              "Traktor grabber dengan lengan terangkat di sisi treler di ladang sawit, di dalam simulator SIM-SAWIT"),
+}
+JL_SHORT = {"padi": ("Agriculture", "Pertanian"), "ikan": ("Fisheries", "Perikanan"), "sawit": ("Oil palm", "Sawit"),
+            "maritim": ("Maritime &amp; ports", "Maritim &amp; pelabuhan"), "bina": ("Construction", "Binaan")}
+
+_n = len(SECTORS)
+_panes, _steps = [], []
+for _i, (_k, _en, _ms, _who_en, _who_ms, _what_en, _what_ms) in enumerate(SECTORS):
+    if _k in JL_IMG:
+        _f, _a, _b = JL_IMG[_k]
+        _vis = img(_f, _a, _b, sizes="(max-width:900px) 100vw, 640px")
+    else:
+        _vis = '<div class="jl-art"><i></i><i></i><i></i></div>'
+    _panes.append(f'''        <div class="jl-pane{' on' if _i == 0 else ''}" data-s="{_k}">{_vis}
+          <p class="jl-cap"><b>{_i + 1:02d}</b><span>[[{JL_SHORT[_k][0]}||{JL_SHORT[_k][1]}]]</span></p>
+        </div>''')
+    _rows = "\n".join(
+        f'''          <li><a href="#{slug(p[3][0])}"><span class="nm">[[{p[3][0]}||{p[3][1]}]]</span><span class="st st-{p[2]}">[[{ST[p[2]][0]}||{ST[p[2]][1]}]]</span></a></li>'''
+        for p in PRODUCTS if p[0] == _k)
+    _steps.append(f'''      <article class="jl-step{' on' if _i == 0 else ''}" data-s="{_k}">
+        <p class="jl-no">{_i + 1:02d} / {_n:02d}</p>
+        <h3>[[{_en}||{_ms}]]</h3>
+        <p class="who">[[<span class="lbl">Built for the needs of</span>{_who_en}||<span class="lbl">Dibina untuk keperluan</span>{_who_ms}]]</p>
+        <ul class="jl-list">
+{_rows}
+        </ul>
+        <button class="btn ghost small" data-go="{_k}">[[View {count[_k]} in the catalogue||Lihat {count[_k]} dalam katalog]]</button>
+      </article>''')
+
+JELAJAH = f'''    <div class="jl" id="jelajah">
+      <div class="jl-media" aria-hidden="true">
+        <div class="jl-frame">
+{chr(10).join(_panes)}
+          <div class="jl-prog"><i></i></div>
+        </div>
+      </div>
+      <div class="jl-steps">
+{chr(10).join(_steps)}
+      </div>
+    </div>'''
+
+MODEN_CSS = r'''
+/* ---------- moden: skrol & animasi ---------- */
+.sp{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--brand),var(--amber));pointer-events:none}
+body::before{content:"";position:fixed;inset:-20vh -10vw;z-index:-1;pointer-events:none;
+  background:radial-gradient(42vw 42vw at calc(12% + var(--p,0)*60%) calc(18% + var(--p,0)*30%),rgba(78,122,255,.20),transparent 62%),
+             radial-gradient(36vw 36vw at calc(88% - var(--p,0)*55%) calc(72% - var(--p,0)*25%),rgba(255,180,58,.09),transparent 60%)}
+.top{transition:box-shadow .3s,background .3s}
+.top.scrolled{background:rgba(5,11,28,.72);box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
+.btn{border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(255,180,58,.55)}
+.btn.ghost:hover{box-shadow:0 10px 24px -14px rgba(78,122,255,.7)}
+.console{border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(78,122,255,.55)}
+.js-rv .hero .console{transform:translateY(calc(var(--sy,0)*-.05px));will-change:transform}
+h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.js-rv [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js-rv [data-rv].in{opacity:1;transform:none}
+
+/* katalog: kad bersudut bulat dengan jarak */
+.prods{gap:18px;border:0;background:none}
+.prod{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(22,34,74,.55),rgba(8,14,34,.78));transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.prod:hover{transform:translateY(-6px);border-color:rgba(78,122,255,.75);box-shadow:0 24px 60px -30px rgba(78,122,255,.75)}
+.prod .thumb{transition:filter .5s;filter:saturate(.92) brightness(.94)}
+.prod:hover .thumb{filter:saturate(1.08) brightness(1.04)}
+.filters button{border-radius:999px}
+.slides{border-radius:18px;overflow:hidden}
+
+/* jelajah sektor */
+.jl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:clamp(24px,4vw,48px)}
+.jl-media{position:sticky;top:96px;height:calc(100vh - 128px);min-height:360px;display:flex;align-items:center}
+.jl-frame{position:relative;width:100%;aspect-ratio:3/2;max-height:100%;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#081230;box-shadow:0 40px 90px -45px rgba(78,122,255,.7)}
+.jl-pane{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.jl-pane.on{opacity:1;transform:none}
+.jl-pane img{width:100%;height:100%;object-fit:cover;display:block}
+.jl-pane::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,11,28,0) 45%,rgba(5,11,28,.88))}
+.jl-cap{position:absolute;left:22px;bottom:18px;z-index:2;margin:0;display:flex;align-items:baseline;gap:14px;font:600 clamp(1.3rem,2.4vw,2rem)/1 var(--f-head,var(--f-body));letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.jl-cap b{font:500 .8rem/1 var(--f-mono);color:var(--amber);letter-spacing:.14em}
+.jl-art{position:absolute;inset:0;background:radial-gradient(60% 70% at 70% 30%,rgba(78,122,255,.5),transparent 70%),linear-gradient(160deg,#0b1a48,#050b1c);overflow:hidden}
+.jl-art::before{content:"";position:absolute;inset:-40% -20% -10% -20%;background-image:linear-gradient(rgba(120,160,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.28) 1px,transparent 1px);background-size:44px 44px;transform:perspective(520px) rotateX(62deg) translateY(12%);animation:jlgrid 9s linear infinite}
+.jl-art i{position:absolute;border:1px solid rgba(255,180,58,.55);border-radius:50%;left:62%;top:34%;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);animation:jlping 3.6s ease-out infinite}
+.jl-art i:nth-child(2){animation-delay:1.2s}.jl-art i:nth-child(3){animation-delay:2.4s}
+@keyframes jlgrid{to{background-position:0 44px,0 0}}
+@keyframes jlping{from{opacity:.9;transform:translate(-50%,-50%) scale(.4)}to{opacity:0;transform:translate(-50%,-50%) scale(3.2)}}
+.jl-prog{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.12);z-index:3}
+.jl-prog i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(var(--jp,.2));background:var(--amber);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.jl-step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:6vh 0;opacity:.32;transition:opacity .5s}
+.jl-step.on{opacity:1}
+.jl-step h3{margin:0;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.08}
+.jl-no{margin:0;font:500 .78rem/1 var(--f-mono);letter-spacing:.16em;color:var(--amber)}
+.jl-step .who{margin:0;color:var(--muted);max-width:52ch}
+.jl-step .lbl{display:block;font:500 .7rem/1.6 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.jl-list{list-style:none;margin:6px 0 4px;padding:0;width:100%;border-top:1px solid var(--line)}
+.jl-list li{border-bottom:1px solid var(--line);transform:translateX(-14px);opacity:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s}
+.jl-step.on .jl-list li{transform:none;opacity:1}
+.jl-step.on .jl-list li:nth-child(2){transition-delay:70ms}.jl-step.on .jl-list li:nth-child(3){transition-delay:140ms}.jl-step.on .jl-list li:nth-child(4){transition-delay:210ms}.jl-step.on .jl-list li:nth-child(5){transition-delay:280ms}.jl-step.on .jl-list li:nth-child(6){transition-delay:350ms}.jl-step.on .jl-list li:nth-child(7){transition-delay:420ms}
+.jl-list a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:.72em .2em;text-decoration:none;color:var(--ink);transition:padding .25s,color .25s}
+.jl-list a:hover{padding-left:.7em;color:#fff}
+.jl-list .nm{font-weight:600}
+.jl-list .st{flex:none}
+@media (max-width:900px){
+  .jl{grid-template-columns:1fr;gap:0}
+  .jl-media{top:64px;height:auto;min-height:0;z-index:5;padding:10px 0;background:linear-gradient(180deg,var(--bg) 82%,rgba(5,11,28,0))}
+  .jl-frame{aspect-ratio:16/9;border-radius:16px}
+  .jl-step{min-height:62vh;padding:5vh 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .jl-pane,.jl-step,.jl-list li,.prod,.btn{transition:none}
+  .jl-list li{transform:none;opacity:1}.jl-step{opacity:1}
+  .jl-art::before,.jl-art i{animation:none}
+}
+'''
+
+MODEN_JS = r'''(function(){
+  var d=document,root=d.documentElement,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var bar=d.createElement("div");bar.className="sp";bar.setAttribute("aria-hidden","true");d.body.appendChild(bar);
+  var top=d.querySelector(".top"),tick=false;
+  function onScroll(){
+    if(tick)return;tick=true;
+    requestAnimationFrame(function(){
+      var y=window.scrollY||0,h=root.scrollHeight-window.innerHeight;
+      root.style.setProperty("--p",h>0?(y/h).toFixed(4):0);
+      if(!rm)root.style.setProperty("--sy",Math.min(y,900));
+      if(top)top.classList.toggle("scrolled",y>40);
+      tick=false;
+    });
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  /* jelajah sektor: gambar dan senarai bertukar mengikut langkah yang sedang dibaca */
+  var jl=d.getElementById("jelajah");
+  if(jl&&"IntersectionObserver" in window){
+    var steps=[].slice.call(jl.querySelectorAll(".jl-step")),panes=[].slice.call(jl.querySelectorAll(".jl-pane"));
+    var set=function(k){
+      steps.forEach(function(s,i){var on=s.getAttribute("data-s")===k;s.classList.toggle("on",on);if(on)jl.style.setProperty("--jp",(i+1)/steps.length);});
+      panes.forEach(function(p){p.classList.toggle("on",p.getAttribute("data-s")===k);});
+    };
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(e.target.getAttribute("data-s"));});},{rootMargin:"-45% 0px -45% 0px",threshold:0});
+    steps.forEach(function(s){io.observe(s);});
+  }
+
+  /* muncul semasa skrol */
+  if(rm||!("IntersectionObserver" in window))return;
+  var sel=".head,.prod,.slides,#platform .wrap>*:not(.head),#khidmat .wrap>*:not(.head),#klien .wrap>*:not(.head),#soalan .wrap>*,#hubungi .wrap>*:not(.head),.hero .wrap>*";
+  var els=[].slice.call(d.querySelectorAll(sel));
+  els.forEach(function(el,i){el.setAttribute("data-rv","");if(el.classList.contains("prod"))el.style.setProperty("--d",(i%3)*90+"ms");});
+  root.classList.add("js-rv");
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  els.forEach(function(el){ro.observe(el);});
+  setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight)el.classList.add("in");});},60);
+})();'''

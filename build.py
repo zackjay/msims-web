@@ -189,6 +189,14 @@ PRODUCTS = [
      F_MB),
 ]
 
+SECTORS = [x for x in SECTORS if x[0] != "lasak"]
+PRODUCTS = [p for p in PRODUCTS if p[0] != "lasak"]
+PRODUCTS.append(("ikan", VR, "bina",
+    ("VR Marine Conservation Diver", "VR Penyelam Konservasi"),
+    ("Dive as a marine conservation diver: collect debris from the seabed and propagate coral on nursery frames.",
+     "Menyelam sebagai penyelam konservasi laut: mengutip sampah di dasar laut dan membiak karang pada rangka semaian."),
+    [], F_Q3))
+
 CLIENTS = [
     "Kolej Pertanian Malaysia",
     "Lembaga Kemajuan Ikan Malaysia (LKIM)",
@@ -252,6 +260,9 @@ IMG = {
     "VR Sayangi Laut Kita": ("vr-sayangi-laut-karang",
         "Coral fragments on underwater nursery frames beside a blue crate in VR",
         "Serpihan karang pada rangka semaian dasar laut di sebelah bekas biru dalam VR"),
+    "SIM-SAWIT Haulage": ("sawit-traktor-treler",
+        "Utility tractor and trailer on an estate road between oil palms, inside the SIM-SAWIT simulator",
+        "Traktor utiliti dan treler di jalan ladang di antara pokok sawit, di dalam simulator SIM-SAWIT"),
 }
 PRODUCTS.sort(key=lambda p: p[3][0] not in IMG)  # produk bergambar dahulu; susunan lain kekal
 
@@ -316,8 +327,8 @@ FAQ = [
      ("MSIMS develops training simulators and VR modules in Malaysia. It supplies complete systems, rents units for exhibitions and builds custom simulators for an organisation's own machinery and curriculum.",
       "MSIMS membangunkan simulator latihan dan modul VR di Malaysia. Ia membekalkan sistem lengkap, menyewakan unit untuk pameran dan membina simulator tersuai mengikut jentera dan kurikulum sesebuah organisasi.")),
     (("Which simulators does MSIMS make?", "Simulator apakah yang MSIMS hasilkan?"),
-     ("The catalogue includes a paddy combine harvester simulator, an agricultural drone simulator, a fishing vessel simulator, an oil palm haulage simulator, a patrol boat mission simulator, a ship-to-shore (STS) crane simulator, excavator, backhoe loader and forklift simulators, a 4WD off-road driving simulator, and VR modules for farming, MyGAP, fisheries and marine conservation.",
-      "Katalog merangkumi simulator jentuai padi, simulator dron pertanian, simulator bot perikanan, simulator angkut sawit, simulator misi bot peronda, simulator kren ship-to-shore (STS), simulator ekskavator, jengkaut-pengaut dan forklif, simulator pandu lasak 4WD, serta modul VR untuk pertanian, MyGAP, perikanan dan konservasi laut.")),
+     ("The catalogue includes a paddy combine harvester simulator, an agricultural drone simulator, a fishing vessel simulator, an oil palm haulage simulator, a patrol boat mission simulator, a ship-to-shore (STS) crane simulator, excavator, backhoe loader and forklift simulators, and VR modules for farming, MyGAP, fisheries and marine conservation.",
+      "Katalog merangkumi simulator jentuai padi, simulator dron pertanian, simulator bot perikanan, simulator angkut sawit, simulator misi bot peronda, simulator kren ship-to-shore (STS), simulator ekskavator, jengkaut-pengaut dan forklif, serta modul VR untuk pertanian, MyGAP, perikanan dan konservasi laut.")),
     (("Can the simulators run without an internet connection?", "Bolehkah simulator berjalan tanpa internet?"),
      ("Yes. MSIMS simulators run offline in labs, colleges and exhibition halls, and each licence is locked to its device.",
       "Ya. Simulator MSIMS berjalan luar talian di makmal, kolej dan tapak pameran, dan setiap lesen dikunci pada perantinya.")),
@@ -338,7 +349,7 @@ ABOUT_SECTION = '''<section id="soalan">
       <p class="eyebrow">[[About MSIMS||Tentang MSIMS]]</p>
       <h2>[[A Malaysian simulator developer.||Pembangun simulator Malaysia.]]</h2>
     </div>
-    <p class="about-lede">[[MSIMS (Motion and Simulation System) is a simulator and VR developer based in Batu Caves, Selangor, Malaysia. The company designs and builds training simulators end to end: the software, the control hardware and the Motion Base. Its simulators and VR modules cover agriculture, fisheries, oil palm, maritime and port operations, construction machinery and off-road driving, and are used by Malaysian government agencies and training institutions.||MSIMS (Motion and Simulation System) ialah pembangun simulator dan VR yang berpangkalan di Batu Caves, Selangor, Malaysia. Syarikat ini mereka bentuk dan membina simulator latihan secara menyeluruh: perisian, perkakasan kawalan dan Motion Base. Simulator dan modul VR MSIMS merangkumi pertanian, perikanan, sawit, operasi maritim dan pelabuhan, jentera binaan dan pandu lasak, dan digunakan oleh agensi kerajaan serta institusi latihan di Malaysia.]]</p>
+    <p class="about-lede">[[MSIMS (Motion and Simulation System) is a simulator and VR developer based in Batu Caves, Selangor, Malaysia. The company designs and builds training simulators end to end: the software, the control hardware and the Motion Base. Its simulators and VR modules cover agriculture, fisheries, oil palm, maritime and port operations and construction machinery, and are used by Malaysian government agencies and training institutions.||MSIMS (Motion and Simulation System) ialah pembangun simulator dan VR yang berpangkalan di Batu Caves, Selangor, Malaysia. Syarikat ini mereka bentuk dan membina simulator latihan secara menyeluruh: perisian, perkakasan kawalan dan Motion Base. Simulator dan modul VR MSIMS merangkumi pertanian, perikanan, sawit, operasi maritim dan pelabuhan serta jentera binaan, dan digunakan oleh agensi kerajaan serta institusi latihan di Malaysia.]]</p>
     <p class="faq-title">[[Frequently asked questions||Soalan lazim]]</p>
     <div class="faq">
 %s
@@ -386,7 +397,7 @@ filters = "\n".join(
     f'      <button aria-pressed="false" data-f="{k}" data-s="{k}"><span>[[{en}||{ms}]]</span><span class="n">{count[k]}</span></button>'
     for k, en, ms in [("padi", "Agriculture", "Pertanian"), ("ikan", "Fisheries", "Perikanan"),
                       ("sawit", "Oil palm", "Sawit"), ("maritim", "Maritime", "Maritim"),
-                      ("bina", "Construction", "Binaan"), ("lasak", "Off-road", "Pandu lasak")])
+                      ("bina", "Construction", "Binaan")])
 
 # ------------------------------------------------------------------ badan
 BODY = f'''<body>
@@ -419,7 +430,7 @@ BODY = f'''<body>
       <div>
         <p class="eyebrow">[[Simulator system developer · Batu Caves, Selangor||Pembangun sistem simulator · Batu Caves, Selangor]]</p>
         <h1>[[Malaysian-built training simulators for <em>farm, sea and construction site.</em>||Simulator latihan buatan Malaysia untuk <em>ladang, laut dan tapak bina.</em>]]</h1>
-        <p class="lede">[[MSIMS designs and builds complete simulator and VR systems: software, control hardware and Motion Base. Trainees learn to operate combine harvesters, fishing vessels, oil palm tractors, patrol boats, excavators and four-wheel drives in Malaysian environments, with no risk to people or machinery.||MSIMS mereka bentuk dan membina sistem simulator dan VR secara menyeluruh: perisian, perkakasan kawalan dan Motion Base. Pelatih belajar mengendali jentuai padi, bot nelayan, traktor sawit, bot peronda, jengkaut dan pacuan empat roda dalam persekitaran Malaysia, tanpa risiko kepada orang atau jentera.]]</p>
+        <p class="lede">[[MSIMS designs and builds complete simulator and VR systems: software, control hardware and Motion Base. Trainees learn to operate combine harvesters, fishing vessels, oil palm tractors, patrol boats and excavators in Malaysian environments, with no risk to people or machinery.||MSIMS mereka bentuk dan membina sistem simulator dan VR secara menyeluruh: perisian, perkakasan kawalan dan Motion Base. Pelatih belajar mengendali jentuai padi, bot nelayan, traktor sawit, bot peronda dan jengkaut dalam persekitaran Malaysia, tanpa risiko kepada orang atau jentera.]]</p>
         <div class="cta">
           <a class="btn" href="#hubungi">[[Request a demo||Minta demo]]</a>
           <a class="btn ghost" href="#produk">[[See all simulators||Lihat semua simulator]]</a>
@@ -434,7 +445,6 @@ BODY = f'''<body>
           <button role="tab" aria-selected="false" data-k="sawit">[[Oil palm||Sawit]]</button>
           <button role="tab" aria-selected="false" data-k="maritim">[[Maritime||Maritim]]</button>
           <button role="tab" aria-selected="false" data-k="bina">[[Construction||Binaan]]</button>
-          <button role="tab" aria-selected="false" data-k="lasak">[[Off-road||Lasak]]</button>
         </div>
         <div class="view">
           <canvas id="sim" role="img" aria-label="Wireframe terrain moving with the selected scenario"></canvas>
@@ -451,7 +461,7 @@ BODY = f'''<body>
     </div>
 
     <dl class="facts-strip">
-      <div><dt>{len(SECTORS)}</dt><dd>[[sectors: agriculture, fisheries, oil palm, maritime, construction, off-road driving||sektor: pertanian, perikanan, sawit, maritim, binaan, pandu lasak]]</dd></div>
+      <div><dt>{len(SECTORS)}</dt><dd>[[sectors: agriculture, fisheries, oil palm, maritime and construction||sektor: pertanian, perikanan, sawit, maritim dan binaan]]</dd></div>
       <div><dt>{len(PRODUCTS)}</dt><dd>[[simulators and VR modules in the catalogue||simulator dan modul VR dalam katalog]]</dd></div>
       <div><dt>{len(CLIENTS)}</dt><dd>[[agencies and institutions as clients||agensi dan institusi sebagai klien]]</dd></div>
       <div><dt>BM</dt><dd>[[interface, instructions and reports in Bahasa Melayu||antara muka, arahan dan laporan dalam Bahasa Melayu]]</dd></div>
@@ -467,7 +477,7 @@ BODY = f'''<body>
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">[[Sectors||Sektor]]</p>
-      <h2>[[Six sectors, one developer.||Enam sektor, satu pembangun.]]</h2>
+      <h2>[[Five sectors, one developer.||Lima sektor, satu pembangun.]]</h2>
       <p class="sub">[[Every simulator is built around the machinery, waters and working procedures found in Malaysia, not adapted from foreign software.||Setiap simulator dibina mengikut jentera, perairan dan prosedur kerja di Malaysia, bukan diubah suai daripada perisian luar negara.]]</p>
     </div>
 
@@ -598,7 +608,6 @@ BODY = f'''<body>
               <option value="Oil palm and commodities">[[Oil palm and commodities||Sawit dan komoditi]]</option>
               <option value="Maritime and ports">[[Maritime and ports||Maritim dan pelabuhan]]</option>
               <option value="Construction">[[Construction||Binaan]]</option>
-              <option value="Off-road driving">[[Off-road driving||Pandu lasak]]</option>
             </select>
           </label>
           <label for="f-jenis"><span>[[Enquiry type||Jenis pertanyaan]]</span>
@@ -634,6 +643,10 @@ BODY = f'''<body>
 '''
 
 # ------------------------------------------------------------------ terjemah
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "moden.py"), encoding="utf-8").read())
+assert sector_rows in BODY
+BODY = BODY.replace(sector_rows, JELAJAH)
+
 ATTR_RE = re.compile(r'(alt|placeholder|aria-label)="\[\[(.*?)\|\|(.*?)\]\]"', re.S)
 EL_RE = re.compile(r"<([a-z0-9]+)([^<>]*)>\[\[(.*?)\|\|(.*?)\]\]", re.S)
 
@@ -881,12 +894,12 @@ TODAY = "2026-11-22"
 META = {
     "en": {
         "title": "MSIMS | Training Simulator &amp; VR Developer in Malaysia",
-        "desc": "MSIMS builds training simulators and VR in Malaysia for agriculture, fisheries, oil palm, maritime, ports, construction and off-road driving. Request a demo.",
+        "desc": "MSIMS builds training simulators and VR in Malaysia for agriculture, fisheries, oil palm, maritime, ports and construction. Request a demo.",
         "path": "/", "locale": "en_MY",
     },
     "ms": {
         "title": "MSIMS | Pembangun Simulator Latihan &amp; VR di Malaysia",
-        "desc": "MSIMS membina simulator latihan dan VR di Malaysia untuk pertanian, perikanan, sawit, maritim, pelabuhan, binaan dan pandu lasak. Minta demo.",
+        "desc": "MSIMS membina simulator latihan dan VR di Malaysia untuk pertanian, perikanan, sawit, maritim, pelabuhan dan binaan. Minta demo.",
         "path": "/ms/", "locale": "ms_MY",
     },
 }
@@ -898,11 +911,11 @@ KNOWS = {
     "en": ["training simulators", "virtual reality training", "agricultural machinery simulators", "combine harvester simulator",
            "agricultural drone simulator", "fishing vessel simulator", "oil palm mechanisation training", "maritime simulators",
            "ship-to-shore crane simulator", "excavator simulator", "backhoe loader simulator", "forklift simulator",
-           "off-road driving simulator", "motion platforms"],
+           "motion platforms"],
     "ms": ["simulator latihan", "latihan realiti maya", "simulator jentera pertanian", "simulator jentuai padi",
            "simulator dron pertanian", "simulator bot perikanan", "latihan mekanisasi sawit", "simulator maritim",
            "simulator kren STS", "simulator ekskavator", "simulator jengkaut-pengaut", "simulator forklif",
-           "simulator pandu lasak", "pelantar gerakan"],
+           "pelantar gerakan"],
 }
 
 
@@ -1017,6 +1030,9 @@ def page(lang, mode, beta):
     else:
         script = script.replace("__I18N__", I18N_JS.replace("__MS__", json.dumps(ms_map, ensure_ascii=False).replace("</", "<\\/")))
     out = head(lang, root, mode, beta) + body + "\n<script>\n" + script + "\n</script>\n</body>\n</html>\n"
+    assert out.count("</style>") == 1
+    out = out.replace("</style>", MODEN_CSS + "</style>").replace("\n</script>\n</body>", "\n</script>\n<script>\n" + MODEN_JS + "\n</script>\n</body>")
+    out = out.replace("@@R@@", root)
     assert "@@" not in out
     visible = re.sub(r"<style>.*?</style>|<script>.*?</script>|<!DOCTYPE html>", "", out, flags=re.S) + json.dumps(ms_map, ensure_ascii=False)
     for bad in (r"[Rr]ubri", r"Unreal", r"UE5", r"\bHTML\b", r"Three\.js", r"\bWeb\b"):
@@ -1061,7 +1077,7 @@ write(OUT + "/site/sitemap.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 
 sector_en = {s[0]: plain(s[1]) for s in SECTORS}
 llms = ["# MSIMS (Motion and Simulation System)", "",
-        "> " + ABOUT["en"] + " Its simulators and VR modules cover agriculture, fisheries, oil palm, maritime and port operations, construction machinery and off-road driving.", "",
+        "> " + ABOUT["en"] + " Its simulators and VR modules cover agriculture, fisheries, oil palm, maritime and port operations and construction machinery.", "",
         "MSIMS Tech Services, No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, Selangor, Malaysia. Email sales@msims.tech, phone +6017-22 33 070.", "",
         "## Pages", "",
         "- [MSIMS home (English)](%s/): sectors, platform, full simulator catalogue, services, clients, FAQ and enquiry form" % BASE,

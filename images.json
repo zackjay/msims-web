@@ -241,5 +241,56 @@
     36900
    ]
   ]
+ },
+ "sawit-grabber-sisi": {
+  "src": "sim-sawit_13_traktor-grabber_luar-kamera-sisi.jpg",
+  "crop": [
+   2850,
+   1900
+  ],
+  "out": [
+   [
+    1200,
+    147260
+   ],
+   [
+    600,
+    45352
+   ]
+  ]
+ },
+ "sawit-traktor-treler": {
+  "src": "sim-sawit_03_luar-kenderaan_kamera-sisi.jpg",
+  "crop": [
+   3090,
+   2060
+  ],
+  "out": [
+   [
+    1200,
+    253286
+   ],
+   [
+    600,
+    75018
+   ]
+  ]
+ },
+ "sawah-jentanam-menanam": {
+  "src": "sim-harvester_07_jentanam-padi_dekat-unit-penanam.jpg",
+  "crop": [
+   3240,
+   2160
+  ],
+  "out": [
+   [
+    1200,
+    95792
+   ],
+   [
+    600,
+    28560
+   ]
+  ]
  }
 }
