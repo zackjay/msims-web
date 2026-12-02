@@ -51,6 +51,10 @@ JELAJAH = f'''    <div class="jl" id="jelajah">
 
 MODEN_CSS = r'''
 /* ---------- moden: skrol & animasi ---------- */
+/* bar atas (logo, menu, tukar bahasa) sentiasa kekal di atas skrin */
+html{scroll-padding-top:calc(var(--top-h,76px) + 14px)}
+body{overflow-x:clip;padding-top:var(--top-h,76px)}
+.top{position:fixed;top:0;left:0;right:0;z-index:50}
 .sp{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--brand),var(--amber));pointer-events:none}
 body::before{content:"";position:fixed;inset:-20vh -10vw;z-index:-1;pointer-events:none;
   background:radial-gradient(42vw 42vw at calc(12% + var(--p,0)*60%) calc(18% + var(--p,0)*30%),rgba(78,122,255,.20),transparent 62%),
@@ -134,6 +138,9 @@ MODEN_JS = r'''(function(){
       tick=false;
     });
   }
+  function topH(){if(top)root.style.setProperty("--top-h",top.offsetHeight+"px");}
+  topH();window.addEventListener("resize",topH);window.addEventListener("load",topH);
+  if(top&&"ResizeObserver" in window)new ResizeObserver(topH).observe(top);
   window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 
   /* jelajah sektor: gambar dan senarai bertukar mengikut langkah yang sedang dibaca */

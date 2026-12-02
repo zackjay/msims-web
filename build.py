@@ -27,8 +27,8 @@ SECTORS = [
     ("ikan", "Fisheries simulators", "Simulator perikanan",
      "Department of Fisheries, Fisheries Development Authority of Malaysia (LKIM), fisheries colleges, fishermen's associations",
      "Jabatan Perikanan, Lembaga Kemajuan Ikan Malaysia (LKIM), kolej perikanan, persatuan nelayan",
-     "Fishing Vessel · VR Purse Seine Crew · VR Trawl Crew · VR Sayangi Laut Kita",
-     "Bot Perikanan · VR Krew Pukat Jerut · VR Krew Pukat Tunda · VR Sayangi Laut Kita"),
+     "Fishing Vessel · VR Purse Seine Crew · VR Trawl Crew · VR Marine Life",
+     "Bot Perikanan · VR Krew Pukat Jerut · VR Krew Pukat Tunda · VR Hidupan Marin"),
     ("sawit", "Oil palm simulators", "Simulator sawit",
      "Ministry of Plantation and Commodities (KPK), oil palm training centres, estate management",
      "Kementerian Perladangan dan Komoditi (KPK), pusat latihan sawit, pengurusan ladang",
@@ -122,7 +122,7 @@ PRODUCTS = [
       "Modul ekspo yang membawa pengunjung ke geladak bot pukat tunda, lengkap dengan kawalan winch."),
      [], F_VR),
     ("ikan", VR, "sedia",
-     ("VR Sayangi Laut Kita", "VR Sayangi Laut Kita"),
+     ("VR Marine Life", "VR Hidupan Marin"),
      ("Dive in Malaysia's marine parks as a conservation diver: collecting rubbish and propagating coral against the clock.",
       "Menyelam di taman laut Malaysia sebagai penyelam konservasi: mengutip sampah dan membiak karang dalam had masa."),
      [("Choice of dive sites", "Pilihan tapak selaman"),
@@ -191,12 +191,6 @@ PRODUCTS = [
 
 SECTORS = [x for x in SECTORS if x[0] != "lasak"]
 PRODUCTS = [p for p in PRODUCTS if p[0] != "lasak"]
-PRODUCTS.append(("ikan", VR, "bina",
-    ("VR Marine Conservation Diver", "VR Penyelam Konservasi"),
-    ("Dive as a marine conservation diver: collect debris from the seabed and propagate coral on nursery frames.",
-     "Menyelam sebagai penyelam konservasi laut: mengutip sampah di dasar laut dan membiak karang pada rangka semaian."),
-    [], F_Q3))
-
 CLIENTS = [
     "Kolej Pertanian Malaysia",
     "Lembaga Kemajuan Ikan Malaysia (LKIM)",
@@ -257,7 +251,7 @@ IMG = {
     "VR Trawl Crew": ("vr-pukat-tunda-geladak",
         "Three crew members in orange coveralls on a trawler deck in VR",
         "Tiga krew berpakaian jingga di geladak bot pukat tunda dalam VR"),
-    "VR Sayangi Laut Kita": ("vr-sayangi-laut-karang",
+    "VR Marine Life": ("vr-sayangi-laut-karang",
         "Coral fragments on underwater nursery frames beside a blue crate in VR",
         "Serpihan karang pada rangka semaian dasar laut di sebelah bekas biru dalam VR"),
     "SIM-SAWIT Haulage": ("sawit-traktor-treler",
@@ -277,7 +271,7 @@ SLIDES = [
     ("vr-durian-pavilion-ai", ("VR Durian Experience", "Pengalaman VR Durian"),
      ("A visitor explores the virtual durian orchard at a Malaysia pavilion.", "Seorang pengunjung meneroka dusun durian maya di pavilion Malaysia."),
      ("Visitor wearing a VR headset at the Virtual Durian Experience booth in a Malaysia pavilion", "Pengunjung memakai set kepala VR di reruai Virtual Durian Experience dalam pavilion Malaysia")),
-    ("vr-sayangi-laut-penyu", ("VR Sayangi Laut Kita", "VR Sayangi Laut Kita"),
+    ("vr-sayangi-laut-penyu", ("VR Marine Life", "VR Hidupan Marin"),
      ("Swimming beside a sea turtle over a virtual coral reef.", "Berenang di sisi penyu di atas terumbu karang maya."),
      ("Sea turtle swimming over a coral reef, seen through VR diver gloves", "Penyu berenang di atas terumbu karang, dilihat melalui sarung tangan penyelam VR")),
     ("vr-pukat-tunda-krew", ("VR Trawl Crew", "VR Krew Pukat Tunda"),
