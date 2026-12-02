@@ -306,6 +306,8 @@ for _k in ("Paddy Combine Harvester Simulator", "Agricultural Drone Simulator", 
 IMG["Paddy Combine Harvester Simulator"] = ("sawah-jentanam-menanam",
     "Rice transplanter planting seedlings in a flooded paddy field inside the MSIMS simulator",
     "Jentanam padi menanam anak padi di sawah berair di dalam simulator MSIMS")
+_satu = lambda t: t if ". " not in t else t.split(". ")[0] + "."
+PRODUCTS = [(p[0], p[1], p[2], p[3], (_satu(p[4][0]), _satu(p[4][1])), [], p[6]) for p in PRODUCTS]
 PRODUCTS.sort(key=lambda p: p[3][0] not in IMG)
 
 _slides = "\n".join('''      <figure class="slide%s">
@@ -356,14 +358,14 @@ FAQ = [
      ("Use the enquiry form on this page, email sales@msims.tech or call +6017-22 33 070. MSIMS is at No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, Selangor.",
       "Gunakan borang pertanyaan di laman ini, e-mel sales@msims.tech atau hubungi +6017-22 33 070. MSIMS terletak di No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, Selangor.")),
 ]
-_faq = "\n".join("      <div><h3>[[%s||%s]]</h3><p>[[%s||%s]]</p></div>" % (q[0], q[1], a[0], a[1]) for q, a in FAQ)
+_faq = "\n".join("      <details><summary>[[%s||%s]]</summary><p>[[%s||%s]]</p></details>" % (q[0], q[1], a[0], a[1]) for q, a in FAQ)
 ABOUT_SECTION = '''<section id="soalan">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">[[About MSIMS||Tentang MSIMS]]</p>
       <h2>[[A Malaysian simulator developer.||Pembangun simulator Malaysia.]]</h2>
     </div>
-    <p class="about-lede">[[MSIMS (Motion and Simulation System) is a simulator and VR developer based in Batu Caves, Selangor, Malaysia. The company designs and builds training simulators end to end: the software, the control hardware and the Motion Base. Its simulators and VR modules cover agriculture, fisheries, oil palm, maritime and port operations and construction machinery, and are used by Malaysian government agencies and training institutions.||MSIMS (Motion and Simulation System) ialah pembangun simulator dan VR yang berpangkalan di Batu Caves, Selangor, Malaysia. Syarikat ini mereka bentuk dan membina simulator latihan secara menyeluruh: perisian, perkakasan kawalan dan Motion Base. Simulator dan modul VR MSIMS merangkumi pertanian, perikanan, sawit, operasi maritim dan pelabuhan serta jentera binaan, dan digunakan oleh agensi kerajaan serta institusi latihan di Malaysia.]]</p>
+    <p class="about-lede">[[MSIMS (Motion and Simulation System) builds training simulators and VR in Batu Caves, Selangor: software, custom hardware and Motion Base, end to end.||MSIMS (Motion and Simulation System) membina simulator latihan dan VR di Batu Caves, Selangor: perisian, custom hardware dan Motion Base, secara menyeluruh.]]</p>
     <p class="faq-title">[[Frequently asked questions||Soalan lazim]]</p>
     <div class="faq">
 %s
@@ -422,11 +424,11 @@ BODY = f'''<body>
   <div class="wrap">
     <a class="brand" href="#atas" aria-label="MSIMS, back to top"><img src="@@R@@assets/msims-logo-putih.svg" alt="MSIMS, Motion and Simulation System" width="204" height="60"></a>
     <nav aria-label="Main">
+      <a href="#platform">[[Capabilities||Keupayaan]]</a>
       <a href="#sektor">[[Sectors||Sektor]]</a>
-      <a href="#platform">[[Platform||Platform]]</a>
       <a href="#produk">[[Simulators||Simulator]]</a>
-      <a href="#khidmat">[[Services||Perkhidmatan]]</a>
       <a href="#klien">[[Clients||Klien]]</a>
+      <a href="#khidmat">[[Services||Perkhidmatan]]</a>
       <a href="#soalan">[[FAQ||Soalan lazim]]</a>
     </nav>
     <div class="lang" role="group" aria-label="Language / Bahasa">
@@ -443,8 +445,8 @@ BODY = f'''<body>
     <div class="hero-grid">
       <div>
         <p class="eyebrow">[[Simulator system developer · Batu Caves, Selangor||Pembangun sistem simulator · Batu Caves, Selangor]]</p>
-        <h1>[[Malaysian-built training simulators for <em>farm, sea and construction site.</em>||Simulator latihan buatan Malaysia untuk <em>ladang, laut dan tapak bina.</em>]]</h1>
-        <p class="lede">[[MSIMS designs and builds complete simulator and VR systems: software, custom hardware built to suit each use, and Motion Base. Trainees learn to operate combine harvesters, fishing vessels, oil palm tractors, patrol boats and excavators in Malaysian environments, with no risk to people or machinery.||MSIMS mereka bentuk dan membina sistem simulator dan VR secara menyeluruh: perisian, custom hardware mengikut kesesuaian kegunaan, dan Motion Base. Pelatih belajar mengendali jentuai padi, bot nelayan, traktor sawit, bot peronda dan jengkaut dalam persekitaran Malaysia, tanpa risiko kepada orang atau jentera.]]</p>
+        <h1>[[Malaysian-built simulators. <em>Real skills, zero risk.</em>||Simulator buatan Malaysia. <em>Kemahiran sebenar, risiko sifar.</em>]]</h1>
+        <p class="lede">[[Software, custom hardware and Motion Base, built under one roof for agriculture, fisheries, oil palm, maritime and construction training.||Perisian, custom hardware dan Motion Base, dibina di bawah satu bumbung untuk latihan pertanian, perikanan, sawit, maritim dan binaan.]]</p>
         <div class="cta">
           <a class="btn" href="#hubungi">[[Request a demo||Minta demo]]</a>
           <a class="btn ghost" href="#produk">[[See all simulators||Lihat semua simulator]]</a>
@@ -492,7 +494,7 @@ BODY = f'''<body>
     <div class="head">
       <p class="eyebrow">[[Sectors||Sektor]]</p>
       <h2>[[Five sectors, one developer.||Lima sektor, satu pembangun.]]</h2>
-      <p class="sub">[[Every simulator is built around the machinery, waters and working procedures found in Malaysia, not adapted from foreign software.||Setiap simulator dibina mengikut jentera, perairan dan prosedur kerja di Malaysia, bukan diubah suai daripada perisian luar negara.]]</p>
+      <p class="sub">[[Built around Malaysian machinery, waters and working procedures.||Dibina mengikut jentera, perairan dan prosedur kerja Malaysia.]]</p>
     </div>
 
 {sector_rows}
@@ -503,27 +505,27 @@ BODY = f'''<body>
   <div class="wrap">
     <div class="plat-top">
     <div class="head">
-      <p class="eyebrow">[[Platform||Platform]]</p>
+      <p class="eyebrow">[[Capabilities||Keupayaan]]</p>
       <h2>[[From code to a seat that moves.||Dari kod hingga kerusi yang bergerak.]]</h2>
-      <p class="sub">[[Software and hardware are developed under one roof. As a result, every MSIMS simulator shares the same standards for controls, scoring and maintenance.||Perisian dan perkakasan dibangunkan di bawah satu bumbung. Hasilnya, setiap simulator MSIMS berkongsi piawaian kawalan, pemarkahan dan penyelenggaraan yang sama.]]</p>
+      <p class="sub">[[Software and custom hardware, built under one roof.||Perisian dan custom hardware, dibina di bawah satu bumbung.]]</p>
     </div>
     {RIG_FIGURE}
     </div>
 
     <dl class="specs">
-      <div><dt>4<small>DOF</small></dt><dd>[[Motion Base that follows the ground surface and waves in the simulation||Motion Base yang bergerak mengikut permukaan tanah dan ombak dalam simulasi]]</dd></div>
-      <div><dt>60<small>Hz</small></dt><dd>[[Motion telemetry from software to platform||Telemetri gerakan dari perisian ke pelantar]]</dd></div>
-      <div><dt>100</dt><dd>[[Full marks for each training session, scored automatically||Markah penuh bagi setiap sesi latihan, dikira secara automatik]]</dd></div>
-      <div><dt>0</dt><dd>[[Internet connections needed during training||Sambungan internet diperlukan semasa latihan]]</dd></div>
+      <div><dt>4<small>DOF</small></dt><dd>[[Motion Base that follows ground and waves||Motion Base yang mengikut tanah dan ombak]]</dd></div>
+      <div><dt>60<small>Hz</small></dt><dd>[[Motion telemetry||Telemetri gerakan]]</dd></div>
+      <div><dt>100</dt><dd>[[Marks per session, scored automatically||Markah setiap sesi, dikira automatik]]</dd></div>
+      <div><dt>0</dt><dd>[[Internet needed to train||Internet diperlukan untuk berlatih]]</dd></div>
     </dl>
 
     <dl class="caps">
-      <div><dt>[[Custom hardware to suit the use||Custom hardware mengikut kegunaan]]</dt><dd>[[Force-feedback steering wheels, dual joystick levers in ISO and SAE patterns, ship consoles, throttle levers and drone remote controllers. Each control set is custom hardware, built or adapted for the machine being trained on.||Stereng force-feedback, tuil joystick berkembar corak ISO dan SAE, konsol kapal, tuil pecutan dan alat kawalan jauh dron. Setiap set kawalan ialah custom hardware, dibina atau diubah suai mengikut jentera yang dilatih.]]</dd></div>
-      <div><dt>[[Instructor console on a tablet||Konsol jurulatih di tablet]]</dt><dd>[[Instructors launch scenarios, change weather and wind, and monitor trainees from a tablet.||Jurulatih melancarkan senario, menukar cuaca dan angin, serta memantau pelatih dari tablet.]]</dd></div>
-      <div><dt>[[Scoring and transcripts||Pemarkahan dan transkrip]]</dt><dd>[[Trainee name and ID records, session reports and printable competency transcripts.||Rekod nama dan ID pelatih, laporan sesi dan transkrip kompetensi yang boleh dicetak.]]</dd></div>
-      <div><dt>[[Offline and licensed||Luar talian dan berlesen]]</dt><dd>[[Runs without internet in labs, colleges or exhibition halls. Licences are locked to the device.||Berjalan tanpa internet di makmal, kolej atau tapak pameran. Lesen dikunci pada peranti.]]</dd></div>
-      <div><dt>[[VR modules||Modul VR]]</dt><dd>[[VR experiences for Meta Quest 3 headsets, suited to exhibitions and public learning.||Pengalaman VR untuk set kepala Meta Quest 3, sesuai untuk pameran dan pembelajaran awam.]]</dd></div>
-      <div><dt>[[Malaysian environments||Persekitaran Malaysia]]</dt><dd>[[Paddy fields, oil palm and rubber estates, Langkawi waters, construction sites and village roads, modelled on how they look locally.||Sawah, ladang sawit dan getah, perairan Langkawi, tapak bina dan jalan kampung dimodelkan mengikut rupa tempatan.]]</dd></div>
+      <div><dt>[[Custom hardware to suit the use||Custom hardware mengikut kegunaan]]</dt><dd>[[Steering wheels, joysticks, ship consoles and drone controllers, built for each machine.||Stereng, joystick, konsol kapal dan alat kawalan dron, dibina mengikut setiap jentera.]]</dd></div>
+      <div><dt>[[Instructor console on a tablet||Konsol jurulatih di tablet]]</dt><dd>[[Launch scenarios, change the weather, watch every trainee.||Lancar senario, tukar cuaca, pantau setiap pelatih.]]</dd></div>
+      <div><dt>[[Scoring and transcripts||Pemarkahan dan transkrip]]</dt><dd>[[Automatic marks, session reports, printable transcripts.||Markah automatik, laporan sesi, transkrip boleh cetak.]]</dd></div>
+      <div><dt>[[Offline and licensed||Luar talian dan berlesen]]</dt><dd>[[No internet needed. Licence locked to the device.||Tanpa internet. Lesen dikunci pada peranti.]]</dd></div>
+      <div><dt>[[VR modules||Modul VR]]</dt><dd>[[Meta Quest 3 experiences for expos and public learning.||Pengalaman Meta Quest 3 untuk ekspo dan pembelajaran awam.]]</dd></div>
+      <div><dt>[[Malaysian environments||Persekitaran Malaysia]]</dt><dd>[[Paddy fields, estates, local waters and construction sites.||Sawah, ladang, perairan tempatan dan tapak bina.]]</dd></div>
     </dl>
   </div>
 </section>
@@ -533,7 +535,7 @@ BODY = f'''<body>
     <div class="head">
       <p class="eyebrow">[[Catalogue||Katalog]]</p>
       <h2>[[Simulators and VR modules.||Simulator dan modul VR.]]</h2>
-      <p class="sub">[[Filter by sector. Each product's status is shown plainly: some are ready to supply, some can be demonstrated, some are still in development.||Tapis mengikut sektor. Status setiap produk ditunjukkan dengan jujur: ada yang sedia dibekal, ada yang boleh didemo, ada yang masih dibangunkan.]]</p>
+      <p class="sub">[[Filter by sector. Status shown plainly.||Tapis mengikut sektor. Status dipaparkan dengan jelas.]]</p>
     </div>
 
     <div class="filters" role="group" aria-label="Sector filter">
@@ -563,9 +565,9 @@ BODY = f'''<body>
       <h2>[[Three ways to work with us.||Tiga cara bekerjasama.]]</h2>
     </div>
     <div class="svc">
-      <div><h3>[[System sales||Jualan sistem]]</h3><p>[[Complete simulator and VR systems: software, PC, displays, controls and Motion Base, installed and tested at your premises.||Sistem simulator dan VR lengkap: perisian, PC, paparan, kawalan dan Motion Base, dipasang dan diuji di premis anda.]]</p></div>
-      <div><h3>[[Exhibition rental||Sewaan pameran]]</h3><p>[[Simulator and VR units for expos, open days and outreach programmes, with short scenarios suited to the public.||Unit simulator dan VR untuk ekspo, hari terbuka dan program jangkauan, dengan senario pendek yang sesuai untuk orang awam.]]</p></div>
-      <div><h3>[[Custom development||Pembangunan tersuai]]</h3><p>[[New simulators or VR modules built around your organisation's machinery, curriculum and working procedures.||Simulator atau modul VR baharu mengikut jentera, kurikulum dan prosedur kerja organisasi anda.]]</p></div>
+      <div><h3>[[System sales||Jualan sistem]]</h3><p>[[Complete systems, installed and tested at your premises.||Sistem lengkap, dipasang dan diuji di premis anda.]]</p></div>
+      <div><h3>[[Exhibition rental||Sewaan pameran]]</h3><p>[[Simulator and VR units for expos and open days.||Unit simulator dan VR untuk ekspo dan hari terbuka.]]</p></div>
+      <div><h3>[[Custom development||Pembangunan tersuai]]</h3><p>[[New simulators built around your machinery and curriculum.||Simulator baharu mengikut jentera dan kurikulum anda.]]</p></div>
     </div>
   </div>
 </section>
@@ -640,7 +642,7 @@ BODY = f'''<body>
           <button class="btn" type="submit" id="f-send">[[Send enquiry||Hantar pertanyaan]]</button>
           <span id="f-status" role="status" aria-live="polite"></span>
         </div>
-        <p class="hint">[[Your enquiry goes straight to the MSIMS team by email. We reply to the address you give.||Pertanyaan anda dihantar terus kepada pasukan MSIMS melalui e-mel. Kami membalas ke alamat yang anda beri.]]</p>
+        <p class="hint">[[Goes straight to the MSIMS team by email.||Terus kepada pasukan MSIMS melalui e-mel.]]</p>
       </form>
     </div>
   </div>
@@ -660,6 +662,13 @@ BODY = f'''<body>
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "moden.py"), encoding="utf-8").read())
 assert sector_rows in BODY
 BODY = BODY.replace(sector_rows, JELAJAH)
+_blk = {m.group(1): m.group(0) for m in re.finditer(r'<section id="([a-z]+)".*?</section>', BODY, flags=re.S)}
+_susun = ("platform", "sektor", "produk", "klien", "khidmat", "lapangan", "soalan", "hubungi")
+assert set(_blk) == set(_susun), sorted(_blk)
+_a = min(BODY.index(b) for b in _blk.values()); _z = max(BODY.index(b) + len(b) for b in _blk.values())
+_sisa = re.sub(r'<section id="[a-z]+".*?</section>', "", BODY[_a:_z], flags=re.S).replace('<div class="wrap"><div class="ruler" aria-hidden="true"></div></div>', "")
+assert not _sisa.strip(), _sisa[:200]
+BODY = BODY[:_a] + "\n\n".join(_blk[k] for k in _susun) + BODY[_z:]
 
 ATTR_RE = re.compile(r'(alt|placeholder|aria-label)="\[\[(.*?)\|\|(.*?)\]\]"', re.S)
 EL_RE = re.compile(r"<([a-z0-9]+)([^<>]*)>\[\[(.*?)\|\|(.*?)\]\]", re.S)

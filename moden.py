@@ -79,6 +79,14 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
 .filters button{border-radius:999px}
 .slides{border-radius:18px;overflow:hidden}
 
+/* soalan lazim: akordion */
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;position:relative;padding:16px 36px 16px 0;font:600 1.05rem/1.35 var(--f-body);color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--amber);font:500 1.5rem/1 var(--f-mono);transition:transform .25s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{margin:0 0 16px;color:var(--muted);font-size:.98rem;line-height:1.55}
+
 /* jelajah sektor */
 .jl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:clamp(24px,4vw,48px)}
 .jl-media{position:sticky;top:96px;height:calc(100vh - 128px);min-height:360px;display:flex;align-items:center}
