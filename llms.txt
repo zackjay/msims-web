@@ -1,6 +1,6 @@
 # MSIMS (Motion and Simulation System)
 
-> MSIMS (Motion and Simulation System) is a simulator and VR developer based in Batu Caves, Selangor, Malaysia. It designs and builds training simulators end to end: software, control hardware and Motion Base. Its simulators and VR modules cover agriculture, fisheries, oil palm, maritime and port operations, construction machinery and off-road driving.
+> MSIMS (Motion and Simulation System) is a simulator and VR developer based in Batu Caves, Selangor, Malaysia. It designs and builds training simulators end to end: software, control hardware and Motion Base. Its simulators and VR modules cover agriculture, fisheries, oil palm, maritime and port operations and construction machinery.
 
 MSIMS Tech Services, No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, Selangor, Malaysia. Email sales@msims.tech, phone +6017-22 33 070.
 
@@ -24,6 +24,7 @@ MSIMS Tech Services, No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, 
 - VR Trawl Crew (VR module; ready to supply): An expo module that puts visitors on the deck of a trawler, complete with winch controls.
 - VR Sayangi Laut Kita (VR module; ready to supply): Dive in Malaysia's marine parks as a conservation diver: collecting rubbish and propagating coral against the clock.
 - VR Purse Seine Crew (VR module; demo available): Players become the crew of a fishing vessel: lowering the fish aggregating device, setting the net and hauling in the catch with hand controllers.
+- VR Marine Conservation Diver (VR module; in development): Dive as a marine conservation diver: collect debris from the seabed and propagate coral on nursery frames.
 
 ## Oil palm simulators
 
@@ -40,10 +41,6 @@ MSIMS Tech Services, No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, 
 - Excavator Simulator (Simulator; demo available): A crawler excavator from the cab view, with two joystick levers as the left and right consoles.
 - Backhoe Loader Simulator (Simulator; demo available): A backhoe loader with particle soil physics, working hydraulic rams and an engine start-up sequence before work begins.
 - Forklift Simulator (Simulator; demo available): Seven forklift training modules aligned with the requirements of OSHA 1994, DOSH and NIOSH.
-
-## Off-road driving simulators
-
-- 4WD Off-Road Driving Simulator (Simulator; in development): About 3 km of village road and 3 km of off-road trail through rubber and oil palm estates, to experience four-wheel-drive features.
 
 ## Services
 

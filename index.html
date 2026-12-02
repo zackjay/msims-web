@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MSIMS | Training Simulator &amp; VR Developer in Malaysia</title>
-<meta name="description" content="MSIMS builds training simulators and VR in Malaysia for agriculture, fisheries, oil palm, maritime, ports, construction and off-road driving. Request a demo.">
+<meta name="description" content="MSIMS builds training simulators and VR in Malaysia for agriculture, fisheries, oil palm, maritime, ports and construction. Request a demo.">
 <meta name="theme-color" content="#050b1c">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://msims.tech/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MSIMS">
 <meta property="og:title" content="MSIMS | Training Simulator &amp; VR Developer in Malaysia">
-<meta property="og:description" content="MSIMS builds training simulators and VR in Malaysia for agriculture, fisheries, oil palm, maritime, ports, construction and off-road driving. Request a demo.">
+<meta property="og:description" content="MSIMS builds training simulators and VR in Malaysia for agriculture, fisheries, oil palm, maritime, ports and construction. Request a demo.">
 <meta property="og:url" content="https://msims.tech/">
 <meta property="og:image" content="https://msims.tech/assets/og-msims.jpg">
 <meta property="og:image:width" content="1200">
@@ -66,7 +66,6 @@
     "excavator simulator",
     "backhoe loader simulator",
     "forklift simulator",
-    "off-road driving simulator",
     "motion platforms"
    ],
    "hasOfferCatalog": {
@@ -181,6 +180,19 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
+       "name": "SIM-SAWIT Haulage",
+       "description": "Hauling fresh fruit bunches with a mini tractor and trailer on an oil palm estate. Modules are structured in line with oil palm mechanisation training.",
+       "serviceType": "Training simulator",
+       "category": "Oil palm simulators",
+       "provider": {
+        "@id": "https://msims.tech/#org"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
        "name": "SIM-TANI 3-in-1",
        "description": "Three machines in one program: combine harvester, rice transplanter and rotovator tractor. Work-area coverage is tracked plot by plot.",
        "serviceType": "Training simulator",
@@ -198,19 +210,6 @@
        "description": "Players become the crew of a fishing vessel: lowering the fish aggregating device, setting the net and hauling in the catch with hand controllers.",
        "serviceType": "VR training module",
        "category": "Fisheries simulators",
-       "provider": {
-        "@id": "https://msims.tech/#org"
-       }
-      }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "SIM-SAWIT Haulage",
-       "description": "Hauling fresh fruit bunches with a mini tractor and trailer on an oil palm estate. Modules are structured in line with oil palm mechanisation training.",
-       "serviceType": "Training simulator",
-       "category": "Oil palm simulators",
        "provider": {
         "@id": "https://msims.tech/#org"
        }
@@ -298,10 +297,10 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "4WD Off-Road Driving Simulator",
-       "description": "About 3 km of village road and 3 km of off-road trail through rubber and oil palm estates, to experience four-wheel-drive features.",
-       "serviceType": "Training simulator",
-       "category": "Off-road driving simulators",
+       "name": "VR Marine Conservation Diver",
+       "description": "Dive as a marine conservation diver: collect debris from the seabed and propagate coral on nursery frames.",
+       "serviceType": "VR training module",
+       "category": "Fisheries simulators",
        "provider": {
         "@id": "https://msims.tech/#org"
        }
@@ -328,7 +327,7 @@
    "@id": "https://msims.tech/#page",
    "url": "https://msims.tech/",
    "name": "MSIMS | Training Simulator & VR Developer in Malaysia",
-   "description": "MSIMS builds training simulators and VR in Malaysia for agriculture, fisheries, oil palm, maritime, ports, construction and off-road driving. Request a demo.",
+   "description": "MSIMS builds training simulators and VR in Malaysia for agriculture, fisheries, oil palm, maritime, ports and construction. Request a demo.",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://msims.tech/#site"
@@ -356,7 +355,7 @@
      "name": "Which simulators does MSIMS make?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The catalogue includes a paddy combine harvester simulator, an agricultural drone simulator, a fishing vessel simulator, an oil palm haulage simulator, a patrol boat mission simulator, a ship-to-shore (STS) crane simulator, excavator, backhoe loader and forklift simulators, a 4WD off-road driving simulator, and VR modules for farming, MyGAP, fisheries and marine conservation."
+      "text": "The catalogue includes a paddy combine harvester simulator, an agricultural drone simulator, a fishing vessel simulator, an oil palm haulage simulator, a patrol boat mission simulator, a ship-to-shore (STS) crane simulator, excavator, backhoe loader and forklift simulators, and VR modules for farming, MyGAP, fisheries and marine conservation."
      }
     },
     {
@@ -656,6 +655,75 @@ footer.site p{line-height:1.5}
 .faq-title{font:600 1.3rem/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin-top:clamp(28px,4vw,44px)}
 .faq-title + .faq{margin-top:14px}
 @media (max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- moden: skrol & animasi ---------- */
+.sp{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--brand),var(--amber));pointer-events:none}
+body::before{content:"";position:fixed;inset:-20vh -10vw;z-index:-1;pointer-events:none;
+  background:radial-gradient(42vw 42vw at calc(12% + var(--p,0)*60%) calc(18% + var(--p,0)*30%),rgba(78,122,255,.20),transparent 62%),
+             radial-gradient(36vw 36vw at calc(88% - var(--p,0)*55%) calc(72% - var(--p,0)*25%),rgba(255,180,58,.09),transparent 60%)}
+.top{transition:box-shadow .3s,background .3s}
+.top.scrolled{background:rgba(5,11,28,.72);box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
+.btn{border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(255,180,58,.55)}
+.btn.ghost:hover{box-shadow:0 10px 24px -14px rgba(78,122,255,.7)}
+.console{border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(78,122,255,.55)}
+.js-rv .hero .console{transform:translateY(calc(var(--sy,0)*-.05px));will-change:transform}
+h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.js-rv [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js-rv [data-rv].in{opacity:1;transform:none}
+
+/* katalog: kad bersudut bulat dengan jarak */
+.prods{gap:18px;border:0;background:none}
+.prod{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(22,34,74,.55),rgba(8,14,34,.78));transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.prod:hover{transform:translateY(-6px);border-color:rgba(78,122,255,.75);box-shadow:0 24px 60px -30px rgba(78,122,255,.75)}
+.prod .thumb{transition:filter .5s;filter:saturate(.92) brightness(.94)}
+.prod:hover .thumb{filter:saturate(1.08) brightness(1.04)}
+.filters button{border-radius:999px}
+.slides{border-radius:18px;overflow:hidden}
+
+/* jelajah sektor */
+.jl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:clamp(24px,4vw,48px)}
+.jl-media{position:sticky;top:96px;height:calc(100vh - 128px);min-height:360px;display:flex;align-items:center}
+.jl-frame{position:relative;width:100%;aspect-ratio:3/2;max-height:100%;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#081230;box-shadow:0 40px 90px -45px rgba(78,122,255,.7)}
+.jl-pane{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.jl-pane.on{opacity:1;transform:none}
+.jl-pane img{width:100%;height:100%;object-fit:cover;display:block}
+.jl-pane::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,11,28,0) 45%,rgba(5,11,28,.88))}
+.jl-cap{position:absolute;left:22px;bottom:18px;z-index:2;margin:0;display:flex;align-items:baseline;gap:14px;font:600 clamp(1.3rem,2.4vw,2rem)/1 var(--f-head,var(--f-body));letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.jl-cap b{font:500 .8rem/1 var(--f-mono);color:var(--amber);letter-spacing:.14em}
+.jl-art{position:absolute;inset:0;background:radial-gradient(60% 70% at 70% 30%,rgba(78,122,255,.5),transparent 70%),linear-gradient(160deg,#0b1a48,#050b1c);overflow:hidden}
+.jl-art::before{content:"";position:absolute;inset:-40% -20% -10% -20%;background-image:linear-gradient(rgba(120,160,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.28) 1px,transparent 1px);background-size:44px 44px;transform:perspective(520px) rotateX(62deg) translateY(12%);animation:jlgrid 9s linear infinite}
+.jl-art i{position:absolute;border:1px solid rgba(255,180,58,.55);border-radius:50%;left:62%;top:34%;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);animation:jlping 3.6s ease-out infinite}
+.jl-art i:nth-child(2){animation-delay:1.2s}.jl-art i:nth-child(3){animation-delay:2.4s}
+@keyframes jlgrid{to{background-position:0 44px,0 0}}
+@keyframes jlping{from{opacity:.9;transform:translate(-50%,-50%) scale(.4)}to{opacity:0;transform:translate(-50%,-50%) scale(3.2)}}
+.jl-prog{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.12);z-index:3}
+.jl-prog i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(var(--jp,.2));background:var(--amber);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.jl-step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:6vh 0;opacity:.32;transition:opacity .5s}
+.jl-step.on{opacity:1}
+.jl-step h3{margin:0;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.08}
+.jl-no{margin:0;font:500 .78rem/1 var(--f-mono);letter-spacing:.16em;color:var(--amber)}
+.jl-step .who{margin:0;color:var(--muted);max-width:52ch}
+.jl-step .lbl{display:block;font:500 .7rem/1.6 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.jl-list{list-style:none;margin:6px 0 4px;padding:0;width:100%;border-top:1px solid var(--line)}
+.jl-list li{border-bottom:1px solid var(--line);transform:translateX(-14px);opacity:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s}
+.jl-step.on .jl-list li{transform:none;opacity:1}
+.jl-step.on .jl-list li:nth-child(2){transition-delay:70ms}.jl-step.on .jl-list li:nth-child(3){transition-delay:140ms}.jl-step.on .jl-list li:nth-child(4){transition-delay:210ms}.jl-step.on .jl-list li:nth-child(5){transition-delay:280ms}.jl-step.on .jl-list li:nth-child(6){transition-delay:350ms}.jl-step.on .jl-list li:nth-child(7){transition-delay:420ms}
+.jl-list a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:.72em .2em;text-decoration:none;color:var(--ink);transition:padding .25s,color .25s}
+.jl-list a:hover{padding-left:.7em;color:#fff}
+.jl-list .nm{font-weight:600}
+.jl-list .st{flex:none}
+@media (max-width:900px){
+  .jl{grid-template-columns:1fr;gap:0}
+  .jl-media{top:64px;height:auto;min-height:0;z-index:5;padding:10px 0;background:linear-gradient(180deg,var(--bg) 82%,rgba(5,11,28,0))}
+  .jl-frame{aspect-ratio:16/9;border-radius:16px}
+  .jl-step{min-height:62vh;padding:5vh 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .jl-pane,.jl-step,.jl-list li,.prod,.btn{transition:none}
+  .jl-list li{transform:none;opacity:1}.jl-step{opacity:1}
+  .jl-art::before,.jl-art i{animation:none}
+}
 </style>
 </head>
 <body>
@@ -688,7 +756,7 @@ footer.site p{line-height:1.5}
       <div>
         <p class="eyebrow">Simulator system developer · Batu Caves, Selangor</p>
         <h1>Malaysian-built training simulators for <em>farm, sea and construction site.</em></h1>
-        <p class="lede">MSIMS designs and builds complete simulator and VR systems: software, control hardware and Motion Base. Trainees learn to operate combine harvesters, fishing vessels, oil palm tractors, patrol boats, excavators and four-wheel drives in Malaysian environments, with no risk to people or machinery.</p>
+        <p class="lede">MSIMS designs and builds complete simulator and VR systems: software, control hardware and Motion Base. Trainees learn to operate combine harvesters, fishing vessels, oil palm tractors, patrol boats and excavators in Malaysian environments, with no risk to people or machinery.</p>
         <div class="cta">
           <a class="btn" href="#hubungi">Request a demo</a>
           <a class="btn ghost" href="#produk">See all simulators</a>
@@ -703,7 +771,6 @@ footer.site p{line-height:1.5}
           <button role="tab" aria-selected="false" data-k="sawit">Oil palm</button>
           <button role="tab" aria-selected="false" data-k="maritim">Maritime</button>
           <button role="tab" aria-selected="false" data-k="bina">Construction</button>
-          <button role="tab" aria-selected="false" data-k="lasak">Off-road</button>
         </div>
         <div class="view">
           <canvas id="sim" role="img" aria-label="Wireframe terrain moving with the selected scenario"></canvas>
@@ -720,7 +787,7 @@ footer.site p{line-height:1.5}
     </div>
 
     <dl class="facts-strip">
-      <div><dt>6</dt><dd>sectors: agriculture, fisheries, oil palm, maritime, construction, off-road driving</dd></div>
+      <div><dt>5</dt><dd>sectors: agriculture, fisheries, oil palm, maritime and construction</dd></div>
       <div><dt>18</dt><dd>simulators and VR modules in the catalogue</dd></div>
       <div><dt>12</dt><dd>agencies and institutions as clients</dd></div>
       <div><dt>BM</dt><dd>interface, instructions and reports in Bahasa Melayu</dd></div>
@@ -779,45 +846,91 @@ footer.site p{line-height:1.5}
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Sectors</p>
-      <h2>Six sectors, one developer.</h2>
+      <h2>Five sectors, one developer.</h2>
       <p class="sub">Every simulator is built around the machinery, waters and working procedures found in Malaysia, not adapted from foreign software.</p>
     </div>
 
-    <div class="srow" data-s="padi">
-      <h3>Agricultural simulators</h3>
-      <p class="who"><span class="lbl">Built for the needs of</span>Ministry of Agriculture and Food Security (KPKM), agricultural colleges and institutes, farmers' organisations</p>
-      <p class="what"><span class="lbl">Simulators</span>Paddy Combine Harvester · SIM-TANI 3-in-1 · Agricultural Drone · VR Farming · VR MyGAP · VR Durian &amp; Strawberry Farm</p>
-      <button class="btn ghost small" data-go="padi">View 6 simulators</button>
-    </div>
-    <div class="srow" data-s="ikan">
-      <h3>Fisheries simulators</h3>
-      <p class="who"><span class="lbl">Built for the needs of</span>Department of Fisheries, Fisheries Development Authority of Malaysia (LKIM), fisheries colleges, fishermen's associations</p>
-      <p class="what"><span class="lbl">Simulators</span>Fishing Vessel · VR Purse Seine Crew · VR Trawl Crew · VR Sayangi Laut Kita</p>
-      <button class="btn ghost small" data-go="ikan">View 4 simulators</button>
-    </div>
-    <div class="srow" data-s="sawit">
-      <h3>Oil palm simulators</h3>
-      <p class="who"><span class="lbl">Built for the needs of</span>Ministry of Plantation and Commodities (KPK), oil palm training centres, estate management</p>
-      <p class="what"><span class="lbl">Simulators</span>SIM-SAWIT Haulage: mini tractor and fresh fruit bunch trailer</p>
-      <button class="btn ghost small" data-go="sawit">View 1 simulator</button>
-    </div>
-    <div class="srow" data-s="maritim">
-      <h3>Maritime &amp; port simulators</h3>
-      <p class="who"><span class="lbl">Built for the needs of</span>Malaysian Maritime Enforcement Agency (APMM), maritime academies, port operators</p>
-      <p class="what"><span class="lbl">Simulators</span>Patrol Boat Missions · NAKHODA Ship Simulator · STS Crane</p>
-      <button class="btn ghost small" data-go="maritim">View 3 simulators</button>
-    </div>
-    <div class="srow" data-s="bina">
-      <h3>Construction machinery simulators</h3>
-      <p class="who"><span class="lbl">Built for the needs of</span>Construction industry training centres, contractors, TVET institutions</p>
-      <p class="what"><span class="lbl">Simulators</span>Excavator · Backhoe Loader · Forklift</p>
-      <button class="btn ghost small" data-go="bina">View 3 simulators</button>
-    </div>
-    <div class="srow" data-s="lasak">
-      <h3>Off-road driving simulators</h3>
-      <p class="who"><span class="lbl">Built for the needs of</span>Four-wheel-drive driver training for agencies, plantation companies and the public</p>
-      <p class="what"><span class="lbl">Simulators</span>4WD Off-Road Driving Simulator: village roads, rubber and oil palm estates</p>
-      <button class="btn ghost small" data-go="lasak">View 1 simulator</button>
+    <div class="jl" id="jelajah">
+      <div class="jl-media" aria-hidden="true">
+        <div class="jl-frame">
+        <div class="jl-pane on" data-s="padi"><img src="assets/img/sawah-jentanam-menanam-600.webp" srcset="assets/img/sawah-jentanam-menanam-600.webp 600w, assets/img/sawah-jentanam-menanam-1200.webp 1200w" sizes="(max-width:900px) 100vw, 640px" alt="Rice transplanter planting seedlings in a flooded paddy field inside the MSIMS simulator" width="1200" height="800" loading="lazy" decoding="async">
+          <p class="jl-cap"><b>01</b><span>Agriculture</span></p>
+        </div>
+        <div class="jl-pane" data-s="ikan"><img src="assets/img/bot-perikanan-kemudi-ai-600.webp" srcset="assets/img/bot-perikanan-kemudi-ai-600.webp 600w, assets/img/bot-perikanan-kemudi-ai-1200.webp 1200w" sizes="(max-width:900px) 100vw, 640px" alt="Man at the wheel of the MSIMS fishing vessel simulator facing large sea-view screens" width="1200" height="800" loading="lazy" decoding="async">
+          <p class="jl-cap"><b>02</b><span>Fisheries</span></p>
+        </div>
+        <div class="jl-pane" data-s="sawit"><img src="assets/img/sawit-grabber-sisi-600.webp" srcset="assets/img/sawit-grabber-sisi-600.webp 600w, assets/img/sawit-grabber-sisi-1200.webp 1200w" sizes="(max-width:900px) 100vw, 640px" alt="Grabber tractor with its arm raised beside a trailer in an oil palm estate, inside the SIM-SAWIT simulator" width="1200" height="800" loading="lazy" decoding="async">
+          <p class="jl-cap"><b>03</b><span>Oil palm</span></p>
+        </div>
+        <div class="jl-pane" data-s="maritim"><div class="jl-art"><i></i><i></i><i></i></div>
+          <p class="jl-cap"><b>04</b><span>Maritime &amp; ports</span></p>
+        </div>
+        <div class="jl-pane" data-s="bina"><div class="jl-art"><i></i><i></i><i></i></div>
+          <p class="jl-cap"><b>05</b><span>Construction</span></p>
+        </div>
+          <div class="jl-prog"><i></i></div>
+        </div>
+      </div>
+      <div class="jl-steps">
+      <article class="jl-step on" data-s="padi">
+        <p class="jl-no">01 / 05</p>
+        <h3>Agricultural simulators</h3>
+        <p class="who"><span class="lbl">Built for the needs of</span>Ministry of Agriculture and Food Security (KPKM), agricultural colleges and institutes, farmers' organisations</p>
+        <ul class="jl-list">
+          <li><a href="#paddy-combine-harvester-simulator"><span class="nm">Paddy Combine Harvester Simulator</span><span class="st st-sedia">Ready to supply</span></a></li>
+          <li><a href="#agricultural-drone-simulator"><span class="nm">Agricultural Drone Simulator</span><span class="st st-sedia">Ready to supply</span></a></li>
+          <li><a href="#vr-farming"><span class="nm">VR Farming</span><span class="st st-sedia">Ready to supply</span></a></li>
+          <li><a href="#vr-mygap"><span class="nm">VR MyGAP</span><span class="st st-sedia">Ready to supply</span></a></li>
+          <li><a href="#vr-durian-strawberry-farm"><span class="nm">VR Durian &amp; Strawberry Farm</span><span class="st st-sedia">Ready to supply</span></a></li>
+          <li><a href="#sim-tani-3-in-1"><span class="nm">SIM-TANI 3-in-1</span><span class="st st-demo">Demo available</span></a></li>
+        </ul>
+        <button class="btn ghost small" data-go="padi">View 6 in the catalogue</button>
+      </article>
+      <article class="jl-step" data-s="ikan">
+        <p class="jl-no">02 / 05</p>
+        <h3>Fisheries simulators</h3>
+        <p class="who"><span class="lbl">Built for the needs of</span>Department of Fisheries, Fisheries Development Authority of Malaysia (LKIM), fisheries colleges, fishermen's associations</p>
+        <ul class="jl-list">
+          <li><a href="#fishing-vessel-simulator"><span class="nm">Fishing Vessel Simulator</span><span class="st st-sedia">Ready to supply</span></a></li>
+          <li><a href="#vr-trawl-crew"><span class="nm">VR Trawl Crew</span><span class="st st-sedia">Ready to supply</span></a></li>
+          <li><a href="#vr-sayangi-laut-kita"><span class="nm">VR Sayangi Laut Kita</span><span class="st st-sedia">Ready to supply</span></a></li>
+          <li><a href="#vr-purse-seine-crew"><span class="nm">VR Purse Seine Crew</span><span class="st st-demo">Demo available</span></a></li>
+          <li><a href="#vr-marine-conservation-diver"><span class="nm">VR Marine Conservation Diver</span><span class="st st-bina">In development</span></a></li>
+        </ul>
+        <button class="btn ghost small" data-go="ikan">View 5 in the catalogue</button>
+      </article>
+      <article class="jl-step" data-s="sawit">
+        <p class="jl-no">03 / 05</p>
+        <h3>Oil palm simulators</h3>
+        <p class="who"><span class="lbl">Built for the needs of</span>Ministry of Plantation and Commodities (KPK), oil palm training centres, estate management</p>
+        <ul class="jl-list">
+          <li><a href="#sim-sawit-haulage"><span class="nm">SIM-SAWIT Haulage</span><span class="st st-demo">Demo available</span></a></li>
+        </ul>
+        <button class="btn ghost small" data-go="sawit">View 1 in the catalogue</button>
+      </article>
+      <article class="jl-step" data-s="maritim">
+        <p class="jl-no">04 / 05</p>
+        <h3>Maritime &amp; port simulators</h3>
+        <p class="who"><span class="lbl">Built for the needs of</span>Malaysian Maritime Enforcement Agency (APMM), maritime academies, port operators</p>
+        <ul class="jl-list">
+          <li><a href="#patrol-boat-mission-simulator"><span class="nm">Patrol Boat Mission Simulator</span><span class="st st-demo">Demo available</span></a></li>
+          <li><a href="#nakhoda-ship-simulator"><span class="nm">NAKHODA Ship Simulator</span><span class="st st-demo">Demo available</span></a></li>
+          <li><a href="#sts-crane-simulator"><span class="nm">STS Crane Simulator</span><span class="st st-sedia">Ready to supply</span></a></li>
+        </ul>
+        <button class="btn ghost small" data-go="maritim">View 3 in the catalogue</button>
+      </article>
+      <article class="jl-step" data-s="bina">
+        <p class="jl-no">05 / 05</p>
+        <h3>Construction machinery simulators</h3>
+        <p class="who"><span class="lbl">Built for the needs of</span>Construction industry training centres, contractors, TVET institutions</p>
+        <ul class="jl-list">
+          <li><a href="#excavator-simulator"><span class="nm">Excavator Simulator</span><span class="st st-demo">Demo available</span></a></li>
+          <li><a href="#backhoe-loader-simulator"><span class="nm">Backhoe Loader Simulator</span><span class="st st-demo">Demo available</span></a></li>
+          <li><a href="#forklift-simulator"><span class="nm">Forklift Simulator</span><span class="st st-demo">Demo available</span></a></li>
+        </ul>
+        <button class="btn ghost small" data-go="bina">View 3 in the catalogue</button>
+      </article>
+      </div>
     </div>
   </div>
 </section>
@@ -862,11 +975,10 @@ footer.site p{line-height:1.5}
     <div class="filters" role="group" aria-label="Sector filter">
       <button aria-pressed="true" data-f="semua"><span>All</span><span class="n">18</span></button>
       <button aria-pressed="false" data-f="padi" data-s="padi"><span>Agriculture</span><span class="n">6</span></button>
-      <button aria-pressed="false" data-f="ikan" data-s="ikan"><span>Fisheries</span><span class="n">4</span></button>
+      <button aria-pressed="false" data-f="ikan" data-s="ikan"><span>Fisheries</span><span class="n">5</span></button>
       <button aria-pressed="false" data-f="sawit" data-s="sawit"><span>Oil palm</span><span class="n">1</span></button>
       <button aria-pressed="false" data-f="maritim" data-s="maritim"><span>Maritime</span><span class="n">3</span></button>
       <button aria-pressed="false" data-f="bina" data-s="bina"><span>Construction</span><span class="n">3</span></button>
-      <button aria-pressed="false" data-f="lasak" data-s="lasak"><span>Off-road</span><span class="n">1</span></button>
     </div>
     <ul class="legend">
       <li><span class="st st-sedia">Ready to supply</span></li>
@@ -944,6 +1056,15 @@ footer.site p{line-height:1.5}
         <footer>Meta Quest 3</footer>
       </article>
 
+      <article class="prod" data-s="sawit" id="sim-sawit-haulage">
+        <img class="thumb" src="assets/img/sawit-traktor-treler-600.webp" srcset="assets/img/sawit-traktor-treler-600.webp 600w, assets/img/sawit-traktor-treler-1200.webp 1200w" sizes="(max-width:640px) 100vw, 400px" alt="Utility tractor and trailer on an estate road between oil palms, inside the SIM-SAWIT simulator" width="1200" height="800" loading="lazy" decoding="async">
+        <header><span class="tag">Simulator</span><span class="st st-demo">Demo available</span></header>
+        <h3>SIM-SAWIT Haulage</h3>
+        <p>Hauling fresh fruit bunches with a mini tractor and trailer on an oil palm estate. Modules are structured in line with oil palm mechanisation training.</p>
+        <ul><li>5 scored modules, challenge mode and free mode</li><li>Instructor console on a tablet</li><li>Motion Base follows the ground surface</li></ul>
+        <footer>Offline · Motion Base</footer>
+      </article>
+
       <article class="prod" data-s="padi" id="sim-tani-3-in-1">
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo available</span></header>
         <h3>SIM-TANI 3-in-1</h3>
@@ -958,14 +1079,6 @@ footer.site p{line-height:1.5}
         <p>Players become the crew of a fishing vessel: lowering the fish aggregating device, setting the net and hauling in the catch with hand controllers.</p>
         <ul><li>Designed for children and the public</li></ul>
         <footer>Meta Quest 3</footer>
-      </article>
-
-      <article class="prod" data-s="sawit" id="sim-sawit-haulage">
-        <header><span class="tag">Simulator</span><span class="st st-demo">Demo available</span></header>
-        <h3>SIM-SAWIT Haulage</h3>
-        <p>Hauling fresh fruit bunches with a mini tractor and trailer on an oil palm estate. Modules are structured in line with oil palm mechanisation training.</p>
-        <ul><li>5 scored modules, challenge mode and free mode</li><li>Instructor console on a tablet</li><li>Motion Base follows the ground surface</li></ul>
-        <footer>Offline · Motion Base</footer>
       </article>
 
       <article class="prod" data-s="maritim" id="patrol-boat-mission-simulator">
@@ -1016,12 +1129,11 @@ footer.site p{line-height:1.5}
         <footer>Offline</footer>
       </article>
 
-      <article class="prod" data-s="lasak" id="4wd-off-road-driving-simulator">
-        <header><span class="tag">Simulator</span><span class="st st-bina">In development</span></header>
-        <h3>4WD Off-Road Driving Simulator</h3>
-        <p>About 3 km of village road and 3 km of off-road trail through rubber and oil palm estates, to experience four-wheel-drive features.</p>
-        <ul><li>Force-feedback steering, gears and handbrake</li><li>Puddles and mud</li><li>City map planned</li></ul>
-        <footer>Motion Base</footer>
+      <article class="prod" data-s="ikan" id="vr-marine-conservation-diver">
+        <header><span class="tag">VR module</span><span class="st st-bina">In development</span></header>
+        <h3>VR Marine Conservation Diver</h3>
+        <p>Dive as a marine conservation diver: collect debris from the seabed and propagate coral on nursery frames.</p>
+        <footer>Meta Quest 3</footer>
       </article>
 
     </div>
@@ -1073,11 +1185,11 @@ footer.site p{line-height:1.5}
       <p class="eyebrow">About MSIMS</p>
       <h2>A Malaysian simulator developer.</h2>
     </div>
-    <p class="about-lede">MSIMS (Motion and Simulation System) is a simulator and VR developer based in Batu Caves, Selangor, Malaysia. The company designs and builds training simulators end to end: the software, the control hardware and the Motion Base. Its simulators and VR modules cover agriculture, fisheries, oil palm, maritime and port operations, construction machinery and off-road driving, and are used by Malaysian government agencies and training institutions.</p>
+    <p class="about-lede">MSIMS (Motion and Simulation System) is a simulator and VR developer based in Batu Caves, Selangor, Malaysia. The company designs and builds training simulators end to end: the software, the control hardware and the Motion Base. Its simulators and VR modules cover agriculture, fisheries, oil palm, maritime and port operations and construction machinery, and are used by Malaysian government agencies and training institutions.</p>
     <p class="faq-title">Frequently asked questions</p>
     <div class="faq">
       <div><h3>What does MSIMS do?</h3><p>MSIMS develops training simulators and VR modules in Malaysia. It supplies complete systems, rents units for exhibitions and builds custom simulators for an organisation's own machinery and curriculum.</p></div>
-      <div><h3>Which simulators does MSIMS make?</h3><p>The catalogue includes a paddy combine harvester simulator, an agricultural drone simulator, a fishing vessel simulator, an oil palm haulage simulator, a patrol boat mission simulator, a ship-to-shore (STS) crane simulator, excavator, backhoe loader and forklift simulators, a 4WD off-road driving simulator, and VR modules for farming, MyGAP, fisheries and marine conservation.</p></div>
+      <div><h3>Which simulators does MSIMS make?</h3><p>The catalogue includes a paddy combine harvester simulator, an agricultural drone simulator, a fishing vessel simulator, an oil palm haulage simulator, a patrol boat mission simulator, a ship-to-shore (STS) crane simulator, excavator, backhoe loader and forklift simulators, and VR modules for farming, MyGAP, fisheries and marine conservation.</p></div>
       <div><h3>Can the simulators run without an internet connection?</h3><p>Yes. MSIMS simulators run offline in labs, colleges and exhibition halls, and each licence is locked to its device.</p></div>
       <div><h3>Can MSIMS simulators be rented for an exhibition?</h3><p>Yes. Simulator and VR units can be rented for expos, open days and outreach programmes, with short scenarios suited to the public.</p></div>
       <div><h3>Can MSIMS build a simulator for our own machinery?</h3><p>Yes. MSIMS builds custom simulators and VR modules around an organisation's machinery, curriculum and working procedures.</p></div>
@@ -1124,7 +1236,6 @@ footer.site p{line-height:1.5}
               <option value="Oil palm and commodities">Oil palm and commodities</option>
               <option value="Maritime and ports">Maritime and ports</option>
               <option value="Construction">Construction</option>
-              <option value="Off-road driving">Off-road driving</option>
             </select>
           </label>
           <label for="f-jenis"><span>Enquiry type</span>
@@ -1403,6 +1514,46 @@ footer.site p{line-height:1.5}
   document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else start()});
   start();
 
+})();
+</script>
+<script>
+(function(){
+  var d=document,root=d.documentElement,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var bar=d.createElement("div");bar.className="sp";bar.setAttribute("aria-hidden","true");d.body.appendChild(bar);
+  var top=d.querySelector(".top"),tick=false;
+  function onScroll(){
+    if(tick)return;tick=true;
+    requestAnimationFrame(function(){
+      var y=window.scrollY||0,h=root.scrollHeight-window.innerHeight;
+      root.style.setProperty("--p",h>0?(y/h).toFixed(4):0);
+      if(!rm)root.style.setProperty("--sy",Math.min(y,900));
+      if(top)top.classList.toggle("scrolled",y>40);
+      tick=false;
+    });
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  /* jelajah sektor: gambar dan senarai bertukar mengikut langkah yang sedang dibaca */
+  var jl=d.getElementById("jelajah");
+  if(jl&&"IntersectionObserver" in window){
+    var steps=[].slice.call(jl.querySelectorAll(".jl-step")),panes=[].slice.call(jl.querySelectorAll(".jl-pane"));
+    var set=function(k){
+      steps.forEach(function(s,i){var on=s.getAttribute("data-s")===k;s.classList.toggle("on",on);if(on)jl.style.setProperty("--jp",(i+1)/steps.length);});
+      panes.forEach(function(p){p.classList.toggle("on",p.getAttribute("data-s")===k);});
+    };
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(e.target.getAttribute("data-s"));});},{rootMargin:"-45% 0px -45% 0px",threshold:0});
+    steps.forEach(function(s){io.observe(s);});
+  }
+
+  /* muncul semasa skrol */
+  if(rm||!("IntersectionObserver" in window))return;
+  var sel=".head,.prod,.slides,#platform .wrap>*:not(.head),#khidmat .wrap>*:not(.head),#klien .wrap>*:not(.head),#soalan .wrap>*,#hubungi .wrap>*:not(.head),.hero .wrap>*";
+  var els=[].slice.call(d.querySelectorAll(sel));
+  els.forEach(function(el,i){el.setAttribute("data-rv","");if(el.classList.contains("prod"))el.style.setProperty("--d",(i%3)*90+"ms");});
+  root.classList.add("js-rv");
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  els.forEach(function(el){ro.observe(el);});
+  setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight)el.classList.add("in");});},60);
 })();
 </script>
 </body>

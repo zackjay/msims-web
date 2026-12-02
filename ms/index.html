@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MSIMS | Pembangun Simulator Latihan &amp; VR di Malaysia</title>
-<meta name="description" content="MSIMS membina simulator latihan dan VR di Malaysia untuk pertanian, perikanan, sawit, maritim, pelabuhan, binaan dan pandu lasak. Minta demo.">
+<meta name="description" content="MSIMS membina simulator latihan dan VR di Malaysia untuk pertanian, perikanan, sawit, maritim, pelabuhan dan binaan. Minta demo.">
 <meta name="theme-color" content="#050b1c">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://msims.tech/ms/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MSIMS">
 <meta property="og:title" content="MSIMS | Pembangun Simulator Latihan &amp; VR di Malaysia">
-<meta property="og:description" content="MSIMS membina simulator latihan dan VR di Malaysia untuk pertanian, perikanan, sawit, maritim, pelabuhan, binaan dan pandu lasak. Minta demo.">
+<meta property="og:description" content="MSIMS membina simulator latihan dan VR di Malaysia untuk pertanian, perikanan, sawit, maritim, pelabuhan dan binaan. Minta demo.">
 <meta property="og:url" content="https://msims.tech/ms/">
 <meta property="og:image" content="https://msims.tech/assets/og-msims.jpg">
 <meta property="og:image:width" content="1200">
@@ -66,7 +66,6 @@
     "simulator ekskavator",
     "simulator jengkaut-pengaut",
     "simulator forklif",
-    "simulator pandu lasak",
     "pelantar gerakan"
    ],
    "hasOfferCatalog": {
@@ -181,6 +180,19 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
+       "name": "SIM-SAWIT Angkut",
+       "description": "Pengangkutan buah tandan segar dengan traktor mini dan treler di ladang sawit. Modul dirangka selari dengan latihan mekanisasi ladang sawit.",
+       "serviceType": "Training simulator",
+       "category": "Simulator sawit",
+       "provider": {
+        "@id": "https://msims.tech/#org"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
        "name": "SIM-TANI 3-dalam-1",
        "description": "Tiga jentera dalam satu perisian: jentuai, jentanam padi dan traktor rotovator. Liputan kawasan kerja dijejak petak demi petak.",
        "serviceType": "Training simulator",
@@ -198,19 +210,6 @@
        "description": "Pemain menjadi krew bot nelayan: menurunkan unjam, melabuh pukat dan menaikkan hasil tangkapan dengan kawalan tangan.",
        "serviceType": "VR training module",
        "category": "Simulator perikanan",
-       "provider": {
-        "@id": "https://msims.tech/#org"
-       }
-      }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "SIM-SAWIT Angkut",
-       "description": "Pengangkutan buah tandan segar dengan traktor mini dan treler di ladang sawit. Modul dirangka selari dengan latihan mekanisasi ladang sawit.",
-       "serviceType": "Training simulator",
-       "category": "Simulator sawit",
        "provider": {
         "@id": "https://msims.tech/#org"
        }
@@ -298,10 +297,10 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Sim Pandu Lasak 4WD",
-       "description": "Kira-kira 3 km jalan kampung dan 3 km laluan lasak merentas ladang getah dan sawit, untuk merasai ciri pacuan empat roda.",
-       "serviceType": "Training simulator",
-       "category": "Simulator pandu lasak",
+       "name": "VR Penyelam Konservasi",
+       "description": "Menyelam sebagai penyelam konservasi laut: mengutip sampah di dasar laut dan membiak karang pada rangka semaian.",
+       "serviceType": "VR training module",
+       "category": "Simulator perikanan",
        "provider": {
         "@id": "https://msims.tech/#org"
        }
@@ -328,7 +327,7 @@
    "@id": "https://msims.tech/ms/#page",
    "url": "https://msims.tech/ms/",
    "name": "MSIMS | Pembangun Simulator Latihan & VR di Malaysia",
-   "description": "MSIMS membina simulator latihan dan VR di Malaysia untuk pertanian, perikanan, sawit, maritim, pelabuhan, binaan dan pandu lasak. Minta demo.",
+   "description": "MSIMS membina simulator latihan dan VR di Malaysia untuk pertanian, perikanan, sawit, maritim, pelabuhan dan binaan. Minta demo.",
    "inLanguage": "ms",
    "isPartOf": {
     "@id": "https://msims.tech/#site"
@@ -356,7 +355,7 @@
      "name": "Simulator apakah yang MSIMS hasilkan?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Katalog merangkumi simulator jentuai padi, simulator dron pertanian, simulator bot perikanan, simulator angkut sawit, simulator misi bot peronda, simulator kren ship-to-shore (STS), simulator ekskavator, jengkaut-pengaut dan forklif, simulator pandu lasak 4WD, serta modul VR untuk pertanian, MyGAP, perikanan dan konservasi laut."
+      "text": "Katalog merangkumi simulator jentuai padi, simulator dron pertanian, simulator bot perikanan, simulator angkut sawit, simulator misi bot peronda, simulator kren ship-to-shore (STS), simulator ekskavator, jengkaut-pengaut dan forklif, serta modul VR untuk pertanian, MyGAP, perikanan dan konservasi laut."
      }
     },
     {
@@ -656,6 +655,75 @@ footer.site p{line-height:1.5}
 .faq-title{font:600 1.3rem/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin-top:clamp(28px,4vw,44px)}
 .faq-title + .faq{margin-top:14px}
 @media (max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- moden: skrol & animasi ---------- */
+.sp{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--brand),var(--amber));pointer-events:none}
+body::before{content:"";position:fixed;inset:-20vh -10vw;z-index:-1;pointer-events:none;
+  background:radial-gradient(42vw 42vw at calc(12% + var(--p,0)*60%) calc(18% + var(--p,0)*30%),rgba(78,122,255,.20),transparent 62%),
+             radial-gradient(36vw 36vw at calc(88% - var(--p,0)*55%) calc(72% - var(--p,0)*25%),rgba(255,180,58,.09),transparent 60%)}
+.top{transition:box-shadow .3s,background .3s}
+.top.scrolled{background:rgba(5,11,28,.72);box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
+.btn{border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(255,180,58,.55)}
+.btn.ghost:hover{box-shadow:0 10px 24px -14px rgba(78,122,255,.7)}
+.console{border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(78,122,255,.55)}
+.js-rv .hero .console{transform:translateY(calc(var(--sy,0)*-.05px));will-change:transform}
+h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.js-rv [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js-rv [data-rv].in{opacity:1;transform:none}
+
+/* katalog: kad bersudut bulat dengan jarak */
+.prods{gap:18px;border:0;background:none}
+.prod{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(22,34,74,.55),rgba(8,14,34,.78));transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.prod:hover{transform:translateY(-6px);border-color:rgba(78,122,255,.75);box-shadow:0 24px 60px -30px rgba(78,122,255,.75)}
+.prod .thumb{transition:filter .5s;filter:saturate(.92) brightness(.94)}
+.prod:hover .thumb{filter:saturate(1.08) brightness(1.04)}
+.filters button{border-radius:999px}
+.slides{border-radius:18px;overflow:hidden}
+
+/* jelajah sektor */
+.jl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:clamp(24px,4vw,48px)}
+.jl-media{position:sticky;top:96px;height:calc(100vh - 128px);min-height:360px;display:flex;align-items:center}
+.jl-frame{position:relative;width:100%;aspect-ratio:3/2;max-height:100%;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#081230;box-shadow:0 40px 90px -45px rgba(78,122,255,.7)}
+.jl-pane{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.jl-pane.on{opacity:1;transform:none}
+.jl-pane img{width:100%;height:100%;object-fit:cover;display:block}
+.jl-pane::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,11,28,0) 45%,rgba(5,11,28,.88))}
+.jl-cap{position:absolute;left:22px;bottom:18px;z-index:2;margin:0;display:flex;align-items:baseline;gap:14px;font:600 clamp(1.3rem,2.4vw,2rem)/1 var(--f-head,var(--f-body));letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.jl-cap b{font:500 .8rem/1 var(--f-mono);color:var(--amber);letter-spacing:.14em}
+.jl-art{position:absolute;inset:0;background:radial-gradient(60% 70% at 70% 30%,rgba(78,122,255,.5),transparent 70%),linear-gradient(160deg,#0b1a48,#050b1c);overflow:hidden}
+.jl-art::before{content:"";position:absolute;inset:-40% -20% -10% -20%;background-image:linear-gradient(rgba(120,160,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.28) 1px,transparent 1px);background-size:44px 44px;transform:perspective(520px) rotateX(62deg) translateY(12%);animation:jlgrid 9s linear infinite}
+.jl-art i{position:absolute;border:1px solid rgba(255,180,58,.55);border-radius:50%;left:62%;top:34%;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);animation:jlping 3.6s ease-out infinite}
+.jl-art i:nth-child(2){animation-delay:1.2s}.jl-art i:nth-child(3){animation-delay:2.4s}
+@keyframes jlgrid{to{background-position:0 44px,0 0}}
+@keyframes jlping{from{opacity:.9;transform:translate(-50%,-50%) scale(.4)}to{opacity:0;transform:translate(-50%,-50%) scale(3.2)}}
+.jl-prog{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.12);z-index:3}
+.jl-prog i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(var(--jp,.2));background:var(--amber);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.jl-step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:6vh 0;opacity:.32;transition:opacity .5s}
+.jl-step.on{opacity:1}
+.jl-step h3{margin:0;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.08}
+.jl-no{margin:0;font:500 .78rem/1 var(--f-mono);letter-spacing:.16em;color:var(--amber)}
+.jl-step .who{margin:0;color:var(--muted);max-width:52ch}
+.jl-step .lbl{display:block;font:500 .7rem/1.6 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.jl-list{list-style:none;margin:6px 0 4px;padding:0;width:100%;border-top:1px solid var(--line)}
+.jl-list li{border-bottom:1px solid var(--line);transform:translateX(-14px);opacity:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s}
+.jl-step.on .jl-list li{transform:none;opacity:1}
+.jl-step.on .jl-list li:nth-child(2){transition-delay:70ms}.jl-step.on .jl-list li:nth-child(3){transition-delay:140ms}.jl-step.on .jl-list li:nth-child(4){transition-delay:210ms}.jl-step.on .jl-list li:nth-child(5){transition-delay:280ms}.jl-step.on .jl-list li:nth-child(6){transition-delay:350ms}.jl-step.on .jl-list li:nth-child(7){transition-delay:420ms}
+.jl-list a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:.72em .2em;text-decoration:none;color:var(--ink);transition:padding .25s,color .25s}
+.jl-list a:hover{padding-left:.7em;color:#fff}
+.jl-list .nm{font-weight:600}
+.jl-list .st{flex:none}
+@media (max-width:900px){
+  .jl{grid-template-columns:1fr;gap:0}
+  .jl-media{top:64px;height:auto;min-height:0;z-index:5;padding:10px 0;background:linear-gradient(180deg,var(--bg) 82%,rgba(5,11,28,0))}
+  .jl-frame{aspect-ratio:16/9;border-radius:16px}
+  .jl-step{min-height:62vh;padding:5vh 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .jl-pane,.jl-step,.jl-list li,.prod,.btn{transition:none}
+  .jl-list li{transform:none;opacity:1}.jl-step{opacity:1}
+  .jl-art::before,.jl-art i{animation:none}
+}
 </style>
 </head>
 <body>
@@ -688,7 +756,7 @@ footer.site p{line-height:1.5}
       <div>
         <p class="eyebrow">Pembangun sistem simulator · Batu Caves, Selangor</p>
         <h1>Simulator latihan buatan Malaysia untuk <em>ladang, laut dan tapak bina.</em></h1>
-        <p class="lede">MSIMS mereka bentuk dan membina sistem simulator dan VR secara menyeluruh: perisian, perkakasan kawalan dan Motion Base. Pelatih belajar mengendali jentuai padi, bot nelayan, traktor sawit, bot peronda, jengkaut dan pacuan empat roda dalam persekitaran Malaysia, tanpa risiko kepada orang atau jentera.</p>
+        <p class="lede">MSIMS mereka bentuk dan membina sistem simulator dan VR secara menyeluruh: perisian, perkakasan kawalan dan Motion Base. Pelatih belajar mengendali jentuai padi, bot nelayan, traktor sawit, bot peronda dan jengkaut dalam persekitaran Malaysia, tanpa risiko kepada orang atau jentera.</p>
         <div class="cta">
           <a class="btn" href="#hubungi">Minta demo</a>
           <a class="btn ghost" href="#produk">Lihat semua simulator</a>
@@ -703,7 +771,6 @@ footer.site p{line-height:1.5}
           <button role="tab" aria-selected="false" data-k="sawit">Sawit</button>
           <button role="tab" aria-selected="false" data-k="maritim">Maritim</button>
           <button role="tab" aria-selected="false" data-k="bina">Binaan</button>
-          <button role="tab" aria-selected="false" data-k="lasak">Lasak</button>
         </div>
         <div class="view">
           <canvas id="sim" role="img" aria-label="Wireframe terrain moving with the selected scenario"></canvas>
@@ -720,7 +787,7 @@ footer.site p{line-height:1.5}
     </div>
 
     <dl class="facts-strip">
-      <div><dt>6</dt><dd>sektor: pertanian, perikanan, sawit, maritim, binaan, pandu lasak</dd></div>
+      <div><dt>5</dt><dd>sektor: pertanian, perikanan, sawit, maritim dan binaan</dd></div>
       <div><dt>18</dt><dd>simulator dan modul VR dalam katalog</dd></div>
       <div><dt>12</dt><dd>agensi dan institusi sebagai klien</dd></div>
       <div><dt>BM</dt><dd>antara muka, arahan dan laporan dalam Bahasa Melayu</dd></div>
@@ -779,45 +846,91 @@ footer.site p{line-height:1.5}
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Sektor</p>
-      <h2>Enam sektor, satu pembangun.</h2>
+      <h2>Lima sektor, satu pembangun.</h2>
       <p class="sub">Setiap simulator dibina mengikut jentera, perairan dan prosedur kerja di Malaysia, bukan diubah suai daripada perisian luar negara.</p>
     </div>
 
-    <div class="srow" data-s="padi">
-      <h3>Simulator pertanian</h3>
-      <p class="who"><span class="lbl">Dibina untuk keperluan</span>Kementerian Pertanian dan Keterjaminan Makanan (KPKM), kolej dan institut pertanian, pertubuhan peladang</p>
-      <p class="what"><span class="lbl">Simulator</span>Jentuai Padi · SIM-TANI 3-dalam-1 · Dron Pertanian · VR Pertanian · VR MyGAP · VR Ladang Durian &amp; Strawberi</p>
-      <button class="btn ghost small" data-go="padi">Lihat 6 simulator</button>
-    </div>
-    <div class="srow" data-s="ikan">
-      <h3>Simulator perikanan</h3>
-      <p class="who"><span class="lbl">Dibina untuk keperluan</span>Jabatan Perikanan, Lembaga Kemajuan Ikan Malaysia (LKIM), kolej perikanan, persatuan nelayan</p>
-      <p class="what"><span class="lbl">Simulator</span>Bot Perikanan · VR Krew Pukat Jerut · VR Krew Pukat Tunda · VR Sayangi Laut Kita</p>
-      <button class="btn ghost small" data-go="ikan">Lihat 4 simulator</button>
-    </div>
-    <div class="srow" data-s="sawit">
-      <h3>Simulator sawit</h3>
-      <p class="who"><span class="lbl">Dibina untuk keperluan</span>Kementerian Perladangan dan Komoditi (KPK), pusat latihan sawit, pengurusan ladang</p>
-      <p class="what"><span class="lbl">Simulator</span>SIM-SAWIT Angkut: traktor mini dan treler buah tandan segar</p>
-      <button class="btn ghost small" data-go="sawit">Lihat 1 simulator</button>
-    </div>
-    <div class="srow" data-s="maritim">
-      <h3>Simulator maritim &amp; pelabuhan</h3>
-      <p class="who"><span class="lbl">Dibina untuk keperluan</span>Agensi Penguatkuasaan Maritim Malaysia (APMM), akademi maritim, pengendali pelabuhan</p>
-      <p class="what"><span class="lbl">Simulator</span>Misi Bot Peronda · NAKHODA Simulator Kapal · Kren STS</p>
-      <button class="btn ghost small" data-go="maritim">Lihat 3 simulator</button>
-    </div>
-    <div class="srow" data-s="bina">
-      <h3>Simulator jentera binaan</h3>
-      <p class="who"><span class="lbl">Dibina untuk keperluan</span>Pusat latihan industri pembinaan, kontraktor, institusi TVET</p>
-      <p class="what"><span class="lbl">Simulator</span>Ekskavator · Jengkaut-Pengaut (backhoe) · Forklif</p>
-      <button class="btn ghost small" data-go="bina">Lihat 3 simulator</button>
-    </div>
-    <div class="srow" data-s="lasak">
-      <h3>Simulator pandu lasak</h3>
-      <p class="who"><span class="lbl">Dibina untuk keperluan</span>Latihan pemanduan pacuan empat roda untuk agensi, syarikat ladang dan orang awam</p>
-      <p class="what"><span class="lbl">Simulator</span>Sim Pandu Lasak 4WD: jalan kampung, ladang getah dan sawit</p>
-      <button class="btn ghost small" data-go="lasak">Lihat 1 simulator</button>
+    <div class="jl" id="jelajah">
+      <div class="jl-media" aria-hidden="true">
+        <div class="jl-frame">
+        <div class="jl-pane on" data-s="padi"><img src="../assets/img/sawah-jentanam-menanam-600.webp" srcset="../assets/img/sawah-jentanam-menanam-600.webp 600w, ../assets/img/sawah-jentanam-menanam-1200.webp 1200w" sizes="(max-width:900px) 100vw, 640px" alt="Jentanam padi menanam anak padi di sawah berair di dalam simulator MSIMS" width="1200" height="800" loading="lazy" decoding="async">
+          <p class="jl-cap"><b>01</b><span>Pertanian</span></p>
+        </div>
+        <div class="jl-pane" data-s="ikan"><img src="../assets/img/bot-perikanan-kemudi-ai-600.webp" srcset="../assets/img/bot-perikanan-kemudi-ai-600.webp 600w, ../assets/img/bot-perikanan-kemudi-ai-1200.webp 1200w" sizes="(max-width:900px) 100vw, 640px" alt="Lelaki mengemudi simulator bot perikanan MSIMS menghadap skrin besar pemandangan laut" width="1200" height="800" loading="lazy" decoding="async">
+          <p class="jl-cap"><b>02</b><span>Perikanan</span></p>
+        </div>
+        <div class="jl-pane" data-s="sawit"><img src="../assets/img/sawit-grabber-sisi-600.webp" srcset="../assets/img/sawit-grabber-sisi-600.webp 600w, ../assets/img/sawit-grabber-sisi-1200.webp 1200w" sizes="(max-width:900px) 100vw, 640px" alt="Traktor grabber dengan lengan terangkat di sisi treler di ladang sawit, di dalam simulator SIM-SAWIT" width="1200" height="800" loading="lazy" decoding="async">
+          <p class="jl-cap"><b>03</b><span>Sawit</span></p>
+        </div>
+        <div class="jl-pane" data-s="maritim"><div class="jl-art"><i></i><i></i><i></i></div>
+          <p class="jl-cap"><b>04</b><span>Maritim &amp; pelabuhan</span></p>
+        </div>
+        <div class="jl-pane" data-s="bina"><div class="jl-art"><i></i><i></i><i></i></div>
+          <p class="jl-cap"><b>05</b><span>Binaan</span></p>
+        </div>
+          <div class="jl-prog"><i></i></div>
+        </div>
+      </div>
+      <div class="jl-steps">
+      <article class="jl-step on" data-s="padi">
+        <p class="jl-no">01 / 05</p>
+        <h3>Simulator pertanian</h3>
+        <p class="who"><span class="lbl">Dibina untuk keperluan</span>Kementerian Pertanian dan Keterjaminan Makanan (KPKM), kolej dan institut pertanian, pertubuhan peladang</p>
+        <ul class="jl-list">
+          <li><a href="#paddy-combine-harvester-simulator"><span class="nm">Simulator Jentuai Padi</span><span class="st st-sedia">Sedia dibekal</span></a></li>
+          <li><a href="#agricultural-drone-simulator"><span class="nm">Simulator Dron Pertanian</span><span class="st st-sedia">Sedia dibekal</span></a></li>
+          <li><a href="#vr-farming"><span class="nm">VR Pertanian</span><span class="st st-sedia">Sedia dibekal</span></a></li>
+          <li><a href="#vr-mygap"><span class="nm">VR MyGAP</span><span class="st st-sedia">Sedia dibekal</span></a></li>
+          <li><a href="#vr-durian-strawberry-farm"><span class="nm">VR Ladang Durian &amp; Strawberi</span><span class="st st-sedia">Sedia dibekal</span></a></li>
+          <li><a href="#sim-tani-3-in-1"><span class="nm">SIM-TANI 3-dalam-1</span><span class="st st-demo">Demo tersedia</span></a></li>
+        </ul>
+        <button class="btn ghost small" data-go="padi">Lihat 6 dalam katalog</button>
+      </article>
+      <article class="jl-step" data-s="ikan">
+        <p class="jl-no">02 / 05</p>
+        <h3>Simulator perikanan</h3>
+        <p class="who"><span class="lbl">Dibina untuk keperluan</span>Jabatan Perikanan, Lembaga Kemajuan Ikan Malaysia (LKIM), kolej perikanan, persatuan nelayan</p>
+        <ul class="jl-list">
+          <li><a href="#fishing-vessel-simulator"><span class="nm">Simulator Bot Perikanan</span><span class="st st-sedia">Sedia dibekal</span></a></li>
+          <li><a href="#vr-trawl-crew"><span class="nm">VR Krew Pukat Tunda</span><span class="st st-sedia">Sedia dibekal</span></a></li>
+          <li><a href="#vr-sayangi-laut-kita"><span class="nm">VR Sayangi Laut Kita</span><span class="st st-sedia">Sedia dibekal</span></a></li>
+          <li><a href="#vr-purse-seine-crew"><span class="nm">VR Krew Pukat Jerut</span><span class="st st-demo">Demo tersedia</span></a></li>
+          <li><a href="#vr-marine-conservation-diver"><span class="nm">VR Penyelam Konservasi</span><span class="st st-bina">Dalam pembangunan</span></a></li>
+        </ul>
+        <button class="btn ghost small" data-go="ikan">Lihat 5 dalam katalog</button>
+      </article>
+      <article class="jl-step" data-s="sawit">
+        <p class="jl-no">03 / 05</p>
+        <h3>Simulator sawit</h3>
+        <p class="who"><span class="lbl">Dibina untuk keperluan</span>Kementerian Perladangan dan Komoditi (KPK), pusat latihan sawit, pengurusan ladang</p>
+        <ul class="jl-list">
+          <li><a href="#sim-sawit-haulage"><span class="nm">SIM-SAWIT Angkut</span><span class="st st-demo">Demo tersedia</span></a></li>
+        </ul>
+        <button class="btn ghost small" data-go="sawit">Lihat 1 dalam katalog</button>
+      </article>
+      <article class="jl-step" data-s="maritim">
+        <p class="jl-no">04 / 05</p>
+        <h3>Simulator maritim &amp; pelabuhan</h3>
+        <p class="who"><span class="lbl">Dibina untuk keperluan</span>Agensi Penguatkuasaan Maritim Malaysia (APMM), akademi maritim, pengendali pelabuhan</p>
+        <ul class="jl-list">
+          <li><a href="#patrol-boat-mission-simulator"><span class="nm">Simulator Misi Bot Peronda</span><span class="st st-demo">Demo tersedia</span></a></li>
+          <li><a href="#nakhoda-ship-simulator"><span class="nm">NAKHODA Simulator Kapal</span><span class="st st-demo">Demo tersedia</span></a></li>
+          <li><a href="#sts-crane-simulator"><span class="nm">Simulator Kren STS</span><span class="st st-sedia">Sedia dibekal</span></a></li>
+        </ul>
+        <button class="btn ghost small" data-go="maritim">Lihat 3 dalam katalog</button>
+      </article>
+      <article class="jl-step" data-s="bina">
+        <p class="jl-no">05 / 05</p>
+        <h3>Simulator jentera binaan</h3>
+        <p class="who"><span class="lbl">Dibina untuk keperluan</span>Pusat latihan industri pembinaan, kontraktor, institusi TVET</p>
+        <ul class="jl-list">
+          <li><a href="#excavator-simulator"><span class="nm">Simulator Ekskavator</span><span class="st st-demo">Demo tersedia</span></a></li>
+          <li><a href="#backhoe-loader-simulator"><span class="nm">Simulator Jengkaut-Pengaut</span><span class="st st-demo">Demo tersedia</span></a></li>
+          <li><a href="#forklift-simulator"><span class="nm">Simulator Forklif</span><span class="st st-demo">Demo tersedia</span></a></li>
+        </ul>
+        <button class="btn ghost small" data-go="bina">Lihat 3 dalam katalog</button>
+      </article>
+      </div>
     </div>
   </div>
 </section>
@@ -862,11 +975,10 @@ footer.site p{line-height:1.5}
     <div class="filters" role="group" aria-label="Sector filter">
       <button aria-pressed="true" data-f="semua"><span>Semua</span><span class="n">18</span></button>
       <button aria-pressed="false" data-f="padi" data-s="padi"><span>Pertanian</span><span class="n">6</span></button>
-      <button aria-pressed="false" data-f="ikan" data-s="ikan"><span>Perikanan</span><span class="n">4</span></button>
+      <button aria-pressed="false" data-f="ikan" data-s="ikan"><span>Perikanan</span><span class="n">5</span></button>
       <button aria-pressed="false" data-f="sawit" data-s="sawit"><span>Sawit</span><span class="n">1</span></button>
       <button aria-pressed="false" data-f="maritim" data-s="maritim"><span>Maritim</span><span class="n">3</span></button>
       <button aria-pressed="false" data-f="bina" data-s="bina"><span>Binaan</span><span class="n">3</span></button>
-      <button aria-pressed="false" data-f="lasak" data-s="lasak"><span>Pandu lasak</span><span class="n">1</span></button>
     </div>
     <ul class="legend">
       <li><span class="st st-sedia">Sedia dibekal</span></li>
@@ -944,6 +1056,15 @@ footer.site p{line-height:1.5}
         <footer>Meta Quest 3</footer>
       </article>
 
+      <article class="prod" data-s="sawit" id="sim-sawit-haulage">
+        <img class="thumb" src="../assets/img/sawit-traktor-treler-600.webp" srcset="../assets/img/sawit-traktor-treler-600.webp 600w, ../assets/img/sawit-traktor-treler-1200.webp 1200w" sizes="(max-width:640px) 100vw, 400px" alt="Traktor utiliti dan treler di jalan ladang di antara pokok sawit, di dalam simulator SIM-SAWIT" width="1200" height="800" loading="lazy" decoding="async">
+        <header><span class="tag">Simulator</span><span class="st st-demo">Demo tersedia</span></header>
+        <h3>SIM-SAWIT Angkut</h3>
+        <p>Pengangkutan buah tandan segar dengan traktor mini dan treler di ladang sawit. Modul dirangka selari dengan latihan mekanisasi ladang sawit.</p>
+        <ul><li>5 modul berskor, mod cabaran dan mod bebas</li><li>Konsol jurulatih di tablet</li><li>Motion Base mengikut permukaan tanah</li></ul>
+        <footer>Luar talian · Motion Base</footer>
+      </article>
+
       <article class="prod" data-s="padi" id="sim-tani-3-in-1">
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo tersedia</span></header>
         <h3>SIM-TANI 3-dalam-1</h3>
@@ -958,14 +1079,6 @@ footer.site p{line-height:1.5}
         <p>Pemain menjadi krew bot nelayan: menurunkan unjam, melabuh pukat dan menaikkan hasil tangkapan dengan kawalan tangan.</p>
         <ul><li>Direka untuk kanak-kanak dan orang awam</li></ul>
         <footer>Meta Quest 3</footer>
-      </article>
-
-      <article class="prod" data-s="sawit" id="sim-sawit-haulage">
-        <header><span class="tag">Simulator</span><span class="st st-demo">Demo tersedia</span></header>
-        <h3>SIM-SAWIT Angkut</h3>
-        <p>Pengangkutan buah tandan segar dengan traktor mini dan treler di ladang sawit. Modul dirangka selari dengan latihan mekanisasi ladang sawit.</p>
-        <ul><li>5 modul berskor, mod cabaran dan mod bebas</li><li>Konsol jurulatih di tablet</li><li>Motion Base mengikut permukaan tanah</li></ul>
-        <footer>Luar talian · Motion Base</footer>
       </article>
 
       <article class="prod" data-s="maritim" id="patrol-boat-mission-simulator">
@@ -1016,12 +1129,11 @@ footer.site p{line-height:1.5}
         <footer>Luar talian</footer>
       </article>
 
-      <article class="prod" data-s="lasak" id="4wd-off-road-driving-simulator">
-        <header><span class="tag">Simulator</span><span class="st st-bina">Dalam pembangunan</span></header>
-        <h3>Sim Pandu Lasak 4WD</h3>
-        <p>Kira-kira 3 km jalan kampung dan 3 km laluan lasak merentas ladang getah dan sawit, untuk merasai ciri pacuan empat roda.</p>
-        <ul><li>Stereng force-feedback, gear dan brek tangan</li><li>Lopak air dan lumpur</li><li>Peta bandar dirancang</li></ul>
-        <footer>Motion Base</footer>
+      <article class="prod" data-s="ikan" id="vr-marine-conservation-diver">
+        <header><span class="tag">Modul VR</span><span class="st st-bina">Dalam pembangunan</span></header>
+        <h3>VR Penyelam Konservasi</h3>
+        <p>Menyelam sebagai penyelam konservasi laut: mengutip sampah di dasar laut dan membiak karang pada rangka semaian.</p>
+        <footer>Meta Quest 3</footer>
       </article>
 
     </div>
@@ -1073,11 +1185,11 @@ footer.site p{line-height:1.5}
       <p class="eyebrow">Tentang MSIMS</p>
       <h2>Pembangun simulator Malaysia.</h2>
     </div>
-    <p class="about-lede">MSIMS (Motion and Simulation System) ialah pembangun simulator dan VR yang berpangkalan di Batu Caves, Selangor, Malaysia. Syarikat ini mereka bentuk dan membina simulator latihan secara menyeluruh: perisian, perkakasan kawalan dan Motion Base. Simulator dan modul VR MSIMS merangkumi pertanian, perikanan, sawit, operasi maritim dan pelabuhan, jentera binaan dan pandu lasak, dan digunakan oleh agensi kerajaan serta institusi latihan di Malaysia.</p>
+    <p class="about-lede">MSIMS (Motion and Simulation System) ialah pembangun simulator dan VR yang berpangkalan di Batu Caves, Selangor, Malaysia. Syarikat ini mereka bentuk dan membina simulator latihan secara menyeluruh: perisian, perkakasan kawalan dan Motion Base. Simulator dan modul VR MSIMS merangkumi pertanian, perikanan, sawit, operasi maritim dan pelabuhan serta jentera binaan, dan digunakan oleh agensi kerajaan serta institusi latihan di Malaysia.</p>
     <p class="faq-title">Soalan lazim</p>
     <div class="faq">
       <div><h3>Apakah yang MSIMS lakukan?</h3><p>MSIMS membangunkan simulator latihan dan modul VR di Malaysia. Ia membekalkan sistem lengkap, menyewakan unit untuk pameran dan membina simulator tersuai mengikut jentera dan kurikulum sesebuah organisasi.</p></div>
-      <div><h3>Simulator apakah yang MSIMS hasilkan?</h3><p>Katalog merangkumi simulator jentuai padi, simulator dron pertanian, simulator bot perikanan, simulator angkut sawit, simulator misi bot peronda, simulator kren ship-to-shore (STS), simulator ekskavator, jengkaut-pengaut dan forklif, simulator pandu lasak 4WD, serta modul VR untuk pertanian, MyGAP, perikanan dan konservasi laut.</p></div>
+      <div><h3>Simulator apakah yang MSIMS hasilkan?</h3><p>Katalog merangkumi simulator jentuai padi, simulator dron pertanian, simulator bot perikanan, simulator angkut sawit, simulator misi bot peronda, simulator kren ship-to-shore (STS), simulator ekskavator, jengkaut-pengaut dan forklif, serta modul VR untuk pertanian, MyGAP, perikanan dan konservasi laut.</p></div>
       <div><h3>Bolehkah simulator berjalan tanpa internet?</h3><p>Ya. Simulator MSIMS berjalan luar talian di makmal, kolej dan tapak pameran, dan setiap lesen dikunci pada perantinya.</p></div>
       <div><h3>Bolehkah simulator MSIMS disewa untuk pameran?</h3><p>Ya. Unit simulator dan VR boleh disewa untuk ekspo, hari terbuka dan program jangkauan, dengan senario pendek yang sesuai untuk orang awam.</p></div>
       <div><h3>Bolehkah MSIMS membina simulator untuk jentera kami sendiri?</h3><p>Ya. MSIMS membina simulator dan modul VR tersuai mengikut jentera, kurikulum dan prosedur kerja sesebuah organisasi.</p></div>
@@ -1124,7 +1236,6 @@ footer.site p{line-height:1.5}
               <option value="Oil palm and commodities">Sawit dan komoditi</option>
               <option value="Maritime and ports">Maritim dan pelabuhan</option>
               <option value="Construction">Binaan</option>
-              <option value="Off-road driving">Pandu lasak</option>
             </select>
           </label>
           <label for="f-jenis"><span>Jenis pertanyaan</span>
@@ -1403,6 +1514,46 @@ footer.site p{line-height:1.5}
   document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else start()});
   start();
 
+})();
+</script>
+<script>
+(function(){
+  var d=document,root=d.documentElement,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var bar=d.createElement("div");bar.className="sp";bar.setAttribute("aria-hidden","true");d.body.appendChild(bar);
+  var top=d.querySelector(".top"),tick=false;
+  function onScroll(){
+    if(tick)return;tick=true;
+    requestAnimationFrame(function(){
+      var y=window.scrollY||0,h=root.scrollHeight-window.innerHeight;
+      root.style.setProperty("--p",h>0?(y/h).toFixed(4):0);
+      if(!rm)root.style.setProperty("--sy",Math.min(y,900));
+      if(top)top.classList.toggle("scrolled",y>40);
+      tick=false;
+    });
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  /* jelajah sektor: gambar dan senarai bertukar mengikut langkah yang sedang dibaca */
+  var jl=d.getElementById("jelajah");
+  if(jl&&"IntersectionObserver" in window){
+    var steps=[].slice.call(jl.querySelectorAll(".jl-step")),panes=[].slice.call(jl.querySelectorAll(".jl-pane"));
+    var set=function(k){
+      steps.forEach(function(s,i){var on=s.getAttribute("data-s")===k;s.classList.toggle("on",on);if(on)jl.style.setProperty("--jp",(i+1)/steps.length);});
+      panes.forEach(function(p){p.classList.toggle("on",p.getAttribute("data-s")===k);});
+    };
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(e.target.getAttribute("data-s"));});},{rootMargin:"-45% 0px -45% 0px",threshold:0});
+    steps.forEach(function(s){io.observe(s);});
+  }
+
+  /* muncul semasa skrol */
+  if(rm||!("IntersectionObserver" in window))return;
+  var sel=".head,.prod,.slides,#platform .wrap>*:not(.head),#khidmat .wrap>*:not(.head),#klien .wrap>*:not(.head),#soalan .wrap>*,#hubungi .wrap>*:not(.head),.hero .wrap>*";
+  var els=[].slice.call(d.querySelectorAll(sel));
+  els.forEach(function(el,i){el.setAttribute("data-rv","");if(el.classList.contains("prod"))el.style.setProperty("--d",(i%3)*90+"ms");});
+  root.classList.add("js-rv");
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  els.forEach(function(el){ro.observe(el);});
+  setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight)el.classList.add("in");});},60);
 })();
 </script>
 </body>
