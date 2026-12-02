@@ -78,7 +78,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "Simulator Jentuai Padi",
-       "description": "Menuai, menanam dan membajak di sawah dengan jentuai, jentanam padi dan traktor bajak piring. Panel instrumen dan tablet kawalan bertukar mengikut jentera yang dipilih.",
+       "description": "Menuai, menanam dan membajak di sawah dengan jentuai, jentanam padi dan traktor bajak piring.",
        "serviceType": "Training simulator",
        "category": "Simulator pertanian",
        "provider": {
@@ -143,7 +143,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "SIM-SAWIT Angkut",
-       "description": "Pengangkutan buah tandan segar dengan traktor mini dan treler di ladang sawit. Modul dirangka selari dengan latihan mekanisasi ladang sawit.",
+       "description": "Pengangkutan buah tandan segar dengan traktor mini dan treler di ladang sawit.",
        "serviceType": "Training simulator",
        "category": "Simulator sawit",
        "provider": {
@@ -195,7 +195,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "SIM-TANI 3-dalam-1",
-       "description": "Tiga jentera dalam satu perisian: jentuai, jentanam padi dan traktor rotovator. Liputan kawasan kerja dijejak petak demi petak.",
+       "description": "Tiga jentera dalam satu perisian: jentuai, jentanam padi dan traktor rotovator.",
        "serviceType": "Training simulator",
        "category": "Simulator pertanian",
        "provider": {
@@ -221,7 +221,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "Simulator Misi Bot Peronda",
-       "description": "Enam misi pendek berinspirasikan tugas penguatkuasaan maritim di perairan Malaysia, termasuk rondaan pulau-pulau Langkawi. Sesuai untuk pengunjung pameran.",
+       "description": "Enam misi pendek berinspirasikan tugas penguatkuasaan maritim di perairan Malaysia, termasuk rondaan pulau-pulau Langkawi.",
        "serviceType": "Training simulator",
        "category": "Simulator maritim & pelabuhan",
        "provider": {
@@ -673,6 +673,14 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
 .filters button{border-radius:999px}
 .slides{border-radius:18px;overflow:hidden}
 
+/* soalan lazim: akordion */
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;position:relative;padding:16px 36px 16px 0;font:600 1.05rem/1.35 var(--f-body);color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--amber);font:500 1.5rem/1 var(--f-mono);transition:transform .25s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{margin:0 0 16px;color:var(--muted);font-size:.98rem;line-height:1.55}
+
 /* jelajah sektor */
 .jl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:clamp(24px,4vw,48px)}
 .jl-media{position:sticky;top:96px;height:calc(100vh - 128px);min-height:360px;display:flex;align-items:center}
@@ -726,11 +734,11 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
   <div class="wrap">
     <a class="brand" href="#atas" aria-label="MSIMS, back to top"><img src="../assets/msims-logo-putih.svg" alt="MSIMS, Motion and Simulation System" width="204" height="60"></a>
     <nav aria-label="Main">
+      <a href="#platform">Keupayaan</a>
       <a href="#sektor">Sektor</a>
-      <a href="#platform">Platform</a>
       <a href="#produk">Simulator</a>
-      <a href="#khidmat">Perkhidmatan</a>
       <a href="#klien">Klien</a>
+      <a href="#khidmat">Perkhidmatan</a>
       <a href="#soalan">Soalan lazim</a>
     </nav>
     <div class="lang" role="group" aria-label="Language / Bahasa">
@@ -747,8 +755,8 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
     <div class="hero-grid">
       <div>
         <p class="eyebrow">Pembangun sistem simulator · Batu Caves, Selangor</p>
-        <h1>Simulator latihan buatan Malaysia untuk <em>ladang, laut dan tapak bina.</em></h1>
-        <p class="lede">MSIMS mereka bentuk dan membina sistem simulator dan VR secara menyeluruh: perisian, custom hardware mengikut kesesuaian kegunaan, dan Motion Base. Pelatih belajar mengendali jentuai padi, bot nelayan, traktor sawit, bot peronda dan jengkaut dalam persekitaran Malaysia, tanpa risiko kepada orang atau jentera.</p>
+        <h1>Simulator buatan Malaysia. <em>Kemahiran sebenar, risiko sifar.</em></h1>
+        <p class="lede">Perisian, custom hardware dan Motion Base, dibina di bawah satu bumbung untuk latihan pertanian, perikanan, sawit, maritim dan binaan.</p>
         <div class="cta">
           <a class="btn" href="#hubungi">Minta demo</a>
           <a class="btn ghost" href="#produk">Lihat semua simulator</a>
@@ -789,44 +797,32 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
 
 <div class="wrap"><div class="ruler" aria-hidden="true"></div></div>
 
-<section id="lapangan">
+<section id="platform" class="plat-bg">
   <div class="wrap">
+    <div class="plat-top">
     <div class="head">
-      <p class="eyebrow">Ekspo</p>
-      <h2>MSIMS di pameran.</h2>
-      <p class="sub">Gambar dari lantai pameran dan sesi demonstrasi.</p>
+      <p class="eyebrow">Keupayaan</p>
+      <h2>Dari kod hingga kerusi yang bergerak.</h2>
+      <p class="sub">Perisian dan custom hardware, dibina di bawah satu bumbung.</p>
     </div>
-    <div class="slides" id="slides" role="region" aria-roledescription="carousel" aria-label="Gambar MSIMS di pameran" tabindex="0">
-      <figure class="slide on">
-        <div class="ph"><img src="../assets/img/bot-perikanan-pameran-ai-600.webp" srcset="../assets/img/bot-perikanan-pameran-ai-600.webp 600w, ../assets/img/bot-perikanan-pameran-ai-1200.webp 1200w" sizes="(max-width:820px) 100vw, 680px" alt="Lelaki mengemudi simulator bot perikanan MSIMS di pameran, diperhatikan orang ramai" width="1200" height="800" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">01 / 07</span><h3>Simulator Bot Perikanan</h3><p>Seorang pengunjung mengemudi di reruai pameran sambil diperhatikan orang ramai.</p></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="ph"><img src="../assets/img/jentuai-padi-pameran-ai-600.webp" srcset="../assets/img/jentuai-padi-pameran-ai-600.webp 600w, ../assets/img/jentuai-padi-pameran-ai-1080.webp 1080w" sizes="(max-width:820px) 100vw, 680px" alt="Pengunjung di kawalan simulator jentuai MSIMS di sebuah pameran" width="1080" height="720" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">02 / 07</span><h3>Simulator Jentuai Padi</h3><p>Pengunjung mencuba kawalan jentuai di reruai yang dihias rumpun padi.</p></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="ph"><img src="../assets/img/vr-durian-pavilion-ai-584.webp" alt="Pengunjung memakai set kepala VR di reruai Virtual Durian Experience dalam pavilion Malaysia" width="584" height="389" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">03 / 07</span><h3>Pengalaman VR Durian</h3><p>Seorang pengunjung meneroka dusun durian maya di pavilion Malaysia.</p></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="ph"><img src="../assets/img/dron-pelatih-600.webp" srcset="../assets/img/dron-pelatih-600.webp 600w, ../assets/img/dron-pelatih-1080.webp 1080w" sizes="(max-width:820px) 100vw, 680px" alt="Pelatih duduk di simulator dron tanaman MSIMS dengan alat kawalan jauh" width="1080" height="720" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">04 / 07</span><h3>Simulator Dron Pertanian</h3><p>Seorang pelatih di stesen simulator dron, dengan alat kawalan jauh sebenar di atas meja.</p></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="ph"><img src="../assets/img/bot-perikanan-kemudi-ai-600.webp" srcset="../assets/img/bot-perikanan-kemudi-ai-600.webp 600w, ../assets/img/bot-perikanan-kemudi-ai-1200.webp 1200w" sizes="(max-width:820px) 100vw, 680px" alt="Lelaki mengemudi simulator bot perikanan MSIMS menghadap skrin besar pemandangan laut" width="1200" height="800" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">05 / 07</span><h3>Simulator Bot Perikanan</h3><p>Mengemudi simulator bot perikanan menghadap skrin pemandangan laut.</p></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="ph"><img src="../assets/img/dron-kelas-ai-502.webp" alt="Pelatih memegang alat kawalan jauh sambil melihat pandangan dron di atas sawah pada skrin besar" width="502" height="335" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">06 / 07</span><h3>Simulator Dron Pertanian</h3><p>Pelatih dengan alat kawalan jauh mengikuti pandangan dron di atas sawah.</p></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="ph"><img src="../assets/img/vr-pertanian-set-kepala-600.webp" srcset="../assets/img/vr-pertanian-set-kepala-600.webp 600w, ../assets/img/vr-pertanian-set-kepala-1200.webp 1200w" sizes="(max-width:820px) 100vw, 680px" alt="Pengguna memakai set kepala VR sedang menunduk melakukan tugasan ladang maya" width="1200" height="800" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">07 / 07</span><h3>VR Pertanian</h3><p>Seorang pengunjung mencuba tugasan ladang maya dengan set kepala VR.</p></figcaption>
-      </figure>
-      <div class="sctl"><button type="button" class="arrow prev" aria-label="Slaid sebelumnya">&#8592;</button><button type="button" class="arrow next" aria-label="Slaid seterusnya">&#8594;</button><div class="dots"><button type="button" aria-label="1" aria-current="true"></button><button type="button" aria-label="2" aria-current="false"></button><button type="button" aria-label="3" aria-current="false"></button><button type="button" aria-label="4" aria-current="false"></button><button type="button" aria-label="5" aria-current="false"></button><button type="button" aria-label="6" aria-current="false"></button><button type="button" aria-label="7" aria-current="false"></button></div></div>
+    <figure><img src="../assets/img/jentuai-padi-rig-514.webp" alt="Kabin simulator jentuai MSIMS berangka kuning dengan kerusi, stereng, tuil joystick dan skrin" width="514" height="343" loading="lazy" decoding="async"><figcaption>Kabin simulator jentuai: kerusi, stereng, tuil joystick dan skrin.</figcaption></figure>
     </div>
+
+    <dl class="specs">
+      <div><dt>4<small>DOF</small></dt><dd>Motion Base yang mengikut tanah dan ombak</dd></div>
+      <div><dt>60<small>Hz</small></dt><dd>Telemetri gerakan</dd></div>
+      <div><dt>100</dt><dd>Markah setiap sesi, dikira automatik</dd></div>
+      <div><dt>0</dt><dd>Internet diperlukan untuk berlatih</dd></div>
+    </dl>
+
+    <dl class="caps">
+      <div><dt>Custom hardware mengikut kegunaan</dt><dd>Stereng, joystick, konsol kapal dan alat kawalan dron, dibina mengikut setiap jentera.</dd></div>
+      <div><dt>Konsol jurulatih di tablet</dt><dd>Lancar senario, tukar cuaca, pantau setiap pelatih.</dd></div>
+      <div><dt>Pemarkahan dan transkrip</dt><dd>Markah automatik, laporan sesi, transkrip boleh cetak.</dd></div>
+      <div><dt>Luar talian dan berlesen</dt><dd>Tanpa internet. Lesen dikunci pada peranti.</dd></div>
+      <div><dt>Modul VR</dt><dd>Pengalaman Meta Quest 3 untuk ekspo dan pembelajaran awam.</dd></div>
+      <div><dt>Persekitaran Malaysia</dt><dd>Sawah, ladang, perairan tempatan dan tapak bina.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -835,7 +831,7 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
     <div class="head">
       <p class="eyebrow">Sektor</p>
       <h2>Lima sektor, satu pembangun.</h2>
-      <p class="sub">Setiap simulator dibina mengikut jentera, perairan dan prosedur kerja di Malaysia, bukan diubah suai daripada perisian luar negara.</p>
+      <p class="sub">Dibina mengikut jentera, perairan dan prosedur kerja Malaysia.</p>
     </div>
 
     <div class="jl" id="jelajah">
@@ -922,41 +918,12 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
   </div>
 </section>
 
-<section id="platform" class="plat-bg">
-  <div class="wrap">
-    <div class="plat-top">
-    <div class="head">
-      <p class="eyebrow">Platform</p>
-      <h2>Dari kod hingga kerusi yang bergerak.</h2>
-      <p class="sub">Perisian dan perkakasan dibangunkan di bawah satu bumbung. Hasilnya, setiap simulator MSIMS berkongsi piawaian kawalan, pemarkahan dan penyelenggaraan yang sama.</p>
-    </div>
-    <figure><img src="../assets/img/jentuai-padi-rig-514.webp" alt="Kabin simulator jentuai MSIMS berangka kuning dengan kerusi, stereng, tuil joystick dan skrin" width="514" height="343" loading="lazy" decoding="async"><figcaption>Kabin simulator jentuai: kerusi, stereng, tuil joystick dan skrin.</figcaption></figure>
-    </div>
-
-    <dl class="specs">
-      <div><dt>4<small>DOF</small></dt><dd>Motion Base yang bergerak mengikut permukaan tanah dan ombak dalam simulasi</dd></div>
-      <div><dt>60<small>Hz</small></dt><dd>Telemetri gerakan dari perisian ke pelantar</dd></div>
-      <div><dt>100</dt><dd>Markah penuh bagi setiap sesi latihan, dikira secara automatik</dd></div>
-      <div><dt>0</dt><dd>Sambungan internet diperlukan semasa latihan</dd></div>
-    </dl>
-
-    <dl class="caps">
-      <div><dt>Custom hardware mengikut kegunaan</dt><dd>Stereng force-feedback, tuil joystick berkembar corak ISO dan SAE, konsol kapal, tuil pecutan dan alat kawalan jauh dron. Setiap set kawalan ialah custom hardware, dibina atau diubah suai mengikut jentera yang dilatih.</dd></div>
-      <div><dt>Konsol jurulatih di tablet</dt><dd>Jurulatih melancarkan senario, menukar cuaca dan angin, serta memantau pelatih dari tablet.</dd></div>
-      <div><dt>Pemarkahan dan transkrip</dt><dd>Rekod nama dan ID pelatih, laporan sesi dan transkrip kompetensi yang boleh dicetak.</dd></div>
-      <div><dt>Luar talian dan berlesen</dt><dd>Berjalan tanpa internet di makmal, kolej atau tapak pameran. Lesen dikunci pada peranti.</dd></div>
-      <div><dt>Modul VR</dt><dd>Pengalaman VR untuk set kepala Meta Quest 3, sesuai untuk pameran dan pembelajaran awam.</dd></div>
-      <div><dt>Persekitaran Malaysia</dt><dd>Sawah, ladang sawit dan getah, perairan Langkawi, tapak bina dan jalan kampung dimodelkan mengikut rupa tempatan.</dd></div>
-    </dl>
-  </div>
-</section>
-
 <section id="produk">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Katalog</p>
       <h2>Simulator dan modul VR.</h2>
-      <p class="sub">Tapis mengikut sektor. Status setiap produk ditunjukkan dengan jujur: ada yang sedia dibekal, ada yang boleh didemo, ada yang masih dibangunkan.</p>
+      <p class="sub">Tapis mengikut sektor. Status dipaparkan dengan jelas.</p>
     </div>
 
     <div class="filters" role="group" aria-label="Sector filter">
@@ -979,8 +946,7 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <img class="thumb" src="../assets/img/sawah-jentanam-menanam-600.webp" srcset="../assets/img/sawah-jentanam-menanam-600.webp 600w, ../assets/img/sawah-jentanam-menanam-1200.webp 1200w" sizes="(max-width:640px) 100vw, 400px" alt="Jentanam padi menanam anak padi di sawah berair di dalam simulator MSIMS" width="1200" height="800" loading="lazy" decoding="async">
         <header><span class="tag">Simulator</span><span class="st st-sedia">Sedia dibekal</span></header>
         <h3>Simulator Jentuai Padi</h3>
-        <p>Menuai, menanam dan membajak di sawah dengan jentuai, jentanam padi dan traktor bajak piring. Panel instrumen dan tablet kawalan bertukar mengikut jentera yang dipilih.</p>
-        <ul><li>Pilihan jentera dan cuaca</li><li>Stereng force-feedback mengikut permukaan tanah</li></ul>
+        <p>Menuai, menanam dan membajak di sawah dengan jentuai, jentanam padi dan traktor bajak piring.</p>
         <footer>Motion Base · Panel instrumen</footer>
       </article>
 
@@ -1013,7 +979,6 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Modul VR</span><span class="st st-sedia">Sedia dibekal</span></header>
         <h3>VR Hidupan Marin</h3>
         <p>Menyelam di taman laut Malaysia sebagai penyelam konservasi: mengutip sampah dan membiak karang dalam had masa.</p>
-        <ul><li>Pilihan tapak selaman</li><li>Had masa dan markah boleh dilaras</li><li>Video 360 dasar laut</li></ul>
         <footer>Meta Quest 3</footer>
       </article>
 
@@ -1021,8 +986,7 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <img class="thumb" src="../assets/img/sawit-traktor-treler-600.webp" srcset="../assets/img/sawit-traktor-treler-600.webp 600w, ../assets/img/sawit-traktor-treler-1200.webp 1200w" sizes="(max-width:640px) 100vw, 400px" alt="Traktor utiliti dan treler di jalan ladang di antara pokok sawit, di dalam simulator SIM-SAWIT" width="1200" height="800" loading="lazy" decoding="async">
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo tersedia</span></header>
         <h3>SIM-SAWIT Angkut</h3>
-        <p>Pengangkutan buah tandan segar dengan traktor mini dan treler di ladang sawit. Modul dirangka selari dengan latihan mekanisasi ladang sawit.</p>
-        <ul><li>5 modul berskor, mod cabaran dan mod bebas</li><li>Konsol jurulatih di tablet</li><li>Motion Base mengikut permukaan tanah</li></ul>
+        <p>Pengangkutan buah tandan segar dengan traktor mini dan treler di ladang sawit.</p>
         <footer>Luar talian · Motion Base</footer>
       </article>
 
@@ -1030,7 +994,6 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-sedia">Sedia dibekal</span></header>
         <h3>Simulator Dron Pertanian</h3>
         <p>Dari pengenalan peralatan dan asas kawalan hingga semburan baja dan racun di sawah padi, ladang mangga Harumanis dan ladang jagung.</p>
-        <ul><li>9 modul, markah penuh 100</li><li>Rekod pelatih dan cetakan PDF</li><li>Alat kawalan jauh sebenar melalui USB</li></ul>
         <footer>Luar talian</footer>
       </article>
 
@@ -1045,15 +1008,13 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-sedia">Sedia dibekal</span></header>
         <h3>Simulator Bot Perikanan</h3>
         <p>Operasi pukat jerut dan pukat tunda dengan fizik bot enam darjah kebebasan, cuaca buruk dan pelayaran malam.</p>
-        <ul><li>9 modul latihan</li><li>Beban tangkapan, suhu enjin dan penggunaan bahan api</li></ul>
         <footer>Luar talian · Motion Base</footer>
       </article>
 
       <article class="prod" data-s="padi" id="sim-tani-3-in-1">
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo tersedia</span></header>
         <h3>SIM-TANI 3-dalam-1</h3>
-        <p>Tiga jentera dalam satu perisian: jentuai, jentanam padi dan traktor rotovator. Liputan kawasan kerja dijejak petak demi petak.</p>
-        <ul><li>Pemarkahan lima kriteria</li><li>Rupa bumi berbeza bagi setiap jentera</li></ul>
+        <p>Tiga jentera dalam satu perisian: jentuai, jentanam padi dan traktor rotovator.</p>
         <footer>Luar talian · Motion Base</footer>
       </article>
 
@@ -1061,15 +1022,13 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Modul VR</span><span class="st st-demo">Demo tersedia</span></header>
         <h3>VR Krew Pukat Jerut</h3>
         <p>Pemain menjadi krew bot nelayan: menurunkan unjam, melabuh pukat dan menaikkan hasil tangkapan dengan kawalan tangan.</p>
-        <ul><li>Direka untuk kanak-kanak dan orang awam</li></ul>
         <footer>Meta Quest 3</footer>
       </article>
 
       <article class="prod" data-s="maritim" id="patrol-boat-mission-simulator">
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo tersedia</span></header>
         <h3>Simulator Misi Bot Peronda</h3>
-        <p>Enam misi pendek berinspirasikan tugas penguatkuasaan maritim di perairan Malaysia, termasuk rondaan pulau-pulau Langkawi. Sesuai untuk pengunjung pameran.</p>
-        <ul><li>Stereng, tuil pecutan dan pemilih gear</li><li>Mod grafik AAA dan Ringan</li></ul>
+        <p>Enam misi pendek berinspirasikan tugas penguatkuasaan maritim di perairan Malaysia, termasuk rondaan pulau-pulau Langkawi.</p>
         <footer>Motion Base</footer>
       </article>
 
@@ -1077,7 +1036,6 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo tersedia</span></header>
         <h3>NAKHODA Simulator Kapal</h3>
         <p>Pengendalian kapal dengan konsol kawalan kapal, ombak laut masa nyata dan penentukuran kawalan berpandu.</p>
-        <ul><li>Transkrip kompetensi bercetak</li></ul>
         <footer>Luar talian</footer>
       </article>
 
@@ -1085,7 +1043,6 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-sedia">Sedia dibekal</span></header>
         <h3>Simulator Kren STS</h3>
         <p>Kren ship-to-shore dengan fizik ayunan kontena, pelan bay berturutan dan cuaca yang mempengaruhi ayunan troli.</p>
-        <ul><li>Dinilai dari segi masa, ayunan, ketepatan dan keselamatan</li><li>Mod jurulatih di tablet dengan paparan 3D spreader</li><li>Laporan CSV dan bercetak</li></ul>
         <footer>Motion Base</footer>
       </article>
 
@@ -1093,7 +1050,6 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo tersedia</span></header>
         <h3>Simulator Ekskavator</h3>
         <p>Jengkaut berkaki ulat dari pandangan kabin, dengan dua tuil joystick sebagai konsol kiri dan kanan.</p>
-        <ul><li>Tetapan kawalan boleh diubah dan disimpan</li><li>Pengesanan sentuhan timba dengan tanah</li></ul>
         <footer>Konsol dwi-joystick</footer>
       </article>
 
@@ -1101,7 +1057,6 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo tersedia</span></header>
         <h3>Simulator Jengkaut-Pengaut</h3>
         <p>Backhoe loader dengan fizik tanah berzarah, ram hidraulik berfungsi dan urutan hidup enjin sebelum kerja bermula.</p>
-        <ul><li>Corak tuil ISO dan SAE</li><li>Amaran perlanggaran lengan</li><li>Skrin pengawal di tablet</li></ul>
         <footer>Motion Base</footer>
       </article>
 
@@ -1109,26 +1064,9 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo tersedia</span></header>
         <h3>Simulator Forklif</h3>
         <p>Tujuh modul latihan forklif yang diselaraskan dengan keperluan AKKP 1994, JKKP dan NIOSH.</p>
-        <ul><li>Persekitaran gudang dengan bunyi jentera</li></ul>
         <footer>Luar talian</footer>
       </article>
 
-    </div>
-  </div>
-</section>
-
-<div class="wrap"><div class="ruler" aria-hidden="true"></div></div>
-
-<section id="khidmat">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Perkhidmatan</p>
-      <h2>Tiga cara bekerjasama.</h2>
-    </div>
-    <div class="svc">
-      <div><h3>Jualan sistem</h3><p>Sistem simulator dan VR lengkap: perisian, PC, paparan, kawalan dan Motion Base, dipasang dan diuji di premis anda.</p></div>
-      <div><h3>Sewaan pameran</h3><p>Unit simulator dan VR untuk ekspo, hari terbuka dan program jangkauan, dengan senario pendek yang sesuai untuk orang awam.</p></div>
-      <div><h3>Pembangunan tersuai</h3><p>Simulator atau modul VR baharu mengikut jentera, kurikulum dan prosedur kerja organisasi anda.</p></div>
     </div>
   </div>
 </section>
@@ -1156,21 +1094,76 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
   </div>
 </section>
 
+<section id="khidmat">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Perkhidmatan</p>
+      <h2>Tiga cara bekerjasama.</h2>
+    </div>
+    <div class="svc">
+      <div><h3>Jualan sistem</h3><p>Sistem lengkap, dipasang dan diuji di premis anda.</p></div>
+      <div><h3>Sewaan pameran</h3><p>Unit simulator dan VR untuk ekspo dan hari terbuka.</p></div>
+      <div><h3>Pembangunan tersuai</h3><p>Simulator baharu mengikut jentera dan kurikulum anda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lapangan">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Ekspo</p>
+      <h2>MSIMS di pameran.</h2>
+      <p class="sub">Gambar dari lantai pameran dan sesi demonstrasi.</p>
+    </div>
+    <div class="slides" id="slides" role="region" aria-roledescription="carousel" aria-label="Gambar MSIMS di pameran" tabindex="0">
+      <figure class="slide on">
+        <div class="ph"><img src="../assets/img/bot-perikanan-pameran-ai-600.webp" srcset="../assets/img/bot-perikanan-pameran-ai-600.webp 600w, ../assets/img/bot-perikanan-pameran-ai-1200.webp 1200w" sizes="(max-width:820px) 100vw, 680px" alt="Lelaki mengemudi simulator bot perikanan MSIMS di pameran, diperhatikan orang ramai" width="1200" height="800" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">01 / 07</span><h3>Simulator Bot Perikanan</h3><p>Seorang pengunjung mengemudi di reruai pameran sambil diperhatikan orang ramai.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="ph"><img src="../assets/img/jentuai-padi-pameran-ai-600.webp" srcset="../assets/img/jentuai-padi-pameran-ai-600.webp 600w, ../assets/img/jentuai-padi-pameran-ai-1080.webp 1080w" sizes="(max-width:820px) 100vw, 680px" alt="Pengunjung di kawalan simulator jentuai MSIMS di sebuah pameran" width="1080" height="720" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">02 / 07</span><h3>Simulator Jentuai Padi</h3><p>Pengunjung mencuba kawalan jentuai di reruai yang dihias rumpun padi.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="ph"><img src="../assets/img/vr-durian-pavilion-ai-584.webp" alt="Pengunjung memakai set kepala VR di reruai Virtual Durian Experience dalam pavilion Malaysia" width="584" height="389" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">03 / 07</span><h3>Pengalaman VR Durian</h3><p>Seorang pengunjung meneroka dusun durian maya di pavilion Malaysia.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="ph"><img src="../assets/img/dron-pelatih-600.webp" srcset="../assets/img/dron-pelatih-600.webp 600w, ../assets/img/dron-pelatih-1080.webp 1080w" sizes="(max-width:820px) 100vw, 680px" alt="Pelatih duduk di simulator dron tanaman MSIMS dengan alat kawalan jauh" width="1080" height="720" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">04 / 07</span><h3>Simulator Dron Pertanian</h3><p>Seorang pelatih di stesen simulator dron, dengan alat kawalan jauh sebenar di atas meja.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="ph"><img src="../assets/img/bot-perikanan-kemudi-ai-600.webp" srcset="../assets/img/bot-perikanan-kemudi-ai-600.webp 600w, ../assets/img/bot-perikanan-kemudi-ai-1200.webp 1200w" sizes="(max-width:820px) 100vw, 680px" alt="Lelaki mengemudi simulator bot perikanan MSIMS menghadap skrin besar pemandangan laut" width="1200" height="800" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">05 / 07</span><h3>Simulator Bot Perikanan</h3><p>Mengemudi simulator bot perikanan menghadap skrin pemandangan laut.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="ph"><img src="../assets/img/dron-kelas-ai-502.webp" alt="Pelatih memegang alat kawalan jauh sambil melihat pandangan dron di atas sawah pada skrin besar" width="502" height="335" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">06 / 07</span><h3>Simulator Dron Pertanian</h3><p>Pelatih dengan alat kawalan jauh mengikuti pandangan dron di atas sawah.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="ph"><img src="../assets/img/vr-pertanian-set-kepala-600.webp" srcset="../assets/img/vr-pertanian-set-kepala-600.webp 600w, ../assets/img/vr-pertanian-set-kepala-1200.webp 1200w" sizes="(max-width:820px) 100vw, 680px" alt="Pengguna memakai set kepala VR sedang menunduk melakukan tugasan ladang maya" width="1200" height="800" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">07 / 07</span><h3>VR Pertanian</h3><p>Seorang pengunjung mencuba tugasan ladang maya dengan set kepala VR.</p></figcaption>
+      </figure>
+      <div class="sctl"><button type="button" class="arrow prev" aria-label="Slaid sebelumnya">&#8592;</button><button type="button" class="arrow next" aria-label="Slaid seterusnya">&#8594;</button><div class="dots"><button type="button" aria-label="1" aria-current="true"></button><button type="button" aria-label="2" aria-current="false"></button><button type="button" aria-label="3" aria-current="false"></button><button type="button" aria-label="4" aria-current="false"></button><button type="button" aria-label="5" aria-current="false"></button><button type="button" aria-label="6" aria-current="false"></button><button type="button" aria-label="7" aria-current="false"></button></div></div>
+    </div>
+  </div>
+</section>
+
 <section id="soalan">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Tentang MSIMS</p>
       <h2>Pembangun simulator Malaysia.</h2>
     </div>
-    <p class="about-lede">MSIMS (Motion and Simulation System) ialah pembangun simulator dan VR yang berpangkalan di Batu Caves, Selangor, Malaysia. Syarikat ini mereka bentuk dan membina simulator latihan secara menyeluruh: perisian, perkakasan kawalan dan Motion Base. Simulator dan modul VR MSIMS merangkumi pertanian, perikanan, sawit, operasi maritim dan pelabuhan serta jentera binaan, dan digunakan oleh agensi kerajaan serta institusi latihan di Malaysia.</p>
+    <p class="about-lede">MSIMS (Motion and Simulation System) membina simulator latihan dan VR di Batu Caves, Selangor: perisian, custom hardware dan Motion Base, secara menyeluruh.</p>
     <p class="faq-title">Soalan lazim</p>
     <div class="faq">
-      <div><h3>Apakah yang MSIMS lakukan?</h3><p>MSIMS membangunkan simulator latihan dan modul VR di Malaysia. Ia membekalkan sistem lengkap, menyewakan unit untuk pameran dan membina simulator tersuai mengikut jentera dan kurikulum sesebuah organisasi.</p></div>
-      <div><h3>Simulator apakah yang MSIMS hasilkan?</h3><p>Katalog merangkumi simulator jentuai padi, simulator dron pertanian, simulator bot perikanan, simulator angkut sawit, simulator misi bot peronda, simulator kren ship-to-shore (STS), simulator ekskavator, jengkaut-pengaut dan forklif, serta modul VR untuk pertanian, MyGAP, perikanan dan konservasi laut.</p></div>
-      <div><h3>Bolehkah simulator berjalan tanpa internet?</h3><p>Ya. Simulator MSIMS berjalan luar talian di makmal, kolej dan tapak pameran, dan setiap lesen dikunci pada perantinya.</p></div>
-      <div><h3>Bolehkah simulator MSIMS disewa untuk pameran?</h3><p>Ya. Unit simulator dan VR boleh disewa untuk ekspo, hari terbuka dan program jangkauan, dengan senario pendek yang sesuai untuk orang awam.</p></div>
-      <div><h3>Bolehkah MSIMS membina simulator untuk jentera kami sendiri?</h3><p>Ya. MSIMS membina simulator dan modul VR tersuai mengikut jentera, kurikulum dan prosedur kerja sesebuah organisasi.</p></div>
-      <div><h3>Bagaimana hendak meminta demo atau sebut harga?</h3><p>Gunakan borang pertanyaan di laman ini, e-mel sales@msims.tech atau hubungi +6017-22 33 070. MSIMS terletak di No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, Selangor.</p></div>
+      <details><summary>Apakah yang MSIMS lakukan?</summary><p>MSIMS membangunkan simulator latihan dan modul VR di Malaysia. Ia membekalkan sistem lengkap, menyewakan unit untuk pameran dan membina simulator tersuai mengikut jentera dan kurikulum sesebuah organisasi.</p></details>
+      <details><summary>Simulator apakah yang MSIMS hasilkan?</summary><p>Katalog merangkumi simulator jentuai padi, simulator dron pertanian, simulator bot perikanan, simulator angkut sawit, simulator misi bot peronda, simulator kren ship-to-shore (STS), simulator ekskavator, jengkaut-pengaut dan forklif, serta modul VR untuk pertanian, MyGAP, perikanan dan konservasi laut.</p></details>
+      <details><summary>Bolehkah simulator berjalan tanpa internet?</summary><p>Ya. Simulator MSIMS berjalan luar talian di makmal, kolej dan tapak pameran, dan setiap lesen dikunci pada perantinya.</p></details>
+      <details><summary>Bolehkah simulator MSIMS disewa untuk pameran?</summary><p>Ya. Unit simulator dan VR boleh disewa untuk ekspo, hari terbuka dan program jangkauan, dengan senario pendek yang sesuai untuk orang awam.</p></details>
+      <details><summary>Bolehkah MSIMS membina simulator untuk jentera kami sendiri?</summary><p>Ya. MSIMS membina simulator dan modul VR tersuai mengikut jentera, kurikulum dan prosedur kerja sesebuah organisasi.</p></details>
+      <details><summary>Bagaimana hendak meminta demo atau sebut harga?</summary><p>Gunakan borang pertanyaan di laman ini, e-mel sales@msims.tech atau hubungi +6017-22 33 070. MSIMS terletak di No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, Selangor.</p></details>
     </div>
   </div>
 </section>
@@ -1231,7 +1224,7 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
           <button class="btn" type="submit" id="f-send">Hantar pertanyaan</button>
           <span id="f-status" role="status" aria-live="polite"></span>
         </div>
-        <p class="hint">Pertanyaan anda dihantar terus kepada pasukan MSIMS melalui e-mel. Kami membalas ke alamat yang anda beri.</p>
+        <p class="hint">Terus kepada pasukan MSIMS melalui e-mel.</p>
       </form>
     </div>
   </div>

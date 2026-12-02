@@ -78,7 +78,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "Paddy Combine Harvester Simulator",
-       "description": "Harvest, transplant and plough in the paddy field with a combine harvester, rice transplanter and disc-plough tractor. The instrument panel and control tablet change with the selected machine.",
+       "description": "Harvest, transplant and plough in the paddy field with a combine harvester, rice transplanter and disc-plough tractor.",
        "serviceType": "Training simulator",
        "category": "Agricultural simulators",
        "provider": {
@@ -143,7 +143,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "SIM-SAWIT Haulage",
-       "description": "Hauling fresh fruit bunches with a mini tractor and trailer on an oil palm estate. Modules are structured in line with oil palm mechanisation training.",
+       "description": "Hauling fresh fruit bunches with a mini tractor and trailer on an oil palm estate.",
        "serviceType": "Training simulator",
        "category": "Oil palm simulators",
        "provider": {
@@ -195,7 +195,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "SIM-TANI 3-in-1",
-       "description": "Three machines in one program: combine harvester, rice transplanter and rotovator tractor. Work-area coverage is tracked plot by plot.",
+       "description": "Three machines in one program: combine harvester, rice transplanter and rotovator tractor.",
        "serviceType": "Training simulator",
        "category": "Agricultural simulators",
        "provider": {
@@ -221,7 +221,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "Patrol Boat Mission Simulator",
-       "description": "Six short missions inspired by maritime enforcement duties in Malaysian waters, including patrols around the Langkawi islands. Suited to exhibition visitors.",
+       "description": "Six short missions inspired by maritime enforcement duties in Malaysian waters, including patrols around the Langkawi islands.",
        "serviceType": "Training simulator",
        "category": "Maritime & port simulators",
        "provider": {
@@ -673,6 +673,14 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
 .filters button{border-radius:999px}
 .slides{border-radius:18px;overflow:hidden}
 
+/* soalan lazim: akordion */
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;position:relative;padding:16px 36px 16px 0;font:600 1.05rem/1.35 var(--f-body);color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--amber);font:500 1.5rem/1 var(--f-mono);transition:transform .25s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{margin:0 0 16px;color:var(--muted);font-size:.98rem;line-height:1.55}
+
 /* jelajah sektor */
 .jl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:clamp(24px,4vw,48px)}
 .jl-media{position:sticky;top:96px;height:calc(100vh - 128px);min-height:360px;display:flex;align-items:center}
@@ -726,11 +734,11 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
   <div class="wrap">
     <a class="brand" href="#atas" aria-label="MSIMS, back to top"><img src="assets/msims-logo-putih.svg" alt="MSIMS, Motion and Simulation System" width="204" height="60"></a>
     <nav aria-label="Main">
+      <a href="#platform">Capabilities</a>
       <a href="#sektor">Sectors</a>
-      <a href="#platform">Platform</a>
       <a href="#produk">Simulators</a>
-      <a href="#khidmat">Services</a>
       <a href="#klien">Clients</a>
+      <a href="#khidmat">Services</a>
       <a href="#soalan">FAQ</a>
     </nav>
     <div class="lang" role="group" aria-label="Language / Bahasa">
@@ -747,8 +755,8 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
     <div class="hero-grid">
       <div>
         <p class="eyebrow">Simulator system developer · Batu Caves, Selangor</p>
-        <h1>Malaysian-built training simulators for <em>farm, sea and construction site.</em></h1>
-        <p class="lede">MSIMS designs and builds complete simulator and VR systems: software, custom hardware built to suit each use, and Motion Base. Trainees learn to operate combine harvesters, fishing vessels, oil palm tractors, patrol boats and excavators in Malaysian environments, with no risk to people or machinery.</p>
+        <h1>Malaysian-built simulators. <em>Real skills, zero risk.</em></h1>
+        <p class="lede">Software, custom hardware and Motion Base, built under one roof for agriculture, fisheries, oil palm, maritime and construction training.</p>
         <div class="cta">
           <a class="btn" href="#hubungi">Request a demo</a>
           <a class="btn ghost" href="#produk">See all simulators</a>
@@ -789,44 +797,32 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
 
 <div class="wrap"><div class="ruler" aria-hidden="true"></div></div>
 
-<section id="lapangan">
+<section id="platform" class="plat-bg">
   <div class="wrap">
+    <div class="plat-top">
     <div class="head">
-      <p class="eyebrow">Expo</p>
-      <h2>MSIMS at exhibitions.</h2>
-      <p class="sub">Photos from exhibition floors and demonstration sessions.</p>
+      <p class="eyebrow">Capabilities</p>
+      <h2>From code to a seat that moves.</h2>
+      <p class="sub">Software and custom hardware, built under one roof.</p>
     </div>
-    <div class="slides" id="slides" role="region" aria-roledescription="carousel" aria-label="Photos of MSIMS at exhibitions" tabindex="0">
-      <figure class="slide on">
-        <div class="ph"><img src="assets/img/bot-perikanan-pameran-ai-600.webp" srcset="assets/img/bot-perikanan-pameran-ai-600.webp 600w, assets/img/bot-perikanan-pameran-ai-1200.webp 1200w" sizes="(max-width:820px) 100vw, 680px" alt="Man steering the MSIMS fishing vessel simulator at an exhibition, with a crowd watching" width="1200" height="800" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">01 / 07</span><h3>Fishing Vessel Simulator</h3><p>A visitor takes the helm at an exhibition booth while others look on.</p></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="ph"><img src="assets/img/jentuai-padi-pameran-ai-600.webp" srcset="assets/img/jentuai-padi-pameran-ai-600.webp 600w, assets/img/jentuai-padi-pameran-ai-1080.webp 1080w" sizes="(max-width:820px) 100vw, 680px" alt="Visitors at the controls of the MSIMS combine harvester simulator at an exhibition" width="1080" height="720" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">02 / 07</span><h3>Paddy Combine Harvester Simulator</h3><p>Visitors try the harvester controls at a booth dressed with paddy stalks.</p></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="ph"><img src="assets/img/vr-durian-pavilion-ai-584.webp" alt="Visitor wearing a VR headset at the Virtual Durian Experience booth in a Malaysia pavilion" width="584" height="389" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">03 / 07</span><h3>VR Durian Experience</h3><p>A visitor explores the virtual durian orchard at a Malaysia pavilion.</p></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="ph"><img src="assets/img/dron-pelatih-600.webp" srcset="assets/img/dron-pelatih-600.webp 600w, assets/img/dron-pelatih-1080.webp 1080w" sizes="(max-width:820px) 100vw, 680px" alt="Trainee seated at the MSIMS crop drone simulator with a remote controller" width="1080" height="720" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">04 / 07</span><h3>Agricultural Drone Simulator</h3><p>A trainee at the drone simulator station, with a real remote controller on the desk.</p></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="ph"><img src="assets/img/bot-perikanan-kemudi-ai-600.webp" srcset="assets/img/bot-perikanan-kemudi-ai-600.webp 600w, assets/img/bot-perikanan-kemudi-ai-1200.webp 1200w" sizes="(max-width:820px) 100vw, 680px" alt="Man at the wheel of the MSIMS fishing vessel simulator facing large sea-view screens" width="1200" height="800" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">05 / 07</span><h3>Fishing Vessel Simulator</h3><p>At the wheel of the fishing vessel simulator, facing the sea-view screens.</p></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="ph"><img src="assets/img/dron-kelas-ai-502.webp" alt="Trainees holding remote controllers watch a drone view over paddy fields on a large screen" width="502" height="335" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">06 / 07</span><h3>Agricultural Drone Simulator</h3><p>Trainees with remote controllers follow a drone view over paddy fields.</p></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="ph"><img src="assets/img/vr-pertanian-set-kepala-600.webp" srcset="assets/img/vr-pertanian-set-kepala-600.webp 600w, assets/img/vr-pertanian-set-kepala-1200.webp 1200w" sizes="(max-width:820px) 100vw, 680px" alt="Person wearing a VR headset reaching down during a virtual farming task" width="1200" height="800" loading="lazy" decoding="async"></div>
-        <figcaption><span class="n">07 / 07</span><h3>VR Farming</h3><p>A visitor tries a virtual farming task in a VR headset.</p></figcaption>
-      </figure>
-      <div class="sctl"><button type="button" class="arrow prev" aria-label="Previous slide">&#8592;</button><button type="button" class="arrow next" aria-label="Next slide">&#8594;</button><div class="dots"><button type="button" aria-label="1" aria-current="true"></button><button type="button" aria-label="2" aria-current="false"></button><button type="button" aria-label="3" aria-current="false"></button><button type="button" aria-label="4" aria-current="false"></button><button type="button" aria-label="5" aria-current="false"></button><button type="button" aria-label="6" aria-current="false"></button><button type="button" aria-label="7" aria-current="false"></button></div></div>
+    <figure><img src="assets/img/jentuai-padi-rig-514.webp" alt="Yellow-framed MSIMS combine harvester simulator cab with seat, steering wheel, joysticks and screens" width="514" height="343" loading="lazy" decoding="async"><figcaption>The combine harvester simulator cab: seat, steering wheel, joysticks and screens.</figcaption></figure>
     </div>
+
+    <dl class="specs">
+      <div><dt>4<small>DOF</small></dt><dd>Motion Base that follows ground and waves</dd></div>
+      <div><dt>60<small>Hz</small></dt><dd>Motion telemetry</dd></div>
+      <div><dt>100</dt><dd>Marks per session, scored automatically</dd></div>
+      <div><dt>0</dt><dd>Internet needed to train</dd></div>
+    </dl>
+
+    <dl class="caps">
+      <div><dt>Custom hardware to suit the use</dt><dd>Steering wheels, joysticks, ship consoles and drone controllers, built for each machine.</dd></div>
+      <div><dt>Instructor console on a tablet</dt><dd>Launch scenarios, change the weather, watch every trainee.</dd></div>
+      <div><dt>Scoring and transcripts</dt><dd>Automatic marks, session reports, printable transcripts.</dd></div>
+      <div><dt>Offline and licensed</dt><dd>No internet needed. Licence locked to the device.</dd></div>
+      <div><dt>VR modules</dt><dd>Meta Quest 3 experiences for expos and public learning.</dd></div>
+      <div><dt>Malaysian environments</dt><dd>Paddy fields, estates, local waters and construction sites.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -835,7 +831,7 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
     <div class="head">
       <p class="eyebrow">Sectors</p>
       <h2>Five sectors, one developer.</h2>
-      <p class="sub">Every simulator is built around the machinery, waters and working procedures found in Malaysia, not adapted from foreign software.</p>
+      <p class="sub">Built around Malaysian machinery, waters and working procedures.</p>
     </div>
 
     <div class="jl" id="jelajah">
@@ -922,41 +918,12 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
   </div>
 </section>
 
-<section id="platform" class="plat-bg">
-  <div class="wrap">
-    <div class="plat-top">
-    <div class="head">
-      <p class="eyebrow">Platform</p>
-      <h2>From code to a seat that moves.</h2>
-      <p class="sub">Software and hardware are developed under one roof. As a result, every MSIMS simulator shares the same standards for controls, scoring and maintenance.</p>
-    </div>
-    <figure><img src="assets/img/jentuai-padi-rig-514.webp" alt="Yellow-framed MSIMS combine harvester simulator cab with seat, steering wheel, joysticks and screens" width="514" height="343" loading="lazy" decoding="async"><figcaption>The combine harvester simulator cab: seat, steering wheel, joysticks and screens.</figcaption></figure>
-    </div>
-
-    <dl class="specs">
-      <div><dt>4<small>DOF</small></dt><dd>Motion Base that follows the ground surface and waves in the simulation</dd></div>
-      <div><dt>60<small>Hz</small></dt><dd>Motion telemetry from software to platform</dd></div>
-      <div><dt>100</dt><dd>Full marks for each training session, scored automatically</dd></div>
-      <div><dt>0</dt><dd>Internet connections needed during training</dd></div>
-    </dl>
-
-    <dl class="caps">
-      <div><dt>Custom hardware to suit the use</dt><dd>Force-feedback steering wheels, dual joystick levers in ISO and SAE patterns, ship consoles, throttle levers and drone remote controllers. Each control set is custom hardware, built or adapted for the machine being trained on.</dd></div>
-      <div><dt>Instructor console on a tablet</dt><dd>Instructors launch scenarios, change weather and wind, and monitor trainees from a tablet.</dd></div>
-      <div><dt>Scoring and transcripts</dt><dd>Trainee name and ID records, session reports and printable competency transcripts.</dd></div>
-      <div><dt>Offline and licensed</dt><dd>Runs without internet in labs, colleges or exhibition halls. Licences are locked to the device.</dd></div>
-      <div><dt>VR modules</dt><dd>VR experiences for Meta Quest 3 headsets, suited to exhibitions and public learning.</dd></div>
-      <div><dt>Malaysian environments</dt><dd>Paddy fields, oil palm and rubber estates, Langkawi waters, construction sites and village roads, modelled on how they look locally.</dd></div>
-    </dl>
-  </div>
-</section>
-
 <section id="produk">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Catalogue</p>
       <h2>Simulators and VR modules.</h2>
-      <p class="sub">Filter by sector. Each product's status is shown plainly: some are ready to supply, some can be demonstrated, some are still in development.</p>
+      <p class="sub">Filter by sector. Status shown plainly.</p>
     </div>
 
     <div class="filters" role="group" aria-label="Sector filter">
@@ -979,8 +946,7 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <img class="thumb" src="assets/img/sawah-jentanam-menanam-600.webp" srcset="assets/img/sawah-jentanam-menanam-600.webp 600w, assets/img/sawah-jentanam-menanam-1200.webp 1200w" sizes="(max-width:640px) 100vw, 400px" alt="Rice transplanter planting seedlings in a flooded paddy field inside the MSIMS simulator" width="1200" height="800" loading="lazy" decoding="async">
         <header><span class="tag">Simulator</span><span class="st st-sedia">Ready to supply</span></header>
         <h3>Paddy Combine Harvester Simulator</h3>
-        <p>Harvest, transplant and plough in the paddy field with a combine harvester, rice transplanter and disc-plough tractor. The instrument panel and control tablet change with the selected machine.</p>
-        <ul><li>Choice of machine and weather</li><li>Force-feedback steering that follows the ground surface</li></ul>
+        <p>Harvest, transplant and plough in the paddy field with a combine harvester, rice transplanter and disc-plough tractor.</p>
         <footer>Motion Base · Instrument panel</footer>
       </article>
 
@@ -1013,7 +979,6 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">VR module</span><span class="st st-sedia">Ready to supply</span></header>
         <h3>VR Marine Life</h3>
         <p>Dive in Malaysia's marine parks as a conservation diver: collecting rubbish and propagating coral against the clock.</p>
-        <ul><li>Choice of dive sites</li><li>Adjustable time limit and target score</li><li>360° seabed video</li></ul>
         <footer>Meta Quest 3</footer>
       </article>
 
@@ -1021,8 +986,7 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <img class="thumb" src="assets/img/sawit-traktor-treler-600.webp" srcset="assets/img/sawit-traktor-treler-600.webp 600w, assets/img/sawit-traktor-treler-1200.webp 1200w" sizes="(max-width:640px) 100vw, 400px" alt="Utility tractor and trailer on an estate road between oil palms, inside the SIM-SAWIT simulator" width="1200" height="800" loading="lazy" decoding="async">
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo available</span></header>
         <h3>SIM-SAWIT Haulage</h3>
-        <p>Hauling fresh fruit bunches with a mini tractor and trailer on an oil palm estate. Modules are structured in line with oil palm mechanisation training.</p>
-        <ul><li>5 scored modules, challenge mode and free mode</li><li>Instructor console on a tablet</li><li>Motion Base follows the ground surface</li></ul>
+        <p>Hauling fresh fruit bunches with a mini tractor and trailer on an oil palm estate.</p>
         <footer>Offline · Motion Base</footer>
       </article>
 
@@ -1030,7 +994,6 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-sedia">Ready to supply</span></header>
         <h3>Agricultural Drone Simulator</h3>
         <p>From equipment introduction and basic controls to spraying fertiliser and pesticide over paddy fields, Harumanis mango orchards and corn fields.</p>
-        <ul><li>9 modules, scored out of 100</li><li>Trainee records and PDF printouts</li><li>Real remote controller over USB</li></ul>
         <footer>Offline</footer>
       </article>
 
@@ -1045,15 +1008,13 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-sedia">Ready to supply</span></header>
         <h3>Fishing Vessel Simulator</h3>
         <p>Purse seine and trawl operations with six-degree-of-freedom vessel physics, rough weather and night sailing.</p>
-        <ul><li>9 training modules</li><li>Catch load, engine temperature and fuel consumption</li></ul>
         <footer>Offline · Motion Base</footer>
       </article>
 
       <article class="prod" data-s="padi" id="sim-tani-3-in-1">
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo available</span></header>
         <h3>SIM-TANI 3-in-1</h3>
-        <p>Three machines in one program: combine harvester, rice transplanter and rotovator tractor. Work-area coverage is tracked plot by plot.</p>
-        <ul><li>Five-criteria scoring</li><li>Different terrain for each machine</li></ul>
+        <p>Three machines in one program: combine harvester, rice transplanter and rotovator tractor.</p>
         <footer>Offline · Motion Base</footer>
       </article>
 
@@ -1061,15 +1022,13 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">VR module</span><span class="st st-demo">Demo available</span></header>
         <h3>VR Purse Seine Crew</h3>
         <p>Players become the crew of a fishing vessel: lowering the fish aggregating device, setting the net and hauling in the catch with hand controllers.</p>
-        <ul><li>Designed for children and the public</li></ul>
         <footer>Meta Quest 3</footer>
       </article>
 
       <article class="prod" data-s="maritim" id="patrol-boat-mission-simulator">
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo available</span></header>
         <h3>Patrol Boat Mission Simulator</h3>
-        <p>Six short missions inspired by maritime enforcement duties in Malaysian waters, including patrols around the Langkawi islands. Suited to exhibition visitors.</p>
-        <ul><li>Steering wheel, throttle lever and gear selector</li><li>AAA and Lite graphics modes</li></ul>
+        <p>Six short missions inspired by maritime enforcement duties in Malaysian waters, including patrols around the Langkawi islands.</p>
         <footer>Motion Base</footer>
       </article>
 
@@ -1077,7 +1036,6 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo available</span></header>
         <h3>NAKHODA Ship Simulator</h3>
         <p>Ship handling with a ship control console, real-time sea waves and guided control calibration.</p>
-        <ul><li>Printable competency transcripts</li></ul>
         <footer>Offline</footer>
       </article>
 
@@ -1085,7 +1043,6 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-sedia">Ready to supply</span></header>
         <h3>STS Crane Simulator</h3>
         <p>A ship-to-shore crane with container sway physics, sequenced bay plans and weather that affects trolley sway.</p>
-        <ul><li>Scored on time, sway, accuracy and safety</li><li>Instructor mode on a tablet with a 3D spreader view</li><li>CSV and printed reports</li></ul>
         <footer>Motion Base</footer>
       </article>
 
@@ -1093,7 +1050,6 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo available</span></header>
         <h3>Excavator Simulator</h3>
         <p>A crawler excavator from the cab view, with two joystick levers as the left and right consoles.</p>
-        <ul><li>Control settings can be changed and saved</li><li>Bucket-to-ground contact detection</li></ul>
         <footer>Dual joystick consoles</footer>
       </article>
 
@@ -1101,7 +1057,6 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo available</span></header>
         <h3>Backhoe Loader Simulator</h3>
         <p>A backhoe loader with particle soil physics, working hydraulic rams and an engine start-up sequence before work begins.</p>
-        <ul><li>ISO and SAE lever patterns</li><li>Arm collision warnings</li><li>Controller screen on a tablet</li></ul>
         <footer>Motion Base</footer>
       </article>
 
@@ -1109,26 +1064,9 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
         <header><span class="tag">Simulator</span><span class="st st-demo">Demo available</span></header>
         <h3>Forklift Simulator</h3>
         <p>Seven forklift training modules aligned with the requirements of OSHA 1994, DOSH and NIOSH.</p>
-        <ul><li>Warehouse environment with machine sounds</li></ul>
         <footer>Offline</footer>
       </article>
 
-    </div>
-  </div>
-</section>
-
-<div class="wrap"><div class="ruler" aria-hidden="true"></div></div>
-
-<section id="khidmat">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Services</p>
-      <h2>Three ways to work with us.</h2>
-    </div>
-    <div class="svc">
-      <div><h3>System sales</h3><p>Complete simulator and VR systems: software, PC, displays, controls and Motion Base, installed and tested at your premises.</p></div>
-      <div><h3>Exhibition rental</h3><p>Simulator and VR units for expos, open days and outreach programmes, with short scenarios suited to the public.</p></div>
-      <div><h3>Custom development</h3><p>New simulators or VR modules built around your organisation's machinery, curriculum and working procedures.</p></div>
     </div>
   </div>
 </section>
@@ -1156,21 +1094,76 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
   </div>
 </section>
 
+<section id="khidmat">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Services</p>
+      <h2>Three ways to work with us.</h2>
+    </div>
+    <div class="svc">
+      <div><h3>System sales</h3><p>Complete systems, installed and tested at your premises.</p></div>
+      <div><h3>Exhibition rental</h3><p>Simulator and VR units for expos and open days.</p></div>
+      <div><h3>Custom development</h3><p>New simulators built around your machinery and curriculum.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lapangan">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Expo</p>
+      <h2>MSIMS at exhibitions.</h2>
+      <p class="sub">Photos from exhibition floors and demonstration sessions.</p>
+    </div>
+    <div class="slides" id="slides" role="region" aria-roledescription="carousel" aria-label="Photos of MSIMS at exhibitions" tabindex="0">
+      <figure class="slide on">
+        <div class="ph"><img src="assets/img/bot-perikanan-pameran-ai-600.webp" srcset="assets/img/bot-perikanan-pameran-ai-600.webp 600w, assets/img/bot-perikanan-pameran-ai-1200.webp 1200w" sizes="(max-width:820px) 100vw, 680px" alt="Man steering the MSIMS fishing vessel simulator at an exhibition, with a crowd watching" width="1200" height="800" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">01 / 07</span><h3>Fishing Vessel Simulator</h3><p>A visitor takes the helm at an exhibition booth while others look on.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="ph"><img src="assets/img/jentuai-padi-pameran-ai-600.webp" srcset="assets/img/jentuai-padi-pameran-ai-600.webp 600w, assets/img/jentuai-padi-pameran-ai-1080.webp 1080w" sizes="(max-width:820px) 100vw, 680px" alt="Visitors at the controls of the MSIMS combine harvester simulator at an exhibition" width="1080" height="720" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">02 / 07</span><h3>Paddy Combine Harvester Simulator</h3><p>Visitors try the harvester controls at a booth dressed with paddy stalks.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="ph"><img src="assets/img/vr-durian-pavilion-ai-584.webp" alt="Visitor wearing a VR headset at the Virtual Durian Experience booth in a Malaysia pavilion" width="584" height="389" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">03 / 07</span><h3>VR Durian Experience</h3><p>A visitor explores the virtual durian orchard at a Malaysia pavilion.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="ph"><img src="assets/img/dron-pelatih-600.webp" srcset="assets/img/dron-pelatih-600.webp 600w, assets/img/dron-pelatih-1080.webp 1080w" sizes="(max-width:820px) 100vw, 680px" alt="Trainee seated at the MSIMS crop drone simulator with a remote controller" width="1080" height="720" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">04 / 07</span><h3>Agricultural Drone Simulator</h3><p>A trainee at the drone simulator station, with a real remote controller on the desk.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="ph"><img src="assets/img/bot-perikanan-kemudi-ai-600.webp" srcset="assets/img/bot-perikanan-kemudi-ai-600.webp 600w, assets/img/bot-perikanan-kemudi-ai-1200.webp 1200w" sizes="(max-width:820px) 100vw, 680px" alt="Man at the wheel of the MSIMS fishing vessel simulator facing large sea-view screens" width="1200" height="800" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">05 / 07</span><h3>Fishing Vessel Simulator</h3><p>At the wheel of the fishing vessel simulator, facing the sea-view screens.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="ph"><img src="assets/img/dron-kelas-ai-502.webp" alt="Trainees holding remote controllers watch a drone view over paddy fields on a large screen" width="502" height="335" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">06 / 07</span><h3>Agricultural Drone Simulator</h3><p>Trainees with remote controllers follow a drone view over paddy fields.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="ph"><img src="assets/img/vr-pertanian-set-kepala-600.webp" srcset="assets/img/vr-pertanian-set-kepala-600.webp 600w, assets/img/vr-pertanian-set-kepala-1200.webp 1200w" sizes="(max-width:820px) 100vw, 680px" alt="Person wearing a VR headset reaching down during a virtual farming task" width="1200" height="800" loading="lazy" decoding="async"></div>
+        <figcaption><span class="n">07 / 07</span><h3>VR Farming</h3><p>A visitor tries a virtual farming task in a VR headset.</p></figcaption>
+      </figure>
+      <div class="sctl"><button type="button" class="arrow prev" aria-label="Previous slide">&#8592;</button><button type="button" class="arrow next" aria-label="Next slide">&#8594;</button><div class="dots"><button type="button" aria-label="1" aria-current="true"></button><button type="button" aria-label="2" aria-current="false"></button><button type="button" aria-label="3" aria-current="false"></button><button type="button" aria-label="4" aria-current="false"></button><button type="button" aria-label="5" aria-current="false"></button><button type="button" aria-label="6" aria-current="false"></button><button type="button" aria-label="7" aria-current="false"></button></div></div>
+    </div>
+  </div>
+</section>
+
 <section id="soalan">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">About MSIMS</p>
       <h2>A Malaysian simulator developer.</h2>
     </div>
-    <p class="about-lede">MSIMS (Motion and Simulation System) is a simulator and VR developer based in Batu Caves, Selangor, Malaysia. The company designs and builds training simulators end to end: the software, the control hardware and the Motion Base. Its simulators and VR modules cover agriculture, fisheries, oil palm, maritime and port operations and construction machinery, and are used by Malaysian government agencies and training institutions.</p>
+    <p class="about-lede">MSIMS (Motion and Simulation System) builds training simulators and VR in Batu Caves, Selangor: software, custom hardware and Motion Base, end to end.</p>
     <p class="faq-title">Frequently asked questions</p>
     <div class="faq">
-      <div><h3>What does MSIMS do?</h3><p>MSIMS develops training simulators and VR modules in Malaysia. It supplies complete systems, rents units for exhibitions and builds custom simulators for an organisation's own machinery and curriculum.</p></div>
-      <div><h3>Which simulators does MSIMS make?</h3><p>The catalogue includes a paddy combine harvester simulator, an agricultural drone simulator, a fishing vessel simulator, an oil palm haulage simulator, a patrol boat mission simulator, a ship-to-shore (STS) crane simulator, excavator, backhoe loader and forklift simulators, and VR modules for farming, MyGAP, fisheries and marine conservation.</p></div>
-      <div><h3>Can the simulators run without an internet connection?</h3><p>Yes. MSIMS simulators run offline in labs, colleges and exhibition halls, and each licence is locked to its device.</p></div>
-      <div><h3>Can MSIMS simulators be rented for an exhibition?</h3><p>Yes. Simulator and VR units can be rented for expos, open days and outreach programmes, with short scenarios suited to the public.</p></div>
-      <div><h3>Can MSIMS build a simulator for our own machinery?</h3><p>Yes. MSIMS builds custom simulators and VR modules around an organisation's machinery, curriculum and working procedures.</p></div>
-      <div><h3>How do I request a demo or a quotation?</h3><p>Use the enquiry form on this page, email sales@msims.tech or call +6017-22 33 070. MSIMS is at No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, Selangor.</p></div>
+      <details><summary>What does MSIMS do?</summary><p>MSIMS develops training simulators and VR modules in Malaysia. It supplies complete systems, rents units for exhibitions and builds custom simulators for an organisation's own machinery and curriculum.</p></details>
+      <details><summary>Which simulators does MSIMS make?</summary><p>The catalogue includes a paddy combine harvester simulator, an agricultural drone simulator, a fishing vessel simulator, an oil palm haulage simulator, a patrol boat mission simulator, a ship-to-shore (STS) crane simulator, excavator, backhoe loader and forklift simulators, and VR modules for farming, MyGAP, fisheries and marine conservation.</p></details>
+      <details><summary>Can the simulators run without an internet connection?</summary><p>Yes. MSIMS simulators run offline in labs, colleges and exhibition halls, and each licence is locked to its device.</p></details>
+      <details><summary>Can MSIMS simulators be rented for an exhibition?</summary><p>Yes. Simulator and VR units can be rented for expos, open days and outreach programmes, with short scenarios suited to the public.</p></details>
+      <details><summary>Can MSIMS build a simulator for our own machinery?</summary><p>Yes. MSIMS builds custom simulators and VR modules around an organisation's machinery, curriculum and working procedures.</p></details>
+      <details><summary>How do I request a demo or a quotation?</summary><p>Use the enquiry form on this page, email sales@msims.tech or call +6017-22 33 070. MSIMS is at No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, Selangor.</p></details>
     </div>
   </div>
 </section>
@@ -1231,7 +1224,7 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
           <button class="btn" type="submit" id="f-send">Send enquiry</button>
           <span id="f-status" role="status" aria-live="polite"></span>
         </div>
-        <p class="hint">Your enquiry goes straight to the MSIMS team by email. We reply to the address you give.</p>
+        <p class="hint">Goes straight to the MSIMS team by email.</p>
       </form>
     </div>
   </div>

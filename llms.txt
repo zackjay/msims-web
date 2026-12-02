@@ -11,12 +11,12 @@ MSIMS Tech Services, No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, 
 
 ## Agricultural simulators
 
-- Paddy Combine Harvester Simulator (Simulator; ready to supply): Harvest, transplant and plough in the paddy field with a combine harvester, rice transplanter and disc-plough tractor. The instrument panel and control tablet change with the selected machine.
+- Paddy Combine Harvester Simulator (Simulator; ready to supply): Harvest, transplant and plough in the paddy field with a combine harvester, rice transplanter and disc-plough tractor.
 - VR MyGAP (VR module; ready to supply): MyGAP certification good practices explored step by step on a virtual farm.
 - VR Durian & Strawberry Farm (VR module; ready to supply): A virtual visit to durian and strawberry farms for exhibitions and learning.
 - Agricultural Drone Simulator (Simulator; ready to supply): From equipment introduction and basic controls to spraying fertiliser and pesticide over paddy fields, Harumanis mango orchards and corn fields.
 - VR Farming (VR module; ready to supply): Farm tasks done by hand in VR, from planting paddy seedlings to milking a cow, for exhibitions and schools.
-- SIM-TANI 3-in-1 (Simulator; demo available): Three machines in one program: combine harvester, rice transplanter and rotovator tractor. Work-area coverage is tracked plot by plot.
+- SIM-TANI 3-in-1 (Simulator; demo available): Three machines in one program: combine harvester, rice transplanter and rotovator tractor.
 
 ## Fisheries simulators
 
@@ -27,11 +27,11 @@ MSIMS Tech Services, No. 17A, Jalan SG 8/7, Taman Sri Gombak, 68100 Batu Caves, 
 
 ## Oil palm simulators
 
-- SIM-SAWIT Haulage (Simulator; demo available): Hauling fresh fruit bunches with a mini tractor and trailer on an oil palm estate. Modules are structured in line with oil palm mechanisation training.
+- SIM-SAWIT Haulage (Simulator; demo available): Hauling fresh fruit bunches with a mini tractor and trailer on an oil palm estate.
 
 ## Maritime & port simulators
 
-- Patrol Boat Mission Simulator (Simulator; demo available): Six short missions inspired by maritime enforcement duties in Malaysian waters, including patrols around the Langkawi islands. Suited to exhibition visitors.
+- Patrol Boat Mission Simulator (Simulator; demo available): Six short missions inspired by maritime enforcement duties in Malaysian waters, including patrols around the Langkawi islands.
 - NAKHODA Ship Simulator (Simulator; demo available): Ship handling with a ship control console, real-time sea waves and guided control calibration.
 - STS Crane Simulator (Simulator; ready to supply): A ship-to-shore crane with container sway physics, sequenced bay plans and weather that affects trolley sway.
 
