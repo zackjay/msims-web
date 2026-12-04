@@ -332,7 +332,10 @@ SLIDES_SECTION = '''<section id="lapangan">
   </div>
 </section>''' % (_slides, _dots)
 
-RIG_FIGURE = '''<figure class="holo"><canvas id="holo" role="img" aria-label="[[Animated wireframe scan of an MSIMS simulator rig showing the Motion Base, custom hardware, screens and scoring||Imbasan rangka dawai beranimasi bagi rig simulator MSIMS yang menunjukkan Motion Base, custom hardware, skrin dan pemarkahan]]"></canvas><figcaption>[[A simulator rig, scanned: Motion Base, custom hardware, screens.||Rig simulator diimbas: Motion Base, custom hardware, skrin.]]</figcaption></figure>'''
+RIG_FIGURE = '''<figure>%s<figcaption>[[The combine harvester simulator cab: seat, steering wheel, joysticks and screens.||Kabin simulator jentuai: kerusi, stereng, tuil joystick dan skrin.]]</figcaption></figure>''' % img(
+    "jentuai-padi-rig",
+    "Yellow-framed MSIMS combine harvester simulator cab with seat, steering wheel, joysticks and screens",
+    "Kabin simulator jentuai MSIMS berangka kuning dengan kerusi, stereng, tuil joystick dan skrin")
 
 # soalan lazim: (soalan, jawapan), setiap satu (EN, BM). Dipaparkan pada laman dan dalam data berstruktur.
 FAQ = [

@@ -79,12 +79,10 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
 .filters button{border-radius:999px}
 .slides{border-radius:18px;overflow:hidden}
 
-/* grafik gerakan: imbasan hologram rig simulator */
-.plat-top{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(24px,4vw,56px);align-items:center}
-.plat-top .holo{margin:0;width:100%;max-width:none}
-.holo canvas{display:block;width:100%;aspect-ratio:16/10;border-radius:18px;border:1px solid var(--line);background:#040916;box-shadow:0 40px 90px -50px rgba(78,122,255,.8)}
-.holo figcaption{margin-top:10px}
-@media (max-width:900px){.plat-top{grid-template-columns:minmax(0,1fr)}.holo canvas{aspect-ratio:4/3}}
+/* latar belakang: jaringan yang bertindak balas kepada tetikus */
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.bgspot{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px circle at var(--mx,50%) var(--my,35%),rgba(78,122,255,.26),transparent 70%)}
+.plat-bg{background:rgba(14,24,58,.52)}
 
 /* soalan lazim: akordion */
 .faq details{border-top:1px solid var(--line)}
@@ -181,4 +179,42 @@ MODEN_JS = r'''(function(){
   setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight)el.classList.add("in");});},60);
 })();'''
 
-MODEN_JS += "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "holo.js"), encoding="utf-8").read()
+MODEN_JS += r"""
+/* Latar belakang: jaringan segi tiga yang membonjol dan menyala di bawah penunjuk tetikus. */
+(function(){
+  var d=document,root=d.documentElement,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var c=d.createElement("canvas");c.id="bgfx";c.setAttribute("aria-hidden","true");
+  var sp=d.createElement("div");sp.className="bgspot";sp.setAttribute("aria-hidden","true");
+  d.body.insertBefore(sp,d.body.firstChild);d.body.insertBefore(c,d.body.firstChild);
+  var x=c.getContext&&c.getContext("2d");if(!x)return;
+  var W=0,H=0,S=84,cols=0,rows=0,px=-1e4,py=0,tx=0,ty=0,has=false,raf=0,t0=performance.now();
+  function size(){var r=Math.min(1.5,window.devicePixelRatio||1);W=window.innerWidth;H=window.innerHeight;c.width=Math.round(W*r);c.height=Math.round(H*r);x.setTransform(r,0,0,r,0,0);S=W<700?62:84;cols=Math.ceil(W/S)+3;rows=Math.ceil(H/(S*.86))+3;}
+  function frame(now){raf=0;var t=(now-t0)/1000,i,j,k;
+    if(!has){tx=W*(.5+.3*Math.sin(t*.23));ty=H*(.45+.27*Math.sin(t*.31+1));}
+    if(px<-9e3){px=tx;py=ty;}px+=(tx-px)*.09;py+=(ty-py)*.09;
+    root.style.setProperty("--mx",Math.round(px)+"px");root.style.setProperty("--my",Math.round(py)+"px");
+    x.clearRect(0,0,W,H);
+    var R=W<700?200:320,sy=((window.scrollY||0)*.06)%(S*1.72),ox=-S-(px-W/2)*.02,oy=-S-(py-H/2)*.02-sy,P=[];
+    for(j=0;j<rows+2;j++){P[j]=[];for(i=0;i<cols;i++){
+      var bx=ox+i*S+(j%2?S/2:0)+Math.sin(t*.5+i*1.7+j*.9)*5,by=oy+j*S*.86+Math.cos(t*.4+i*.8+j*1.3)*5,dx=bx-px,dy=by-py,dd=Math.sqrt(dx*dx+dy*dy),h=dd<R?1-dd/R:0;h*=h;
+      if(h&&dd>.01){bx+=dx/dd*h*36;by+=dy/dd*h*36;}
+      P[j][i]=[bx,by,h];}}
+    var hot=[];x.lineWidth=1;x.strokeStyle="rgba(110,150,255,.1)";x.beginPath();
+    for(j=0;j<P.length;j++)for(i=0;i<cols;i++){var a=P[j][i],n=[[i+1,j],[j%2?i+1:i,j+1],[j%2?i:i-1,j+1]];
+      for(k=0;k<3;k++){var q=P[n[k][1]]&&P[n[k][1]][n[k][0]];if(!q)continue;var hh=Math.max(a[2],q[2]);
+        if(hh>.02)hot.push([a,q,hh]);else{x.moveTo(a[0],a[1]);x.lineTo(q[0],q[1]);}}}
+    x.stroke();
+    x.lineWidth=1.3;for(k=0;k<hot.length;k++){var e=hot[k];x.strokeStyle=e[2]>.55?"rgba(255,180,58,"+(.2+.7*e[2])+")":"rgba(120,160,255,"+(.12+.8*e[2])+")";x.beginPath();x.moveTo(e[0][0],e[0][1]);x.lineTo(e[1][0],e[1][1]);x.stroke();}
+    for(j=0;j<P.length;j++)for(i=0;i<cols;i++){var b=P[j][i];x.fillStyle="rgba(190,210,255,"+(.16+.8*b[2])+")";x.beginPath();x.arc(b[0],b[1],1.1+2.6*b[2],0,6.3);x.fill();}
+    if(!rm&&!d.hidden)raf=requestAnimationFrame(frame);
+  }
+  function go(){if(!raf&&!rm&&!d.hidden)raf=requestAnimationFrame(frame);}
+  size();
+  if(rm){tx=W*.62;ty=H*.38;has=true;frame(t0);return;}
+  window.addEventListener("resize",function(){size();go();});
+  window.addEventListener("pointermove",function(e){has=true;tx=e.clientX;ty=e.clientY;},{passive:true});
+  d.addEventListener("mouseleave",function(){has=false;});
+  d.addEventListener("visibilitychange",go);
+  go();
+})();
+"""
