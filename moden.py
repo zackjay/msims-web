@@ -79,6 +79,13 @@ h2{background:linear-gradient(92deg,#fff 30%,#b9c8ff 95%);-webkit-background-cli
 .filters button{border-radius:999px}
 .slides{border-radius:18px;overflow:hidden}
 
+/* grafik gerakan: imbasan hologram rig simulator */
+.plat-top{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(24px,4vw,56px);align-items:center}
+.plat-top .holo{margin:0;width:100%;max-width:none}
+.holo canvas{display:block;width:100%;aspect-ratio:16/10;border-radius:18px;border:1px solid var(--line);background:#040916;box-shadow:0 40px 90px -50px rgba(78,122,255,.8)}
+.holo figcaption{margin-top:10px}
+@media (max-width:900px){.plat-top{grid-template-columns:minmax(0,1fr)}.holo canvas{aspect-ratio:4/3}}
+
 /* soalan lazim: akordion */
 .faq details{border-top:1px solid var(--line)}
 .faq summary{cursor:pointer;list-style:none;position:relative;padding:16px 36px 16px 0;font:600 1.05rem/1.35 var(--f-body);color:var(--ink)}
@@ -173,3 +180,5 @@ MODEN_JS = r'''(function(){
   els.forEach(function(el){ro.observe(el);});
   setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight)el.classList.add("in");});},60);
 })();'''
+
+MODEN_JS += "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "holo.js"), encoding="utf-8").read()
