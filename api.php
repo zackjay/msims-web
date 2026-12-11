@@ -10,7 +10,7 @@ const SESI_MAKS = 43200;          // 12 jam
 const PENGAWAL = "<?php http_response_code(404); exit; ?>\n";
 const AB32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 // Akaun staf: hanya lesen KEKAL, satu lesen bagi satu PC, dalam had ini bagi setiap pengaktifan oleh pemilik.
-const HAD_STAF = ['DRON' => 6, 'VRJERUT' => 1];
+const HAD_STAF = ['DRON' => 7, 'VRJERUT' => 2];
 const HASH_MULA = 'd09eba48ab9b9690a7de61053d49790eb7f20518f939455c50bc51eb022be7ad';   // SHA-256 token sekali guna untuk akaun sementara pertama
 
 function hantar(int $kod, array $d): void
@@ -412,7 +412,7 @@ if ($aksi === 'staf_jana') {    // staf: satu lesen KEKAL bagi satu PC, dalam ha
         $sk = staf_buka($st['enc'], $kunciEnc);
         if ($sk === null) return ['ralat' => 'kunci'];
         $id = random_bytes(4);
-        $mula = max(0, intdiv(time(), 86400) - 19723 - 1);
+        $mula = 0;   // lesen kekal: tiada tarikh mula, supaya PC luar talian dengan jam yang salah tidak menolaknya
         $data = "\x01" . substr(hash('sha256', 'MSIMS-PRODUK:' . $produk, true), 0, 2) . $m[0] . $id
             . chr(($mula >> 8) & 0xFF) . chr($mula & 0xFF) . "\xFF\xFF" . "\x00\x00\x00" . "\x01";   // tiada tamat, tanpa had, bendera KEKAL
         $tt = sodium_crypto_sign_detached($data, $sk);

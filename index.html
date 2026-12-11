@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="app.css?v=3">
+<link rel="stylesheet" href="app.css?v=4">
 </head>
 <body>
 <!-- PINTU: log masuk / tetapkan kata laluan -->
@@ -64,14 +64,14 @@
 <div class="lajur">
   <section class="kad">
     <h2>Jana lesen kekal</h2>
-    <p class="sub">Satu lesen bagi satu PC. Lesen kekal hanya sah pada PC dengan ID Mesin itu.</p>
+    <p class="sub">Satu lesen bagi satu PC. Lesen kekal hanya sah pada PC dengan ID Mesin itu. PC itu tidak perlu internet: bawa kunci ke PC dengan fail .txt (pendrive atau kabel USB telefon), atau taip kunci pada skrin Pengaktifan Lesen.</p>
     <div class="seg dua" role="radiogroup" aria-label="Produk">
       <label><input type="radio" name="produkStaf" value="DRON" checked><b>Simulator Dron</b><span id="bakiDRON"></span></label>
       <label><input type="radio" name="produkStaf" value="VRJERUT"><b>VR Krew Pukat Jerut</b><span id="bakiVRJERUT"></span></label>
     </div>
-    <label class="medan" for="permintaanStaf">ID Mesin / mesej permintaan dari PC itu</label>
-    <textarea id="permintaanStaf" rows="3" placeholder="PERMINTAAN LESEN MSIMS&#10;Produk: ... (DRON)&#10;ID Mesin: XXXX-XXXX-XXXX-XXXX-X" spellcheck="false" autocapitalize="characters"></textarea>
-    <div id="kesanStaf" class="kesan samar">Di PC itu, tekan "Salin permintaan" pada skrin Pengaktifan Lesen, kemudian tampal di sini.</div>
+    <label class="medan" for="permintaanStaf">ID Mesin PC itu</label>
+    <textarea id="permintaanStaf" rows="2" placeholder="XXXX-XXXX-XXXX-XXXX-X" spellcheck="false" autocapitalize="characters"></textarea>
+    <div id="kesanStaf" class="kesan samar">Taip ID Mesin yang tertera pada skrin Pengaktifan Lesen PC itu (17 aksara), atau tampal mesej "Salin permintaan".</div>
     <label class="medan" for="labelStaf">Nama PC / lokasi (pilihan)</label>
     <input type="text" id="labelStaf" placeholder="cth. PC 3, Makmal Dron">
     <button id="btnJanaStaf" class="utama besar">Jana lesen kekal</button>
@@ -83,6 +83,7 @@
       <div class="aksi">
         <button id="btnSalinKunciStaf">Salin kunci</button>
         <button id="btnSalinMesejStaf">Salin mesej</button>
+        <button id="btnTxtStaf">Fail .txt</button>
         <a id="lnkWaStaf" class="btn wa" href="#" target="_blank" rel="noopener">Hantar WhatsApp</a>
       </div>
       <div id="mesejHasilStaf" class="mesej"></div>
@@ -226,7 +227,7 @@
       <summary>Akaun staf (lesen kekal Dron &amp; VR Pukat Jerut)</summary>
       <div class="isi">
         <p class="samar kecil" id="infoStaf">Memuat status…</p>
-        <p class="samar kecil">Staf hanya nampak satu halaman ringkas dan hanya boleh menjana lesen <b>kekal</b>, satu bagi satu PC: 6 Simulator Dron dan 1 VR Krew Pukat Jerut. Pelayan yang menandatangani lesen staf, jadi satu salinan kunci lesen (disulitkan dengan kata laluan staf) disimpan di pelayan selagi akaun staf aktif. Setiap pengaktifan memberi had baharu.</p>
+        <p class="samar kecil">Staf hanya nampak satu halaman ringkas dan hanya boleh menjana lesen <b>kekal</b>, satu bagi satu PC: 7 Simulator Dron dan 2 VR Krew Pukat Jerut. Pelayan yang menandatangani lesen staf, jadi satu salinan kunci lesen (disulitkan dengan kata laluan staf) disimpan di pelayan selagi akaun staf aktif. Setiap pengaktifan memberi had baharu.</p>
         <label class="medan" for="namaStafBaru">Nama pengguna staf</label><input type="text" id="namaStafBaru" value="msimsteam" autocomplete="off" autocapitalize="none" spellcheck="false">
         <div class="baris">
           <div><label class="medan" for="laluanS1">Kata laluan staf (min. 12 aksara)</label><input type="password" id="laluanS1" autocomplete="new-password"></div>
@@ -257,6 +258,6 @@
 </div>
 </main>
 </div>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>

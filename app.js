@@ -1070,7 +1070,7 @@ function lukisStaf() {
   if (!pilih) { const r = document.querySelector('input[name=produkStaf]:not(:disabled)'); if (r) r.checked = true; }
   const habis = !document.querySelector('input[name=produkStaf]:not(:disabled)');
   $('btnJanaStaf').disabled = habis;
-  $('btnJanaStaf').textContent = habis ? 'Semua lesen sudah dijana' : 'Jana lesen kekal';
+  $('btnJanaStaf').textContent = habis ? 'Semua lesen sudah dijana' : 'Jana lesen kekal · ' + (NAMA_STAF_PRODUK[produkStaf()] || '');
   const ul = $('senaraiStaf'); ul.innerHTML = '';
   const rekod = (STAF.rekod || []).filter(rekodSah);
   $('bilStaf').textContent = rekod.length ? `${rekod.length} lesen` : '';
@@ -1083,18 +1083,27 @@ function lukisStaf() {
     li.append(r1, el('div', 'r2', r.pelanggan || '(tiada nama PC)'), r3);
     const r4 = el('div', 'r4');
     const bS = el('button', '', 'Salin kunci'); bS.dataset.id = r.id;
+    const bT = el('button', '', 'Fail .txt'); bT.dataset.txt = r.id;
     const aW = el('a', 'btn', 'WhatsApp'); aW.href = pautanWa(r); aW.target = '_blank'; aW.rel = 'noopener';
-    r4.append(bS, aW); li.append(r4); ul.appendChild(li);
+    r4.append(bS, bT, aW); li.append(r4); ul.appendChild(li);
   }
 }
+// fail .txt: cara membawa kunci ke PC yang tiada internet (pendrive / kabel USB telefon)
+function txtLesenStaf(r) {
+  const t = `LESEN KEKAL MSIMS\r\n=================\r\nProduk   : ${NAMA_STAF_PRODUK[r.produk] || r.produk}\r\nPC       : ${r.pelanggan || '-'}\r\nID Mesin : ${r.idMesin}\r\nID Lesen : ${r.id}\r\n\r\nKUNCI LESEN (salin seluruh baris di bawah):\r\n${r.kunci}\r\n\r\nCara mengaktifkan pada PC tanpa internet:\r\n1. Salin fail ini ke PC itu (pendrive atau kabel USB telefon) dan buka dengan Notepad.\r\n2. Salin baris kunci lesen di atas.\r\n3. Pada skrin Pengaktifan Lesen, tampal kunci dan tekan AKTIFKAN.\r\nLesen ini hanya sah pada PC dengan ID Mesin di atas.\r\n`;
+  simpanFail(`Lesen-${r.produk}-${(r.pelanggan || r.idMesin).replace(/[^A-Za-z0-9]+/g, '_')}.txt`, t, 'text/plain');
+}
 $('senaraiStaf').addEventListener('click', e => {
-  const b = e.target.closest('button[data-id]'); if (!b || !STAF) return;
-  const r = STAF.rekod.find(x => x.id === b.dataset.id); if (r) salin(r.kunci, 'mesejSenaraiStaf');
+  const b = e.target.closest('button'); if (!b || !STAF) return;
+  const r = STAF.rekod.find(x => x.id === (b.dataset.id || b.dataset.txt)); if (!r) return;
+  if (b.dataset.txt) { txtLesenStaf(r); mesej('mesejSenaraiStaf', 'Fail .txt dimuat turun.', 'ok'); } else salin(r.kunci, 'mesejSenaraiStaf');
 });
+for (const radio of document.querySelectorAll('input[name=produkStaf]')) radio.addEventListener('change', lukisStaf);
+$('btnTxtStaf').addEventListener('click', () => { if (HASIL_STAF) { txtLesenStaf(HASIL_STAF); mesej('mesejHasilStaf', 'Fail .txt dimuat turun.', 'ok'); } });
 async function kesanStaf() {
   const g = ++giliranStaf, teks = $('permintaanStaf').value, el = $('kesanStaf');
   ID_MESIN_STAF = null;
-  if (!teks.trim()) { el.className = 'kesan samar'; el.textContent = 'Di PC itu, tekan "Salin permintaan" pada skrin Pengaktifan Lesen, kemudian tampal di sini.'; return; }
+  if (!teks.trim()) { el.className = 'kesan samar'; el.textContent = 'Taip ID Mesin yang tertera pada skrin Pengaktifan Lesen PC itu (17 aksara), atau tampal mesej "Salin permintaan".'; return; }
   const T = teks.toUpperCase();
   const calon = [...T.matchAll(/[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]/g)].map(m => m[0]);
   const padat = T.replace(/[\s-]/g, '');
@@ -1106,7 +1115,7 @@ async function kesanStaf() {
   if (mp && !NAMA_STAF_PRODUK[mp[1]]) { el.className = 'kesan ralat'; el.textContent = `Mesej ini untuk produk ${mp[1]}. Akaun ini hanya untuk Simulator Dron dan VR Krew Pukat Jerut.`; return; }
   if (mp) { const radio = document.querySelector(`input[name=produkStaf][value=${mp[1]}]`); if (radio && !radio.disabled) radio.checked = true; else if (radio) { el.className = 'kesan ralat'; el.textContent = `Had lesen ${NAMA_STAF_PRODUK[mp[1]]} sudah habis.`; return; } }
   if (jumpa) { ID_MESIN_STAF = jumpa; el.className = 'kesan ok'; el.textContent = `✓ ID Mesin ${jumpa.papar}` + (mp ? ` · ${NAMA_STAF_PRODUK[mp[1]]}` : ''); }
-  else { el.className = 'kesan ralat'; el.textContent = ralat || 'ID Mesin tidak ditemui. Format: XXXX-XXXX-XXXX-XXXX-X (17 aksara).'; }
+  else { el.className = 'kesan ralat'; el.textContent = ralat ? ralat.replace('Minta pelanggan salin semula.', 'Semak semula ID Mesin pada skrin PC itu.') : 'ID Mesin tidak ditemui. Format: XXXX-XXXX-XXXX-XXXX-X (17 aksara).'; }
 }
 let tKesanStaf = 0;
 $('permintaanStaf').addEventListener('input', () => { clearTimeout(tKesanStaf); tKesanStaf = setTimeout(kesanStaf, 150); });
@@ -1131,7 +1140,7 @@ $('btnJanaStaf').addEventListener('click', async () => {
     if (e && e.kod === 'sesi') { await logKeluar('Sesi tamat. Log masuk semula.'); return; }
     mesej('mesejStaf', ralatApi(e), 'ralat');
     if (e && e.kod === 'habis') { try { const st = await api('staf_status'); STAF.had = st.had; STAF.guna = st.guna; STAF.rekod = st.rekod || []; } catch {} }
-  } finally { btn.textContent = 'Jana lesen kekal'; lukisStaf(); }
+  } finally { lukisStaf(); }
 });
 $('btnSalinKunciStaf').addEventListener('click', () => HASIL_STAF && salin(HASIL_STAF.kunci, 'mesejHasilStaf'));
 $('btnSalinMesejStaf').addEventListener('click', () => HASIL_STAF && salin(mesejPelanggan(HASIL_STAF), 'mesejHasilStaf'));
