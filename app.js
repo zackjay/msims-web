@@ -669,11 +669,16 @@ function ralatApi(e) {
   if (k === 'rangkaian') return 'Tiada sambungan ke pelayan. Semak internet dan cuba lagi.';
   if (k === 'laluan') return 'Nama pengguna atau kata laluan salah.';
   if (k === 'nama') return 'Nama pengguna tidak sah.';
+  if (k === 'nama_sama') return 'Nama pengguna pemilik dan staf mesti berbeza.';
+  if (k === 'habis') return 'Had lesen untuk produk ini sudah habis digunakan.';
+  if (k === 'mesin') return 'ID Mesin tidak sah. Minta salin semula dari PC itu.';
+  if (k === 'produk') return 'Akaun ini tidak dibenarkan menjana lesen untuk produk itu.';
+  if (k === 'kunci') return 'Pelayan tidak dapat membuka kunci staf. Minta pemilik aktifkan semula akaun staf.';
   if (k === 'had') return `Terlalu banyak cubaan. Cuba lagi dalam ${Math.max(1, Math.ceil((e.tunggu || 60) / 60))} minit.`;
   if (k === 'sesi') return 'Sesi tamat. Log masuk semula.';
   if (k === 'tandatangan' || k === 'data') return 'Pelayan menolak fail kunci ini: ia bukan kunci lesen MSIMS semasa.';
   if (k === 'cabaran') return 'Permintaan tamat tempoh. Cuba sekali lagi.';
-  if (k === 'storan' || k === 'sodium') return 'Pelayan tidak dapat menyimpan data (' + k + '). Hubungi pentadbir hosting.';
+  if (k === 'storan' || k === 'sodium' || k === 'openssl') return 'Pelayan tidak dapat menyimpan data (' + k + '). Hubungi pentadbir hosting.';
   return 'Ralat pelayan (' + (k || 'tidak diketahui') + '). Cuba lagi.';
 }
 
@@ -684,6 +689,7 @@ let OBJ_SEMASA = null;       // salinan dilindungi (bersulit) bagi kunci yang se
 let FAIL_DIPILIH = null;     // objek JSON fail kunci yang dipilih
 let NAMA = '';               // nama pengguna semasa
 let MOD = 'log';             // 'log' | 'sementara' (baru log masuk dengan akaun sementara) | 'lupa' (set semula dengan fail kunci)
+let STAF = null;             // akaun staf: { nama, enc (hex kunci buka salinan staf), had, guna, rekod }
 let AKTIVITI = Date.now();
 const POLA_NAMA = /^[a-z0-9._-]{3,32}$/;
 const TEKS_NAMA = 'Nama pengguna: 3 hingga 32 aksara (huruf kecil, nombor, titik atau sengkang).';
@@ -730,7 +736,7 @@ async function daftarAkaun(k, nama, laluan) {
 }
 
 function papar() {
-  $('skrinLog').hidden = !!KUNCI; $('skrinApp').hidden = !KUNCI;
+  $('skrinLog').hidden = !!KUNCI || !!STAF; $('skrinApp').hidden = !KUNCI; $('skrinStaf').hidden = !STAF;
   $('panelLog').hidden = MOD !== 'log'; $('panelSedia').hidden = MOD === 'log';
   $('tajukPintu').textContent = MOD === 'log' ? 'Log masuk' : (MOD === 'sementara' ? 'Tetapkan kata laluan anda' : 'Tetapkan semula kata laluan');
   $('subSedia').textContent = MOD === 'sementara'
@@ -747,6 +753,7 @@ function kosongkanBorang() {
 async function logKeluar(sebab) {
   if (KUNCI) KUNCI.rahsia.fill(0);
   KUNCI = null; OBJ_SEMASA = null; DAFTAR = []; HASIL = null; MOD = 'log';
+  STAF = null; HASIL_STAF = null; $('hasilStaf').hidden = true; $('permintaanStaf').value = ''; $('labelStaf').value = ''; mesej('mesejStaf', '');
   $('hasil').hidden = true;
   kosongkanBorang(); papar(); lukisDaftar();
   mesej('mesejLog', sebab || '', 'samar');
@@ -758,6 +765,7 @@ async function selepasBuka(k, obj, nota) {
   papar(); mesej('mesejApp', nota || '', 'ok');
   await hantarTunggak();
   await muatDaftar();
+  muatInfoStaf();
   $('permintaan').focus();
 }
 async function logMasuk() {
@@ -769,6 +777,7 @@ async function logMasuk() {
     const auth = await terbitAuth(laluan, unb64(garam));
     const j = await api('masuk', { nama, auth });
     NAMA = j.nama;
+    if (j.peranan === 'staf') { await masukStaf(j, laluan); return; }
     if (!j.blob) { MOD = 'sementara'; kosongkanBorang(); papar(); $('namaBaru').focus(); return; }
     let k; try { k = await bukaFail(j.blob, laluan); } catch { throw { teks: 'Kunci di pelayan tidak dapat dibuka dengan kata laluan ini. Tetapkan semula dengan fail kunci.' }; }
     await selepasBuka(k, j.blob, '');
@@ -779,6 +788,7 @@ $('borangLog').addEventListener('submit', e => { e.preventDefault(); logMasuk();
 $('btnLupa').addEventListener('click', () => { MOD = 'lupa'; kosongkanBorang(); papar(); $('namaBaru').focus(); });
 $('btnBatalSedia').addEventListener('click', () => logKeluar(''));
 $('btnLogKeluar').addEventListener('click', () => logKeluar(''));
+$('btnLogKeluarStaf').addEventListener('click', () => logKeluar(''));
 
 $('failKunci').addEventListener('change', async e => {
   const f = e.target.files[0]; FAIL_DIPILIH = null; $('sediaLama').hidden = true; mesej('sediaMesej', '');
@@ -808,7 +818,7 @@ $('borangSedia').addEventListener('submit', async e => {
   } finally { btn.disabled = false; btn.textContent = 'Simpan & masuk'; }
 });
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { AKTIVITI = Date.now(); }, { passive: true });
-setInterval(() => { if (KUNCI && Date.now() - AKTIVITI > MASA_KUNCI_AUTO) logKeluar('Log keluar automatik selepas 15 minit tanpa aktiviti.'); }, 20000);
+setInterval(() => { if ((KUNCI || STAF) && Date.now() - AKTIVITI > MASA_KUNCI_AUTO) logKeluar('Log keluar automatik selepas 15 minit tanpa aktiviti.'); }, 20000);
 
 // ===================== borang jana =====================
 function isiProduk() {
@@ -995,6 +1005,7 @@ function lukisDaftar() {
   for (const r of tapis.slice(0, 300)) {
     const li = document.createElement('li');
     const r1 = el('div', 'r1'); r1.append(el('span', 'cap ' + jenisRekod(r), LABEL_JENIS[jenisRekod(r)] || 'Lesen'), el('span', 'prod', r.produk), el('span', '', String(r.dijana).slice(0, 10).split('-').reverse().join('/')));
+    if (r.oleh === 'staf') r1.append(el('span', 'tanda-staf', 'oleh staf'));
     const r2 = el('div', 'r2', r.pelanggan || '(tiada nama pelanggan)');
     const r3 = el('div', 'r3'); r3.append(el('span', 'mono', r.idMesin), ` · ${teksSyarat(r.tamat, r.had)} · ID ${r.id}`);
     li.append(r1, r2, r3);
@@ -1029,6 +1040,138 @@ $('failPulih').addEventListener('change', async e => {
   if (!masuk.length) return mesej('mesejDaftar', 'Tiada rekod lesen dalam fail itu.', 'ralat');
   try { const j = await api('tambah', { rekod: masuk }); await muatDaftar(); mesej('mesejDaftar', `${j.tambah} rekod baharu dipulihkan (${masuk.length} dalam fail, ${j.diterima} bertandatangan sah).`, 'ok'); }
   catch (err) { mesej('mesejDaftar', err && err.kod === 'data' ? 'Tiada rekod dalam fail itu yang ditandatangani dengan kunci MSIMS semasa.' : ralatApi(err), 'ralat'); }
+});
+
+// ===================== halaman staf =====================
+// Staf tidak menerima kunci rahsia. Pelayan menandatangani lesen KEKAL sahaja, dalam had yang ditetapkan pemilik.
+const NAMA_STAF_PRODUK = { DRON: 'Simulator Dron', VRJERUT: 'VR Krew Pukat Jerut' };
+let HASIL_STAF = null, ID_MESIN_STAF = null, giliranStaf = 0;
+async function terbitBit(laluan, garam) {
+  const k = await crypto.subtle.importKey('raw', te.encode(laluan), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: garam, iterations: ITER_BAHARU, hash: 'SHA-256' }, k, 256));
+}
+const produkStaf = () => { const r = document.querySelector('input[name=produkStaf]:checked'); return r ? r.value : ''; };
+async function masukStaf(j, laluan) {
+  STAF = { nama: j.nama, enc: hex(await terbitBit(laluan, unb64(j.garamEnc))), had: j.had, guna: j.guna, rekod: j.rekod || [] };
+  AKTIVITI = Date.now(); kosongkanBorang();
+  $('namaStafLog').textContent = STAF.nama;
+  papar(); lukisStaf(); $('permintaanStaf').focus();
+}
+function lukisStaf() {
+  if (!STAF) return;
+  let pilih = produkStaf();
+  for (const kod of Object.keys(NAMA_STAF_PRODUK)) {
+    const had = (STAF.had && STAF.had[kod]) || 0, guna = (STAF.guna && STAF.guna[kod]) || 0, baki = Math.max(0, had - guna);
+    const radio = document.querySelector(`input[name=produkStaf][value=${kod}]`);
+    radio.disabled = baki === 0;
+    $('baki' + kod).textContent = baki === 0 ? `Habis (${guna} daripada ${had} dijana)` : `${baki} daripada ${had} berbaki`;
+    if (radio.disabled && pilih === kod) { radio.checked = false; pilih = ''; }
+  }
+  if (!pilih) { const r = document.querySelector('input[name=produkStaf]:not(:disabled)'); if (r) r.checked = true; }
+  const habis = !document.querySelector('input[name=produkStaf]:not(:disabled)');
+  $('btnJanaStaf').disabled = habis;
+  $('btnJanaStaf').textContent = habis ? 'Semua lesen sudah dijana' : 'Jana lesen kekal';
+  const ul = $('senaraiStaf'); ul.innerHTML = '';
+  const rekod = (STAF.rekod || []).filter(rekodSah);
+  $('bilStaf').textContent = rekod.length ? `${rekod.length} lesen` : '';
+  if (!rekod.length) { const li = document.createElement('li'); li.className = 'kosong'; li.textContent = 'Belum ada lesen dijana. Setiap lesen yang dijana disenaraikan di sini supaya boleh disalin semula.'; ul.appendChild(li); return; }
+  const el = (tag, kelas, teks) => { const e = document.createElement(tag); if (kelas) e.className = kelas; if (teks != null) e.textContent = teks; return e; };
+  for (const r of rekod) {
+    const li = document.createElement('li');
+    const r1 = el('div', 'r1'); r1.append(el('span', 'cap KEKAL', 'Kekal'), el('span', 'prod', NAMA_STAF_PRODUK[r.produk] || r.produk), el('span', '', String(r.dijana).slice(0, 10).split('-').reverse().join('/')));
+    const r3 = el('div', 'r3'); r3.append(el('span', 'mono', r.idMesin), ` · ID ${r.id}`);
+    li.append(r1, el('div', 'r2', r.pelanggan || '(tiada nama PC)'), r3);
+    const r4 = el('div', 'r4');
+    const bS = el('button', '', 'Salin kunci'); bS.dataset.id = r.id;
+    const aW = el('a', 'btn', 'WhatsApp'); aW.href = pautanWa(r); aW.target = '_blank'; aW.rel = 'noopener';
+    r4.append(bS, aW); li.append(r4); ul.appendChild(li);
+  }
+}
+$('senaraiStaf').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]'); if (!b || !STAF) return;
+  const r = STAF.rekod.find(x => x.id === b.dataset.id); if (r) salin(r.kunci, 'mesejSenaraiStaf');
+});
+async function kesanStaf() {
+  const g = ++giliranStaf, teks = $('permintaanStaf').value, el = $('kesanStaf');
+  ID_MESIN_STAF = null;
+  if (!teks.trim()) { el.className = 'kesan samar'; el.textContent = 'Di PC itu, tekan "Salin permintaan" pada skrin Pengaktifan Lesen, kemudian tampal di sini.'; return; }
+  const T = teks.toUpperCase();
+  const calon = [...T.matchAll(/[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]/g)].map(m => m[0]);
+  const padat = T.replace(/[\s-]/g, '');
+  if (/^[0-9A-Z]{17}$/.test(padat)) calon.push(padat);
+  let jumpa = null, ralat = null;
+  for (const c of calon) { const r = await nyahkodIdMesin(c); if (!r.ralat) { jumpa = r; break; } ralat = r.ralat; }
+  if (g !== giliranStaf) return;
+  const mp = T.match(/PRODUK\s*:[^\n(]*\(([A-Z0-9_]{2,24})\)/);
+  if (mp && !NAMA_STAF_PRODUK[mp[1]]) { el.className = 'kesan ralat'; el.textContent = `Mesej ini untuk produk ${mp[1]}. Akaun ini hanya untuk Simulator Dron dan VR Krew Pukat Jerut.`; return; }
+  if (mp) { const radio = document.querySelector(`input[name=produkStaf][value=${mp[1]}]`); if (radio && !radio.disabled) radio.checked = true; else if (radio) { el.className = 'kesan ralat'; el.textContent = `Had lesen ${NAMA_STAF_PRODUK[mp[1]]} sudah habis.`; return; } }
+  if (jumpa) { ID_MESIN_STAF = jumpa; el.className = 'kesan ok'; el.textContent = `✓ ID Mesin ${jumpa.papar}` + (mp ? ` · ${NAMA_STAF_PRODUK[mp[1]]}` : ''); }
+  else { el.className = 'kesan ralat'; el.textContent = ralat || 'ID Mesin tidak ditemui. Format: XXXX-XXXX-XXXX-XXXX-X (17 aksara).'; }
+}
+let tKesanStaf = 0;
+$('permintaanStaf').addEventListener('input', () => { clearTimeout(tKesanStaf); tKesanStaf = setTimeout(kesanStaf, 150); });
+$('btnJanaStaf').addEventListener('click', async () => {
+  if (!STAF) return;
+  mesej('mesejStaf', '');
+  await kesanStaf();
+  if (!ID_MESIN_STAF) return mesej('mesejStaf', 'Tampal ID Mesin PC itu dahulu.', 'ralat');
+  const produk = produkStaf(); if (!produk) return mesej('mesejStaf', 'Semua lesen sudah dijana.', 'ralat');
+  const btn = $('btnJanaStaf'); btn.disabled = true; btn.textContent = 'Menjana…';
+  try {
+    const j = await api('staf_jana', { produk, idMesin: ID_MESIN_STAF.papar, label: $('labelStaf').value.trim(), enc: STAF.enc });
+    STAF.had = j.had; STAF.guna = j.guna; STAF.rekod = j.rekod || [];
+    HASIL_STAF = j.lesen;
+    $('hasilStafTajuk').textContent = `${NAMA_STAF_PRODUK[j.lesen.produk] || j.lesen.produk}${j.lesen.pelanggan ? ' · ' + j.lesen.pelanggan : ''}`;
+    $('hasilStafButir').textContent = `ID Lesen ${j.lesen.id} · ID Mesin ${j.lesen.idMesin} · tiada tarikh tamat`;
+    $('hasilStafKunci').textContent = j.lesen.kunci; $('lnkWaStaf').href = pautanWa(j.lesen);
+    $('hasilStaf').hidden = false;
+    mesej('mesejHasilStaf', j.ulang ? 'PC ini sudah ada lesen untuk produk ini: lesen yang sama dipaparkan semula (had tidak berkurang).' : '', 'samar');
+    $('permintaanStaf').value = ''; $('labelStaf').value = ''; ID_MESIN_STAF = null; $('kesanStaf').textContent = '';
+  } catch (e) {
+    if (e && e.kod === 'sesi') { await logKeluar('Sesi tamat. Log masuk semula.'); return; }
+    mesej('mesejStaf', ralatApi(e), 'ralat');
+    if (e && e.kod === 'habis') { try { const st = await api('staf_status'); STAF.had = st.had; STAF.guna = st.guna; STAF.rekod = st.rekod || []; } catch {} }
+  } finally { btn.textContent = 'Jana lesen kekal'; lukisStaf(); }
+});
+$('btnSalinKunciStaf').addEventListener('click', () => HASIL_STAF && salin(HASIL_STAF.kunci, 'mesejHasilStaf'));
+$('btnSalinMesejStaf').addEventListener('click', () => HASIL_STAF && salin(mesejPelanggan(HASIL_STAF), 'mesejHasilStaf'));
+
+// ---------- pemilik: urus akaun staf ----------
+async function muatInfoStaf() {
+  try {
+    const j = await api('staf_info');
+    const had = Object.keys(NAMA_STAF_PRODUK).map(k => `${NAMA_STAF_PRODUK[k]} ${j.ada ? (j.guna[k] || 0) + ' daripada ' : ''}${j.had[k]}`).join(' · ');
+    $('infoStaf').textContent = j.ada ? `Aktif: ${j.nama}. Dijana setakat ini: ${had}.` : `Belum diaktifkan. Had setiap pengaktifan: ${had}.`;
+    if (j.ada) $('namaStafBaru').value = j.nama;
+    $('btnBuangStaf').hidden = !j.ada;
+  } catch { $('infoStaf').textContent = 'Status akaun staf tidak dapat dimuat.'; }
+}
+$('btnAktifStaf').addEventListener('click', async () => {
+  if (!KUNCI) return;
+  const nama = $('namaStafBaru').value.trim().toLowerCase(), laluan = $('laluanS1').value;
+  if (!POLA_NAMA.test(nama)) return mesej('mesejStafUrus', TEKS_NAMA, 'ralat');
+  if (nama === NAMA) return mesej('mesejStafUrus', 'Nama pengguna staf mesti berbeza daripada nama pengguna anda.', 'ralat');
+  const r = semakLaluanBaru(laluan, $('laluanS2').value); if (r) return mesej('mesejStafUrus', r, 'ralat');
+  const btn = $('btnAktifStaf'); btn.disabled = true; btn.textContent = 'Mengaktifkan…';
+  try {
+    const garam = crypto.getRandomValues(new Uint8Array(16)), garamEnc = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const auth = await terbitAuth(laluan, garam);
+    const ka = await terbitKunciAes(laluan, garamEnc, ITER_BAHARU);
+    const data = b64(new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, ka, KUNCI.rahsia)));
+    const { nonce } = await api('cabaran');
+    const tt = await ed.signAsync(te.encode(`MSIMS-LESEN-STAF\n${nonce}\n${nama}\n${auth}\n${data}`), KUNCI.rahsia);
+    await api('staf_sedia', { nonce, nama, auth, garam: b64(garam), enc: { garam: b64(garamEnc), iv: b64(iv), data }, tandatangan: b64(tt) });
+    $('laluanS1').value = ''; $('laluanS2').value = '';
+    await muatInfoStaf();
+    mesej('mesejStafUrus', 'Akaun staf diaktifkan dengan had baharu. Staf kini boleh log masuk dan menjana lesen kekal dalam had itu.', 'ok');
+  } catch (e) { mesej('mesejStafUrus', ralatApi(e), 'ralat'); }
+  finally { btn.disabled = false; btn.textContent = 'Aktifkan akaun staf'; }
+});
+$('btnBuangStaf').addEventListener('click', () => { $('sahBuangStaf').hidden = false; });
+$('btnBuangStafTidak').addEventListener('click', () => { $('sahBuangStaf').hidden = true; });
+$('btnBuangStafYa').addEventListener('click', async () => {
+  try { await api('staf_buang'); $('sahBuangStaf').hidden = true; await muatInfoStaf(); mesej('mesejStafUrus', 'Akaun staf dipadam. Salinan kunci staf di pelayan juga dipadam. Lesen yang sudah dijana kekal sah.', 'ok'); }
+  catch (e) { mesej('mesejStafUrus', ralatApi(e), 'ralat'); }
 });
 
 // ===================== lanjutan =====================

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
 <!-- PINTU: log masuk / tetapkan kata laluan -->
@@ -51,6 +51,49 @@
       </div>
     </form>
   </section>
+</div>
+
+<!-- STAF: hanya lesen kekal Simulator Dron dan VR Krew Pukat Jerut -->
+<div id="skrinStaf" class="bungkus sempit" hidden>
+<header class="kepala">
+  <div class="jenama"><small>MSIMS · Motion and Simulation System</small><h1>Lesen Kekal</h1></div>
+  <span class="ruang"></span>
+  <span class="cip buka" id="namaStafLog"></span>
+  <button id="btnLogKeluarStaf">Log keluar</button>
+</header>
+<div class="lajur">
+  <section class="kad">
+    <h2>Jana lesen kekal</h2>
+    <p class="sub">Satu lesen bagi satu PC. Lesen kekal hanya sah pada PC dengan ID Mesin itu.</p>
+    <div class="seg dua" role="radiogroup" aria-label="Produk">
+      <label><input type="radio" name="produkStaf" value="DRON" checked><b>Simulator Dron</b><span id="bakiDRON"></span></label>
+      <label><input type="radio" name="produkStaf" value="VRJERUT"><b>VR Krew Pukat Jerut</b><span id="bakiVRJERUT"></span></label>
+    </div>
+    <label class="medan" for="permintaanStaf">ID Mesin / mesej permintaan dari PC itu</label>
+    <textarea id="permintaanStaf" rows="3" placeholder="PERMINTAAN LESEN MSIMS&#10;Produk: ... (DRON)&#10;ID Mesin: XXXX-XXXX-XXXX-XXXX-X" spellcheck="false" autocapitalize="characters"></textarea>
+    <div id="kesanStaf" class="kesan samar">Di PC itu, tekan "Salin permintaan" pada skrin Pengaktifan Lesen, kemudian tampal di sini.</div>
+    <label class="medan" for="labelStaf">Nama PC / lokasi (pilihan)</label>
+    <input type="text" id="labelStaf" placeholder="cth. PC 3, Makmal Dron">
+    <button id="btnJanaStaf" class="utama besar">Jana lesen kekal</button>
+    <div id="mesejStaf" class="mesej"></div>
+    <div id="hasilStaf" class="hasil" hidden>
+      <div class="atas"><span class="cap KEKAL">Kekal</span><strong id="hasilStafTajuk"></strong></div>
+      <div id="hasilStafButir" class="r3"></div>
+      <pre id="hasilStafKunci" class="kunci"></pre>
+      <div class="aksi">
+        <button id="btnSalinKunciStaf">Salin kunci</button>
+        <button id="btnSalinMesejStaf">Salin mesej</button>
+        <a id="lnkWaStaf" class="btn wa" href="#" target="_blank" rel="noopener">Hantar WhatsApp</a>
+      </div>
+      <div id="mesejHasilStaf" class="mesej"></div>
+    </div>
+  </section>
+  <section class="kad">
+    <h2>Lesen yang telah dijana <span id="bilStaf" class="samar bil"></span></h2>
+    <ul id="senaraiStaf" class="daftar"></ul>
+    <div id="mesejSenaraiStaf" class="mesej"></div>
+  </section>
+</div>
 </div>
 
 <!-- APLIKASI: hanya dipaparkan selepas log masuk -->
@@ -180,6 +223,21 @@
       </div>
     </details>
     <details class="lanjut">
+      <summary>Akaun staf (lesen kekal Dron &amp; VR Pukat Jerut)</summary>
+      <div class="isi">
+        <p class="samar kecil" id="infoStaf">Memuat status…</p>
+        <p class="samar kecil">Staf hanya nampak satu halaman ringkas dan hanya boleh menjana lesen <b>kekal</b>, satu bagi satu PC: 6 Simulator Dron dan 1 VR Krew Pukat Jerut. Pelayan yang menandatangani lesen staf, jadi satu salinan kunci lesen (disulitkan dengan kata laluan staf) disimpan di pelayan selagi akaun staf aktif. Setiap pengaktifan memberi had baharu.</p>
+        <label class="medan" for="namaStafBaru">Nama pengguna staf</label><input type="text" id="namaStafBaru" value="msimsteam" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <div class="baris">
+          <div><label class="medan" for="laluanS1">Kata laluan staf (min. 12 aksara)</label><input type="password" id="laluanS1" autocomplete="new-password"></div>
+          <div><label class="medan" for="laluanS2">Ulang kata laluan</label><input type="password" id="laluanS2" autocomplete="new-password"></div>
+        </div>
+        <div class="aksi"><button id="btnAktifStaf">Aktifkan akaun staf</button><button id="btnBuangStaf" class="bahaya" hidden>Padam akaun staf</button></div>
+        <div id="sahBuangStaf" class="nota amaran" hidden>Staf tidak lagi boleh log masuk dan salinan kunci staf di pelayan dipadam. Lesen yang sudah dijana kekal sah. <div class="aksi"><button id="btnBuangStafYa" class="bahaya">Ya, padam</button><button id="btnBuangStafTidak">Batal</button></div></div>
+        <div id="mesejStafUrus" class="mesej"></div>
+      </div>
+    </details>
+    <details class="lanjut">
       <summary>Sandaran fail kunci</summary>
       <div class="isi">
         <p class="samar kecil">Muat turun salinan kunci yang dilindungi kata laluan semasa anda. Simpan di pendrive dan Drive peribadi: ia diperlukan jika anda terlupa kata laluan.</p>
@@ -199,6 +257,6 @@
 </div>
 </main>
 </div>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

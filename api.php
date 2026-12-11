@@ -9,6 +9,8 @@ const HOS_DIBENAR = 'license.msims.tech';
 const SESI_MAKS = 43200;          // 12 jam
 const PENGAWAL = "<?php http_response_code(404); exit; ?>\n";
 const AB32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+// Akaun staf: hanya lesen KEKAL, satu lesen bagi satu PC, dalam had ini bagi setiap pengaktifan oleh pemilik.
+const HAD_STAF = ['DRON' => 6, 'VRJERUT' => 1];
 const HASH_MULA = 'd09eba48ab9b9690a7de61053d49790eb7f20518f939455c50bc51eb022be7ad';   // SHA-256 token sekali guna untuk akaun sementara pertama
 
 function hantar(int $kod, array $d): void
@@ -122,7 +124,9 @@ session_name('msimslesen');
 session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => !$setempat, 'httponly' => true, 'samesite' => 'Strict']);
 session_start();
 function sudah_log(): bool { return isset($_SESSION['log']) && time() - (int)$_SESSION['log'] < SESI_MAKS; }
-function wajib_log(): void { if (!sudah_log()) hantar(401, ['ralat' => 'sesi']); }
+function peranan(): string { return sudah_log() ? (string)($_SESSION['peranan'] ?? 'pemilik') : ''; }
+function wajib_pemilik(): void { if (peranan() !== 'pemilik') hantar(401, ['ralat' => 'sesi']); }
+function tamat_sesi(): void { $_SESSION = []; session_destroy(); hantar(401, ['ralat' => 'sesi']); }
 
 // ---------- pengesahan ----------
 function b64($s) { $b = is_string($s) ? base64_decode($s, true) : false; return $b === false ? '' : $b; }
@@ -195,6 +199,63 @@ function rahsia_pelayan(): string   // untuk garam olok-olok, supaya nama penggu
     });
 }
 
+// ---------- akaun staf: pelayan menandatangani lesen kekal dalam had yang ditetapkan ----------
+function buang(string $n): void { $p = dir_data() . "/$n.php"; if (is_file($p)) @unlink($p); }
+function b32_kod(string $b): string
+{
+    $s = ''; $buf = 0; $bit = 0;
+    for ($i = 0, $n = strlen($b); $i < $n; $i++) {
+        $buf = (($buf << 8) | ord($b[$i])) & 0xFFFF; $bit += 8;
+        while ($bit >= 5) { $s .= AB32[($buf >> ($bit - 5)) & 31]; $bit -= 5; }
+    }
+    if ($bit > 0) $s .= AB32[($buf << (5 - $bit)) & 31];
+    return $s;
+}
+function id_mesin_nyahkod($v)   // "XXXX-XXXX-XXXX-XXXX-X" -> [10 bait, teks paparan] atau null
+{
+    $t = strtr(preg_replace('/[^0-9A-Z]/', '', strtoupper(is_string($v) ? $v : '')) ?? '', ['O' => '0', 'I' => '1', 'L' => '1']);
+    if (strlen($t) !== 17) return null;
+    $b = b32_nyahkod(substr($t, 0, 16));
+    if (strlen($b) !== 10 || AB32[ord(hash('sha256', $b, true)[0]) & 31] !== $t[16]) return null;
+    return [$b, substr($t, 0, 4) . '-' . substr($t, 4, 4) . '-' . substr($t, 8, 4) . '-' . substr($t, 12, 4) . '-' . $t[16]];
+}
+function staf_enc_sah($e): bool
+{
+    return is_array($e) && strlen(b64($e['garam'] ?? '')) === 16 && strlen(b64($e['iv'] ?? '')) === 12 && strlen(b64($e['data'] ?? '')) === 48;
+}
+function staf_buka(array $enc, string $kunciHex)   // -> kunci tandatangan (64 bait) atau null
+{
+    $k = hex2bin($kunciHex); $mentah = b64($enc['data']); $iv = b64($enc['iv']);
+    if (function_exists('openssl_decrypt')) $benih = openssl_decrypt(substr($mentah, 0, 32), 'aes-256-gcm', $k, OPENSSL_RAW_DATA, $iv, substr($mentah, 32));
+    elseif (function_exists('sodium_crypto_aead_aes256gcm_is_available') && sodium_crypto_aead_aes256gcm_is_available()) $benih = sodium_crypto_aead_aes256gcm_decrypt($mentah, '', $iv, $k);
+    else hantar(500, ['ralat' => 'openssl']);
+    if (!is_string($benih) || strlen($benih) !== 32) return null;
+    $pasang = sodium_crypto_sign_seed_keypair($benih);
+    sodium_memzero($benih);
+    if (!hash_equals(KUNCI_AWAM, bin2hex(sodium_crypto_sign_publickey($pasang)))) return null;
+    return sodium_crypto_sign_secretkey($pasang);
+}
+function staf_rekod(array $daftar, string $kitar): array
+{
+    $r = [];
+    foreach ($daftar as $x) if (($x['oleh'] ?? '') === 'staf' && ($x['kitar'] ?? '') === $kitar) $r[] = $x;
+    return $r;
+}
+function staf_ringkas(array $s, array $daftar): array
+{
+    $rekod = staf_rekod($daftar, (string)$s['kitar']); $guna = [];
+    foreach (HAD_STAF as $k => $n) $guna[$k] = 0;
+    foreach ($rekod as $x) if (isset($guna[$x['produk']])) $guna[$x['produk']]++;
+    return ['had' => HAD_STAF, 'guna' => $guna, 'rekod' => $rekod];
+}
+function wajib_staf(): array    // sesi staf mesti sepadan dengan pengaktifan semasa
+{
+    if (peranan() !== 'staf') hantar(401, ['ralat' => 'sesi']);
+    $s = baca('staf', null);
+    if (!is_array($s) || !hash_equals((string)$s['kitar'], (string)($_SESSION['kitar'] ?? ''))) tamat_sesi();
+    return $s;
+}
+
 // ---------- tindakan ----------
 if ($aksi === 'status') {
     hantar(200, ['ok' => true, 'log' => sudah_log()]);
@@ -203,10 +264,10 @@ if ($aksi === 'pra') {      // garam pengesahan bagi nama pengguna (garam olok-o
     had_semak();
     $nama = nama_bersih($masuk['nama'] ?? null);
     if ($nama === null) hantar(422, ['ralat' => 'nama']);
-    $a = baca('akaun', null);
-    $garam = (is_array($a) && hash_equals((string)($a['nama'] ?? ''), $nama))
-        ? (string)$a['garam']
-        : base64_encode(substr(hash_hmac('sha256', 'garam|' . $nama, rahsia_pelayan(), true), 0, 16));
+    $a = baca('akaun', null); $st = baca('staf', null);
+    if (is_array($a) && hash_equals((string)($a['nama'] ?? ''), $nama)) $garam = (string)$a['garam'];
+    elseif (is_array($st) && hash_equals((string)($st['nama'] ?? ''), $nama)) $garam = (string)$st['garam'];
+    else $garam = base64_encode(substr(hash_hmac('sha256', 'garam|' . $nama, rahsia_pelayan(), true), 0, 16));
     hantar(200, ['ok' => true, 'garam' => $garam]);
 }
 if ($aksi === 'mula') {     // akaun sementara pertama: hanya apabila belum ada akaun, dan hanya dengan token sekali guna
@@ -236,6 +297,8 @@ if ($aksi === 'sedia') {   // tetapkan / tukar nama pengguna & kata laluan: hany
     $blob = blob_bersih($masuk['blob'] ?? null); $tt = b64($masuk['tandatangan'] ?? '');
     if (!is_array($c) || !hash_equals((string)$c['n'], $nonce) || time() - (int)$c['t'] > 300) hantar(400, ['ralat' => 'cabaran']);
     if ($nama === null) hantar(422, ['ralat' => 'nama']);
+    $st = baca('staf', null);
+    if (is_array($st) && hash_equals((string)$st['nama'], $nama)) hantar(422, ['ralat' => 'nama_sama']);
     if ($blob === null || !preg_match('/^[0-9a-f]{64}$/', $auth) || strlen(b64($garam)) !== 16 || strlen($tt) !== 64) hantar(422, ['ralat' => 'data']);
     $mesej = "MSIMS-LESEN-SEDIA\n$nonce\n$nama\n$auth\n" . $blob['enc']['data'];
     if (!sodium_crypto_sign_verify_detached($tt, $mesej, hex2bin(KUNCI_AWAM))) { had_gagal(); hantar(403, ['ralat' => 'tandatangan']); }
@@ -244,22 +307,28 @@ if ($aksi === 'sedia') {   // tetapkan / tukar nama pengguna & kata laluan: hany
     });
     had_berjaya();
     session_regenerate_id(true);
-    $_SESSION['log'] = time();
+    $_SESSION['log'] = time(); $_SESSION['peranan'] = 'pemilik'; unset($_SESSION['kitar']);
     hantar(200, ['ok' => true]);
 }
 if ($aksi === 'masuk') {
     had_semak();
-    $a = baca('akaun', null);
+    $a = baca('akaun', null); $st = baca('staf', null);
     $nama = nama_bersih($masuk['nama'] ?? null); $auth = (string)($masuk['auth'] ?? '');
-    $sah = is_array($a) && $nama !== null && preg_match('/^[0-9a-f]{64}$/', $auth) === 1;
-    $namaOk = $sah && hash_equals((string)($a['nama'] ?? ''), $nama);
-    // sentiasa jalankan semakan hash supaya masa jawapan tidak mendedahkan sama ada nama pengguna wujud
-    $laluanOk = password_verify($sah ? $auth : 'x', is_array($a) ? (string)$a['hash'] : '$2y$10$abcdefghijklmnopqrstuuJ8Gq0s2iZQ9o1b8XvG0rXqkq7p0V1y2');
-    if (!$namaOk || !$laluanOk) { had_gagal(); hantar(401, ['ralat' => 'laluan']); }
+    $sah = $nama !== null && preg_match('/^[0-9a-f]{64}$/', $auth) === 1;
+    $olok = '$2y$10$abcdefghijklmnopqrstuuJ8Gq0s2iZQ9o1b8XvG0rXqkq7p0V1y2';
+    // kedua-dua semakan hash sentiasa dijalankan supaya masa jawapan tidak mendedahkan nama pengguna yang wujud
+    $pemilikOk = password_verify($sah ? $auth : 'x', is_array($a) ? (string)$a['hash'] : $olok) && $sah && is_array($a) && hash_equals((string)($a['nama'] ?? ''), $nama);
+    $stafOk = password_verify($sah ? $auth : 'x', is_array($st) ? (string)$st['hash'] : $olok) && $sah && is_array($st) && hash_equals((string)($st['nama'] ?? ''), $nama);
+    if (!$pemilikOk && !$stafOk) { had_gagal(); hantar(401, ['ralat' => 'laluan']); }
     had_berjaya();
     session_regenerate_id(true);
     $_SESSION['log'] = time();
-    hantar(200, ['ok' => true, 'nama' => $a['nama'], 'blob' => $a['blob'] ?? null, 'sementara' => !empty($a['sementara'])]);
+    if ($pemilikOk) {
+        $_SESSION['peranan'] = 'pemilik'; unset($_SESSION['kitar']);
+        hantar(200, ['ok' => true, 'peranan' => 'pemilik', 'nama' => $a['nama'], 'blob' => $a['blob'] ?? null, 'sementara' => !empty($a['sementara'])]);
+    }
+    $_SESSION['peranan'] = 'staf'; $_SESSION['kitar'] = (string)$st['kitar'];
+    hantar(200, ['ok' => true, 'peranan' => 'staf', 'nama' => $st['nama'], 'garamEnc' => $st['enc']['garam']] + staf_ringkas($st, baca('daftar', [])));
 }
 if ($aksi === 'keluar') {
     $_SESSION = [];
@@ -267,11 +336,11 @@ if ($aksi === 'keluar') {
     hantar(200, ['ok' => true]);
 }
 if ($aksi === 'daftar') {
-    wajib_log();
+    wajib_pemilik();
     hantar(200, ['ok' => true, 'rekod' => array_values(baca('daftar', []))]);
 }
 if ($aksi === 'tambah') {   // satu rekod atau beberapa (pulih sandaran); hanya lesen bertandatangan sah diterima
-    wajib_log();
+    wajib_pemilik();
     $senarai = $masuk['rekod'] ?? null;
     if (is_array($senarai) && isset($senarai['id'])) $senarai = [$senarai];
     if (!is_array($senarai) || count($senarai) > 5000) hantar(422, ['ralat' => 'data']);
@@ -286,5 +355,77 @@ if ($aksi === 'tambah') {   // satu rekod atau beberapa (pulih sandaran); hanya 
         return $n;
     });
     hantar(200, ['ok' => true, 'tambah' => $tambah, 'diterima' => count($baru)]);
+}
+if ($aksi === 'staf_info') {    // pemilik: status akaun staf
+    wajib_pemilik();
+    $st = baca('staf', null);
+    if (!is_array($st)) hantar(200, ['ok' => true, 'ada' => false, 'had' => HAD_STAF]);
+    $r = staf_ringkas($st, baca('daftar', []));
+    hantar(200, ['ok' => true, 'ada' => true, 'nama' => $st['nama'], 'had' => $r['had'], 'guna' => $r['guna'], 'dikemas' => $st['dikemas'] ?? '']);
+}
+if ($aksi === 'staf_sedia') {   // pemilik: aktifkan akaun staf (had baharu). Perlu sesi pemilik DAN tandatangan kunci rahsia.
+    wajib_pemilik();
+    had_semak();
+    $c = $_SESSION['cabaran'] ?? null; unset($_SESSION['cabaran']);
+    $nonce = (string)($masuk['nonce'] ?? ''); $auth = (string)($masuk['auth'] ?? ''); $garam = (string)($masuk['garam'] ?? '');
+    $nama = nama_bersih($masuk['nama'] ?? null); $enc = $masuk['enc'] ?? null; $tt = b64($masuk['tandatangan'] ?? '');
+    if (!is_array($c) || !hash_equals((string)$c['n'], $nonce) || time() - (int)$c['t'] > 300) hantar(400, ['ralat' => 'cabaran']);
+    if ($nama === null) hantar(422, ['ralat' => 'nama']);
+    $a = baca('akaun', null);
+    if (is_array($a) && hash_equals((string)($a['nama'] ?? ''), $nama)) hantar(422, ['ralat' => 'nama_sama']);
+    if (!staf_enc_sah($enc) || !preg_match('/^[0-9a-f]{64}$/', $auth) || strlen(b64($garam)) !== 16 || strlen($tt) !== 64) hantar(422, ['ralat' => 'data']);
+    $mesej = "MSIMS-LESEN-STAF\n$nonce\n$nama\n$auth\n" . $enc['data'];
+    if (!sodium_crypto_sign_verify_detached($tt, $mesej, hex2bin(KUNCI_AWAM))) { had_gagal(); hantar(403, ['ralat' => 'tandatangan']); }
+    dengan_kunci(function () use ($nama, $garam, $auth, $enc) {
+        tulis('staf', ['v' => 1, 'nama' => $nama, 'garam' => $garam, 'hash' => password_hash($auth, PASSWORD_DEFAULT),
+            'enc' => ['garam' => (string)$enc['garam'], 'iv' => (string)$enc['iv'], 'data' => (string)$enc['data']],
+            'kitar' => bin2hex(random_bytes(6)), 'dikemas' => gmdate('c')]);
+    });
+    hantar(200, ['ok' => true]);
+}
+if ($aksi === 'staf_buang') {   // pemilik: padam akaun staf dan salinan kunci staf di pelayan
+    wajib_pemilik();
+    dengan_kunci(function () { buang('staf'); });
+    hantar(200, ['ok' => true]);
+}
+if ($aksi === 'staf_status') {
+    $st = wajib_staf();
+    hantar(200, ['ok' => true] + staf_ringkas($st, baca('daftar', [])));
+}
+if ($aksi === 'staf_jana') {    // staf: satu lesen KEKAL bagi satu PC, dalam had
+    $st = wajib_staf();
+    $produk = strtoupper(teks($masuk['produk'] ?? '', 24));
+    if (!isset(HAD_STAF[$produk])) hantar(422, ['ralat' => 'produk']);
+    $m = id_mesin_nyahkod($masuk['idMesin'] ?? null);
+    if ($m === null) hantar(422, ['ralat' => 'mesin']);
+    $kunciEnc = (string)($masuk['enc'] ?? '');
+    if (!preg_match('/^[0-9a-f]{64}$/', $kunciEnc)) hantar(422, ['ralat' => 'data']);
+    $label = teks($masuk['label'] ?? '', 120);
+    $h = dengan_kunci(function () use ($st, $produk, $m, $kunciEnc, $label) {
+        $d = baca('daftar', []); $n = 0;
+        foreach (staf_rekod($d, (string)$st['kitar']) as $x) {
+            if ($x['produk'] !== $produk) continue;
+            if ($x['idMesin'] === $m[1]) return ['rekod' => $x, 'ulang' => true];     // PC sama: pulangkan lesen sedia ada
+            $n++;
+        }
+        if ($n >= HAD_STAF[$produk]) return ['ralat' => 'habis'];
+        $sk = staf_buka($st['enc'], $kunciEnc);
+        if ($sk === null) return ['ralat' => 'kunci'];
+        $id = random_bytes(4);
+        $mula = max(0, intdiv(time(), 86400) - 19723 - 1);
+        $data = "\x01" . substr(hash('sha256', 'MSIMS-PRODUK:' . $produk, true), 0, 2) . $m[0] . $id
+            . chr(($mula >> 8) & 0xFF) . chr($mula & 0xFF) . "\xFF\xFF" . "\x00\x00\x00" . "\x01";   // tiada tamat, tanpa had, bendera KEKAL
+        $tt = sodium_crypto_sign_detached($data, $sk);
+        sodium_memzero($sk);
+        $r = ['dijana' => gmdate('Y-m-d\TH:i:s\Z'), 'produk' => $produk, 'jenis' => 'KEKAL', 'pelanggan' => $label, 'idMesin' => $m[1],
+            'tamat' => 'Tiada', 'had' => 'Tanpa had', 'id' => strtoupper(bin2hex($id)), 'catatan' => 'Dijana oleh staf (' . $st['nama'] . ')',
+            'kunci' => 'MSIMS-' . implode('-', str_split(b32_kod($data . $tt), 5)), 'oleh' => 'staf', 'kitar' => (string)$st['kitar']];
+        if (!lesen_sah($r['kunci'], $r['id'])) return ['ralat' => 'kunci'];
+        array_unshift($d, $r);
+        tulis('daftar', array_slice($d, 0, 50000));
+        return ['rekod' => $r, 'ulang' => false];
+    });
+    if (isset($h['ralat'])) hantar($h['ralat'] === 'habis' ? 409 : 403, ['ralat' => $h['ralat']]);
+    hantar(200, ['ok' => true, 'lesen' => $h['rekod'], 'ulang' => $h['ulang']] + staf_ringkas($st, baca('daftar', [])));
 }
 hantar(404, ['ralat' => 'aksi']);

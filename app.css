@@ -119,3 +119,8 @@ code.awam{display:block;font:500 12px/1.5 var(--f-mono);word-break:break-all;bac
 .pintu-kad .jenama h1{font-size:28px;margin-top:4px}
 .kepala button{min-height:38px;padding:8px 14px}
 .kepala .cip{text-transform:none;letter-spacing:.02em}
+.sempit{max-width:720px}
+.sempit .kepala{margin-top:0}
+.seg.dua{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg label:has(input:disabled){opacity:.5;cursor:not-allowed}
+.tanda-staf{font:600 11px/1 var(--f-badan);letter-spacing:.06em;text-transform:uppercase;color:var(--cuba);border:1px solid currentColor;border-radius:999px;padding:3px 7px}
