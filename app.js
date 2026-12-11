@@ -753,7 +753,7 @@ function kosongkanBorang() {
 async function logKeluar(sebab) {
   if (KUNCI) KUNCI.rahsia.fill(0);
   KUNCI = null; OBJ_SEMASA = null; DAFTAR = []; HASIL = null; MOD = 'log';
-  STAF = null; HASIL_STAF = null; $('hasilStaf').hidden = true; $('permintaanStaf').value = ''; $('labelStaf').value = ''; mesej('mesejStaf', '');
+  STAF = null; HASIL_STAF = null; $('hasilStaf').hidden = true; $('permintaanStaf').value = ''; $('labelStaf').value = ''; mesej('mesejStaf', ''); kosongkanFoto();
   $('hasil').hidden = true;
   kosongkanBorang(); papar(); lukisDaftar();
   mesej('mesejLog', sebab || '', 'samar');
@@ -1055,7 +1055,8 @@ async function masukStaf(j, laluan) {
   STAF = { nama: j.nama, enc: hex(await terbitBit(laluan, unb64(j.garamEnc))), had: j.had, guna: j.guna, rekod: j.rekod || [] };
   AKTIVITI = Date.now(); kosongkanBorang();
   $('namaStafLog').textContent = STAF.nama;
-  papar(); lukisStaf(); $('permintaanStaf').focus();
+  papar(); lukisStaf();
+  setTimeout(() => { if (STAF) modulOcr().then(m => m.sediakanOcr()).catch(() => {}); }, 1200);   // muat pembaca gambar lebih awal supaya gambar pertama cepat dibaca
 }
 function lukisStaf() {
   if (!STAF) return;
@@ -1123,7 +1124,7 @@ $('btnJanaStaf').addEventListener('click', async () => {
   if (!STAF) return;
   mesej('mesejStaf', '');
   await kesanStaf();
-  if (!ID_MESIN_STAF) return mesej('mesejStaf', 'Tampal ID Mesin PC itu dahulu.', 'ralat');
+  if (!ID_MESIN_STAF) return mesej('mesejStaf', 'Ambil gambar skrin PC itu, atau taip ID Mesin, dahulu.', 'ralat');
   const produk = produkStaf(); if (!produk) return mesej('mesejStaf', 'Semua lesen sudah dijana.', 'ralat');
   const btn = $('btnJanaStaf'); btn.disabled = true; btn.textContent = 'Menjana…';
   try {
@@ -1135,13 +1136,58 @@ $('btnJanaStaf').addEventListener('click', async () => {
     $('hasilStafKunci').textContent = j.lesen.kunci; $('lnkWaStaf').href = pautanWa(j.lesen);
     $('hasilStaf').hidden = false;
     mesej('mesejHasilStaf', j.ulang ? 'PC ini sudah ada lesen untuk produk ini: lesen yang sama dipaparkan semula (had tidak berkurang).' : '', 'samar');
-    $('permintaanStaf').value = ''; $('labelStaf').value = ''; ID_MESIN_STAF = null; $('kesanStaf').textContent = '';
+    $('permintaanStaf').value = ''; $('labelStaf').value = ''; ID_MESIN_STAF = null; $('kesanStaf').textContent = ''; kosongkanFoto();
   } catch (e) {
     if (e && e.kod === 'sesi') { await logKeluar('Sesi tamat. Log masuk semula.'); return; }
     mesej('mesejStaf', ralatApi(e), 'ralat');
     if (e && e.kod === 'habis') { try { const st = await api('staf_status'); STAF.had = st.had; STAF.guna = st.guna; STAF.rekod = st.rekod || []; } catch {} }
   } finally { lukisStaf(); }
 });
+
+// ---------- staf: mod gambar (baca ID Mesin daripada gambar skrin PC; semuanya di dalam pelayar ini) ----------
+let MODUL_OCR = null, giliranFoto = 0;
+function modulOcr() { if (!MODUL_OCR) MODUL_OCR = import('./ocr-id.js?v=5').catch(e => { MODUL_OCR = null; throw e; }); return MODUL_OCR; }
+function kosongkanFoto() { giliranFoto++; $('fotoHasil').hidden = true; mesej('fotoStatus', ''); $('failFoto').value = ''; $('failGaleri').value = ''; document.querySelector('.foto').classList.remove('sibuk'); }
+function paparFoto(kanvas, kelas, id, nota) {
+  const k = $('fotoPratonton'), kotak = $('fotoHasil');
+  if (kanvas) { k.width = kanvas.width; k.height = kanvas.height; k.getContext('2d').drawImage(kanvas, 0, 0); }
+  k.parentElement.hidden = !kanvas; kotak.querySelector('.fotoTajuk').hidden = !kanvas;
+  $('fotoDibaca').hidden = !id; $('fotoId').textContent = id || '';
+  $('fotoNota').textContent = nota; kotak.className = 'fotoHasil ' + kelas; kotak.hidden = false;
+}
+const RALAT_FOTO = {
+  muat: 'Pembaca gambar tidak dapat dimuat. Semak sambungan internet dan cuba lagi, atau taip ID Mesin di bawah.',
+  gambar: 'Fail itu bukan gambar yang boleh dibaca. Ambil gambar semula.',
+  tiada: 'ID Mesin tidak ditemui dalam gambar ini. Ambil semula: pastikan tetingkap Pengaktifan Lesen kelihatan dan ID Mesin (tulisan putih besar) jelas. Atau taip ID Mesin di bawah.',
+  kabur: 'ID Mesin ditemui tetapi tidak dapat dibaca dengan pasti (kabur, silau atau terlalu jauh). Ambil semula dari lebih dekat, atau taip ID Mesin di bawah sambil merujuk gambar ini.',
+  bercanggah: 'Bacaan tidak konsisten. Ambil semula dari lebih dekat, atau taip ID Mesin di bawah sambil merujuk gambar ini.',
+};
+async function prosesFoto(fail) {
+  if (!fail || !STAF) return;
+  const g = ++giliranFoto, kawal = document.querySelector('.foto');
+  AKTIVITI = Date.now(); $('fotoHasil').hidden = true; kawal.classList.add('sibuk');
+  mesej('fotoStatus', 'Membaca gambar…', 'samar');
+  let h;
+  try {
+    const m = await modulOcr();
+    h = await m.bacaIdMesin(fail, (peringkat, kadar) => {
+      if (g !== giliranFoto) return;
+      mesej('fotoStatus', peringkat === 'muat' ? `Memuat pembaca gambar (kali pertama sahaja)… ${Math.round(kadar * 100)}%` : peringkat === 'cari' ? 'Mencari ID Mesin dalam gambar…' : 'Membaca ID Mesin…', 'samar');
+    });
+  } catch { h = { ok: false, sebab: 'muat' }; }
+  if (g !== giliranFoto || !STAF) return;
+  AKTIVITI = Date.now(); kawal.classList.remove('sibuk'); mesej('fotoStatus', '');
+  if (h.ok) {
+    paparFoto(h.pratonton, h.pasti ? 'ok' : 'awas', h.id, h.pasti
+      ? 'ID Mesin dibaca dan lulus semakan. Bandingkan dengan gambar di atas, kemudian tekan Jana.'
+      : 'Bacaan kurang pasti. Bandingkan SETIAP aksara dengan gambar di atas sebelum menjana. Jika berbeza, betulkan di bawah atau ambil gambar semula.');
+    $('permintaanStaf').value = h.id; await kesanStaf();
+  } else {
+    paparFoto(h.pratonton || null, 'gagal', '', RALAT_FOTO[h.sebab] || RALAT_FOTO.kabur);
+  }
+  $('fotoHasil').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+for (const id of ['failFoto', 'failGaleri']) $(id).addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; prosesFoto(f); });
 $('btnSalinKunciStaf').addEventListener('click', () => HASIL_STAF && salin(HASIL_STAF.kunci, 'mesejHasilStaf'));
 $('btnSalinMesejStaf').addEventListener('click', () => HASIL_STAF && salin(mesejPelanggan(HASIL_STAF), 'mesejHasilStaf'));
 

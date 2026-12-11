@@ -1,0 +1,6 @@
+# Fail enjin pembaca gambar tidak berubah (nama/versi tetap): benarkan cache lama supaya telefon tidak memuat turun semula
+<IfModule mod_headers.c>
+<FilesMatch "\.(js|gz)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>

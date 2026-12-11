@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="app.css?v=5">
 </head>
 <body>
 <!-- PINTU: log masuk / tetapkan kata laluan -->
@@ -69,9 +69,25 @@
       <label><input type="radio" name="produkStaf" value="DRON" checked><b>Simulator Dron</b><span id="bakiDRON"></span></label>
       <label><input type="radio" name="produkStaf" value="VRJERUT"><b>VR Krew Pukat Jerut</b><span id="bakiVRJERUT"></span></label>
     </div>
-    <label class="medan" for="permintaanStaf">ID Mesin PC itu</label>
+    <div class="medan" id="labelFoto">ID Mesin PC itu</div>
+    <div class="foto" role="group" aria-labelledby="labelFoto">
+      <label class="btn utama fotoBtn"><input type="file" id="failFoto" class="tersorok" accept="image/*" capture="environment">Ambil gambar skrin PC</label>
+      <label class="btn fotoBtn kecil"><input type="file" id="failGaleri" class="tersorok" accept="image/*">Pilih gambar</label>
+    </div>
+    <p class="petua">Halakan kamera telefon ke tetingkap <b>Pengaktifan Lesen</b> pada skrin PC itu. Ambil dari dekat dan tegak, supaya <b>ID Mesin</b> (tulisan putih besar) jelas dan tidak silau. Gambar dibaca di dalam telefon ini sahaja dan tidak disimpan.</p>
+    <div id="fotoStatus" class="mesej" role="status" aria-live="polite"></div>
+    <div id="fotoHasil" class="fotoHasil" hidden>
+      <div class="fotoTajuk">Pada gambar</div>
+      <div class="fotoBingkai"><canvas id="fotoPratonton" aria-label="Potongan gambar yang menunjukkan ID Mesin"></canvas></div>
+      <div id="fotoDibaca">
+        <div class="fotoTajuk">Dibaca</div>
+        <div id="fotoId" class="fotoId"></div>
+      </div>
+      <p id="fotoNota" class="fotoNota"></p>
+    </div>
+    <label class="medan" for="permintaanStaf">ID Mesin (diisi daripada gambar, atau taip sendiri)</label>
     <textarea id="permintaanStaf" rows="2" placeholder="XXXX-XXXX-XXXX-XXXX-X" spellcheck="false" autocapitalize="characters"></textarea>
-    <div id="kesanStaf" class="kesan samar">Taip ID Mesin yang tertera pada skrin Pengaktifan Lesen PC itu (17 aksara), atau tampal mesej "Salin permintaan".</div>
+    <div id="kesanStaf" class="kesan samar">Ambil gambar di atas, atau taip ID Mesin yang tertera pada skrin Pengaktifan Lesen PC itu (17 aksara).</div>
     <label class="medan" for="labelStaf">Nama PC / lokasi (pilihan)</label>
     <input type="text" id="labelStaf" placeholder="cth. PC 3, Makmal Dron">
     <button id="btnJanaStaf" class="utama besar">Jana lesen kekal</button>
@@ -258,6 +274,6 @@
 </div>
 </main>
 </div>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>

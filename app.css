@@ -124,3 +124,27 @@ code.awam{display:block;font:500 12px/1.5 var(--f-mono);word-break:break-all;bac
 .seg.dua{grid-template-columns:repeat(2,minmax(0,1fr))}
 .seg label:has(input:disabled){opacity:.5;cursor:not-allowed}
 .tanda-staf{font:600 11px/1 var(--f-badan);letter-spacing:.06em;text-transform:uppercase;color:var(--cuba);border:1px solid currentColor;border-radius:999px;padding:3px 7px}
+/* mod gambar: baca ID Mesin daripada gambar skrin PC (halaman staf, telefon) */
+.tersorok{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+div.medan{font-size:13px;font-weight:600;color:var(--samar);margin:12px 0 5px;letter-spacing:.02em}
+.foto{display:flex;gap:8px;flex-wrap:wrap}
+.fotoBtn{position:relative;flex:1 1 0;min-height:56px;font:700 18px/1.1 var(--f-papar);letter-spacing:.07em;text-transform:uppercase;text-align:center}
+.fotoBtn.utama{background:var(--isyarat);border-color:var(--isyarat);color:var(--isyarat-dakwat)}
+.fotoBtn.kecil{flex:0 0 auto;font-size:15px;padding-inline:14px;white-space:nowrap}
+.fotoBtn:focus-within{outline:2px solid var(--isyarat);outline-offset:2px}
+.foto.sibuk .fotoBtn{opacity:.45;pointer-events:none}
+.petua{margin:8px 0 0;font-size:13.5px;color:var(--samar);line-height:1.45}
+.petua b{color:var(--dakwat)}
+.fotoHasil{margin-top:12px;border:1.5px solid var(--garis);border-radius:12px;padding:12px;background:var(--permukaan-2)}
+.fotoHasil.ok{border-color:var(--ok)}
+.fotoHasil.awas{border-color:var(--isyarat)}
+.fotoHasil.gagal{border-color:var(--ralat)}
+.fotoTajuk{font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--samar);margin:0 0 6px}
+.fotoBingkai{background:#0b0e11;border-radius:8px;overflow:hidden;line-height:0}
+.fotoBingkai canvas{display:block;width:100%;height:auto}
+#fotoDibaca{margin-top:12px}
+.fotoId{font:500 clamp(17px,5.4vw,26px)/1.2 var(--f-mono);letter-spacing:.02em;white-space:nowrap;overflow-wrap:normal}
+.fotoNota{margin:10px 0 0;font-size:14px;line-height:1.45}
+.fotoHasil.ok .fotoNota{color:var(--ok)}
+.fotoHasil.awas .fotoNota{color:var(--isyarat-teks)}
+.fotoHasil.gagal .fotoNota{color:var(--ralat)}

@@ -1,0 +1,9 @@
+Fail dalam folder ini ialah perisian sumber terbuka pihak ketiga, dihoskan sendiri supaya
+halaman tidak memuat skrip dari luar.
+
+tesseract.min.js, worker.min.js      Tesseract.js 5.1.1        Apache License 2.0   https://github.com/naptha/tesseract.js
+tesseract-core-*.wasm.js             tesseract.js-core 5.1.1   Apache License 2.0   https://github.com/naptha/tesseract.js-core
+eng.traineddata.gz                   tessdata (4.0.0_best_int) Apache License 2.0   https://github.com/tesseract-ocr/tessdata_best
+templat.js                           bentuk glif fon Roboto    Apache License 2.0   https://github.com/googlefonts/roboto
+
+Teks lesen: https://www.apache.org/licenses/LICENSE-2.0
