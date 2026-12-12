@@ -10,7 +10,7 @@ const SESI_MAKS = 43200;          // 12 jam
 const PENGAWAL = "<?php http_response_code(404); exit; ?>\n";
 const AB32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 // Akaun staf: hanya lesen KEKAL, satu lesen bagi satu PC, dalam had ini bagi setiap pengaktifan oleh pemilik.
-const HAD_STAF = ['DRON' => 7, 'VRJERUT' => 2];
+const HAD_STAF = ['DRON' => 8, 'VRJERUT' => 3];
 const HASH_MULA = 'd09eba48ab9b9690a7de61053d49790eb7f20518f939455c50bc51eb022be7ad';   // SHA-256 token sekali guna untuk akaun sementara pertama
 
 function hantar(int $kod, array $d): void
