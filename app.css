@@ -148,3 +148,9 @@ div.medan{font-size:13px;font-weight:600;color:var(--samar);margin:12px 0 5px;le
 .fotoHasil.ok .fotoNota{color:var(--ok)}
 .fotoHasil.awas .fotoNota{color:var(--isyarat-teks)}
 .fotoHasil.gagal .fotoNota{color:var(--ralat)}
+/* tunjuk / sembunyi kata laluan */
+.laluanKotak{position:relative}
+.laluanKotak input{padding-right:104px}
+.laluanMata{position:absolute;top:0;right:0;height:100%;min-height:0;min-width:92px;padding:0 14px;border:0;border-left:1px solid var(--garis);border-radius:0 8px 8px 0;background:transparent;color:var(--isyarat-teks);font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.laluanMata:hover{text-decoration:underline}
+.laluanMata[aria-pressed=true]{color:var(--dakwat)}

@@ -746,6 +746,7 @@ function papar() {
   $('btnTukar').disabled = !KUNCI; $('btnSandarKunci').disabled = !OBJ_SEMASA;
 }
 function kosongkanBorang() {
+  sembunyikanLaluan();
   for (const id of ['laluan', 'laluan1', 'laluan2', 'laluanFail', 'namaBaru']) $(id).value = '';
   $('failKunci').value = ''; $('sediaLama').hidden = true; FAIL_DIPILIH = null;
   mesej('mesejLog', ''); mesej('sediaMesej', '');
@@ -1276,6 +1277,21 @@ $('awamHex').textContent = KUNCI_AWAM_SIM;
 isiProduk();
 $('tamatTempoh').value = isoTambahBulan(3);
 { const d = new Date(); d.setMonth(d.getMonth() + 12); $('tamatSuai').value = d.toISOString().slice(0, 10); }
+// ---------- tunjuk / sembunyi kata laluan (lalai: sembunyi) ----------
+function setLaluan(butang, tunjuk) {
+  const i = butang.previousElementSibling; i.type = tunjuk ? 'text' : 'password';
+  butang.textContent = tunjuk ? 'Sembunyi' : 'Tunjuk'; butang.setAttribute('aria-pressed', tunjuk ? 'true' : 'false');
+  butang.setAttribute('aria-label', tunjuk ? 'Sembunyikan kata laluan' : 'Tunjukkan kata laluan');
+}
+function sembunyikanLaluan() { for (const b of document.querySelectorAll('.laluanMata')) setLaluan(b, false); }
+for (const i of document.querySelectorAll('input[type=password]')) {
+  const kotak = document.createElement('div'), b = document.createElement('button'); kotak.className = 'laluanKotak'; b.className = 'laluanMata'; b.type = 'button';
+  i.setAttribute('autocapitalize', 'off'); i.setAttribute('autocorrect', 'off'); i.spellcheck = false;
+  i.parentNode.insertBefore(kotak, i); kotak.append(i, b); setLaluan(b, false);
+  b.addEventListener('click', () => { setLaluan(b, i.type === 'password'); i.focus(); });
+}
+document.addEventListener('submit', sembunyikanLaluan, true);   // jangan biarkan kata laluan terpapar selepas borang dihantar
+
 tukarJenis();
 papar();
 lukisDaftar();
