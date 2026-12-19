@@ -1280,13 +1280,14 @@ $('tamatTempoh').value = isoTambahBulan(3);
 // ---------- tunjuk / sembunyi kata laluan (lalai: sembunyi) ----------
 function setLaluan(butang, tunjuk) {
   const i = butang.previousElementSibling; i.type = tunjuk ? 'text' : 'password';
-  butang.textContent = tunjuk ? 'Sembunyi' : 'Tunjuk'; butang.setAttribute('aria-pressed', tunjuk ? 'true' : 'false');
-  butang.setAttribute('aria-label', tunjuk ? 'Sembunyikan kata laluan' : 'Tunjukkan kata laluan');
+  butang.setAttribute('aria-pressed', tunjuk ? 'true' : 'false');   // ikon mata; garis palang muncul apabila kata laluan sedang kelihatan
+  butang.setAttribute('aria-label', tunjuk ? 'Sembunyikan kata laluan' : 'Tunjukkan kata laluan'); butang.title = tunjuk ? 'Sembunyikan kata laluan' : 'Tunjukkan kata laluan';
 }
 function sembunyikanLaluan() { for (const b of document.querySelectorAll('.laluanMata')) setLaluan(b, false); }
 for (const i of document.querySelectorAll('input[type=password]')) {
   const kotak = document.createElement('div'), b = document.createElement('button'); kotak.className = 'laluanKotak'; b.className = 'laluanMata'; b.type = 'button';
   i.setAttribute('autocapitalize', 'off'); i.setAttribute('autocorrect', 'off'); i.spellcheck = false;
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="palang" d="M4 4l16 16"/></svg>';
   i.parentNode.insertBefore(kotak, i); kotak.append(i, b); setLaluan(b, false);
   b.addEventListener('click', () => { setLaluan(b, i.type === 'password'); i.focus(); });
 }
